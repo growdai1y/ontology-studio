@@ -1,4 +1,4 @@
-# Ontology Studio 1.5.0 · 로컬 검증판
+# Ontology Studio 1.5.1 · 로컬 검증판
 
 Java 21용 데스크톱 테스트 빌드입니다. Studio와 함께 Apache Jena Fuseki 5.4.0을 설치합니다. 별도 서버 설정이나 운영 인증정보가 필요 없습니다. 이 ZIP만 사용하세요. 기존 1.4.0 설치 링크는 원래 버전입니다.
 
@@ -43,4 +43,4 @@ Java 21용 데스크톱 테스트 빌드입니다. Studio와 함께 Apache Jena 
 
 ## 구성
 
-화면 상단과 CLI의 `--version` 출력에서 **1.5.0**을 확인하세요. Apache Jena Fuseki Server 5.4.0은 Apache License 2.0으로 배포됩니다. 원본 JAR과 NOTICE를 포함합니다. 배포 도구는 이 ZIP에 포함하지 않습니다.
+화면 상단과 CLI의 `--version` 출력에서 **1.5.1**을 확인하세요. Apache Jena Fuseki Server 5.4.0은 Apache License 2.0으로 배포됩니다. 원본 JAR과 NOTICE를 포함합니다. 배포 도구는 이 ZIP에 포함하지 않습니다.
