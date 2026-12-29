@@ -1,30 +1,30 @@
-# Ontology Studio 1.1.1
+# Ontology Studio 1.2.0
 
-산출물을 업로드하면 현재 Codex 대화에서 온톨로지를 생성합니다. 패널에서 근거를 확인하고 AI 초안을 수정한 뒤 승인한 항목을 OWL Turtle로 저장할 수 있습니다.
+산출물을 업로드하면 현재 Codex 대화에서 온톨로지를 생성합니다. **온톨로지**에서는 개념과 규칙을, **지식 그래프 (KG)**에서는 개별 기록과 값을 한눈에 볼 수 있습니다. 상자나 화살표를 눌러 근거를 확인하고 AI 초안을 수정하세요.
 
 ## 설치 프롬프트
 
 Codex Desktop에서 **설치할 프로젝트의 로컬 대화**를 열고 아래 블록 전체를 복사해 보내세요. ZIP 다운로드부터 설치와 패널 확인까지 한 번에 요청할 수 있습니다.
 
 ```text
-지금 열려 있는 로컬 프로젝트에 Ontology Studio 1.1.1을 설치하거나 업데이트하고, 새 패널이 열리는 것까지 확인해 줘. 아래 단계를 직접 실행해 줘.
+지금 열려 있는 로컬 프로젝트에 그래프 편집이 포함된 Ontology Studio 1.2.0을 설치하거나 업데이트하고, 새 패널이 열리는 것까지 확인해 줘. 아래 단계를 직접 실행해 줘.
 
 1. 현재 프로젝트 루트의 절대 경로를 기록하고 별도 임시 폴더에 아래 ZIP을 다운로드해. 저장소 루트의 구버전 설치 스크립트는 사용하지 마.
-https://raw.githubusercontent.com/growdai1y/ontology-sw-bm/76c15e8148609012e9275a08d64ac2f5d4572b19/distributions/Ontology-Studio-1.1.1.zip
+https://raw.githubusercontent.com/growdai1y/ontology-sw-bm/98cd7990a57d52b052c6d17ff4238e6f468277ba/distributions/Ontology-Studio-1.2.0.zip
 
 2. 압축을 풀기 전에 ZIP의 SHA-256이 아래 값과 일치하는지 확인해. 다르면 실행을 중단하고 알려 줘.
-af1a7c43e390bf8145483fdb85312165d335eadfe8ce70b9095a5e221a730f5a
+8343b0c2f83fb955eef156cfad5e27c91855c7cb47544efa4cb75f8c3e7c4b2d
 
-3. 임시 폴더에 압축을 풀고 Ontology-Studio-1.1.1 폴더의 설치 스크립트를 검토해. 그 폴더에서 운영체제에 맞는 명령 하나를 실행해. <프로젝트 절대경로>는 1단계에서 기록한 실제 값으로 바꿔.
+3. 임시 폴더에 압축을 풀고 Ontology-Studio-1.2.0 폴더의 설치 스크립트를 검토해. 그 폴더에서 운영체제에 맞는 명령 하나를 실행해. <프로젝트 절대경로>는 1단계에서 기록한 실제 값으로 바꿔.
 Windows PowerShell에서는 다음 명령을 실행해.
 & ".\scripts\install.ps1" -Project "<프로젝트 절대경로>"
 macOS와 Linux에서는 다음 명령을 실행해.
 bash "./scripts/install.sh" "<프로젝트 절대경로>"
-Java 21이 없으면 설치 스크립트가 프로젝트 전용 런타임을 설치하도록 해. 기존 $ontology, 사용자 수정 파일, 검토 결과는 보존하고 충돌 시 강제로 덮어쓰지 마.
+Java 21이 없으면 설치 스크립트가 프로젝트 전용 런타임을 설치하도록 해. 기존 1.1.1이 실행 중이면 저장하지 않은 작업을 확인하고, 검증된 원본 설치만 업데이트해. 기존 $ontology, 사용자 수정 파일, 검토 결과는 보존하고 충돌 시 강제로 덮어쓰지 마.
 
-4. 해시 검사와 예제 분석이 성공했는지 확인해. 대상 프로젝트의 .agents/skills/ontology-studio/에서 SKILL.md와 ontology.jar를 확인해. 프로젝트 전용 runtime/bin/java(Windows는 java.exe)가 있으면 그걸, 없으면 시스템 Java 21을 사용해 설치한 JAR의 --version이 1.1.1인지 검증해.
+4. 해시 검사와 예제 분석이 성공했는지 확인해. 대상 프로젝트의 .agents/skills/ontology-studio/에서 SKILL.md와 ontology.jar를 확인해. 프로젝트 전용 runtime/bin/java(Windows는 java.exe)가 있으면 그걸, 없으면 시스템 Java 21을 사용해 설치한 JAR의 --version이 1.2.0인지 검증해.
 
-5. 대상 프로젝트 루트에서 새로 설치한 .agents/skills/ontology-studio/SKILL.md를 읽고 $ontology-studio를 실행해. --conversation 모드로 새 서버를 시작하고 Codex Desktop 오른쪽 패널에 열어 줘. ‘Codex · 현재 대화’, ‘카페 주문으로 배우기’, ‘내 산출물 업로드’가 보이는지 확인해. 내가 생성 버튼을 누르면 선택한 본문을 이 대화에서 직접 분석해 줘. 별도 Codex CLI 로그인은 요청하지 마.
+5. 대상 프로젝트 루트에서 새로 설치한 .agents/skills/ontology-studio/SKILL.md를 읽고 $ontology-studio를 실행해. --conversation 모드로 새 서버를 시작하고 Codex Desktop 오른쪽 패널에 열어 줘. ‘Codex · 현재 대화’, ‘카페 주문으로 배우기’, ‘내 산출물 업로드’가 보이는지 확인해. 내가 생성 버튼을 누르면 선택한 본문을 이 대화에서 직접 분석해 줘. 온톨로지 전체를 설계하고 개별 기록의 근거가 있을 때만 지식 그래프를 생성해. 생성 후 그래프와 근거가 보이는지 확인하고 저장은 내게 맡겨 줘. 별도 Codex CLI 로그인은 요청하지 마.
 
 이번에 만든 임시 설치 폴더만 정리하고 설치 경로, 버전, 패널 확인 결과를 한국어로 알려 줘. 실패한 단계가 있으면 원인과 함께 구분해 줘.
 ```
@@ -35,7 +35,13 @@ Java 21이 없으면 설치 스크립트가 프로젝트 전용 런타임을 설
 - **Practice**에서 ‘연습 파일 3개 불러오기’를 선택하거나 **내 산출물 업로드**에 문서를 놓으세요. 보낼 행을 확인한 뒤 **Codex로 온톨로지 생성**을 누르세요.
 - Codex 대화의 요청 대기가 끝났다면 패널의 **요청 복사**를 눌러 같은 대화에 보내세요. Claude Desktop의 기본 생성 버튼은 로그인된 Codex CLI를 사용합니다.
 
-[1.1.1 설치 ZIP 직접 다운로드](https://raw.githubusercontent.com/growdai1y/ontology-sw-bm/76c15e8148609012e9275a08d64ac2f5d4572b19/distributions/Ontology-Studio-1.1.1.zip) · 압축을 푼 폴더의 `START-HERE.md`에 상세 사용법이 있습니다.
+[1.2.0 설치 ZIP 직접 다운로드](https://raw.githubusercontent.com/growdai1y/ontology-sw-bm/98cd7990a57d52b052c6d17ff4238e6f468277ba/distributions/Ontology-Studio-1.2.0.zip) · 압축을 푼 폴더의 `START-HERE.md`에 상세 사용법이 있습니다.
+
+## 그래프로 검토하기
+
+1. **온톨로지**에서 ‘주문 → 포함 → 주문항목’의 **포함**을 누르면 관계의 방향, 이름, 원문을 확인하고 수정할 수 있습니다. 검색으로 항목을 찾거나 빈 곳을 끌어 이동하세요.
+2. **지식 그래프 (KG)**에서 주문 1042를 따라가면 아메리카노 2잔과 치즈케이크 1개를 볼 수 있습니다. 연습 문서 전체와 모델이 맞을 때 표시하는 가상 사례입니다. 같은 화면을 바로 보려면 Practice에서 **미리 만든 예시 답안 보기**를 선택하세요. 실제 산출물에 개별 사례가 없으면 KG는 비어 있습니다.
+3. **검토표**에서 저장 범위를 조정하세요. 처음에는 온톨로지 전체가 선택되고, 수정한 항목은 자동으로 선택됩니다. KG는 별도로 선택하며 KG를 수정하면 함께 선택됩니다. **모델 확인**으로 미리 보거나 **전체 저장** 또는 **선택 저장**으로 새 OWL Turtle 파일을 만드세요. 다시 편집하려면 검토 폴더와 함께 저장된 JSON 파일도 보관하세요.
 
 <details>
 <summary>이전 버전의 소스 빌드와 웹 편집기 사용법 펼치기</summary>
