@@ -1,4 +1,4 @@
-# Ontology Studio 1.5.1
+# Ontology Studio 1.5.2
 
 산출물을 업로드하면 현재 Codex 대화에서 온톨로지를 생성합니다. **온톨로지**에서는 개념과 규칙을, **지식 그래프 (KG)**에서는 개별 기록과 값을 한눈에 볼 수 있습니다. 상자나 화살표를 눌러 근거를 확인하고 AI 초안을 수정하세요.
 
@@ -8,22 +8,22 @@
 
 **카페 예제**에서 [카페 VIP 판정](#카페-vip-판정)을 실행해 월별 결제 내역과 판정 근거를 확인하세요.
 
-## 1.5.1 설치 프롬프트
+## 1.5.2 설치 프롬프트
 
 **Codex Desktop에서 설치할 프로젝트의 로컬 대화**를 열고 아래 블록을 그대로 붙여 넣으세요. Codex가 GitHub에서 설치본을 내려받습니다. 기존 Studio를 업데이트할 때는 먼저 작업을 저장하고 서버를 종료하세요.
 
 ```text
-현재 로컬 프로젝트에 Ontology Studio 1.5.1을 설치하거나 업데이트하고 카페 예제 화면까지 열어 줘. 아래 절차를 직접 실행해.
+현재 로컬 프로젝트에 Ontology Studio 1.5.2를 설치하거나 업데이트하고 카페 예제 화면까지 열어 줘. 아래 절차를 직접 실행해.
 
 1. 프로젝트 절대 경로를 기록해. 새 임시 폴더에 아래 GitHub ZIP을 내려받고 압축을 풀기 전에 SHA-256을 확인해.
-https://raw.githubusercontent.com/growdai1y/ontology-sw-bm/7de81e9bf5325f6caeb5e3f20d8410f20f3dbc42/distributions/Ontology-Studio-1.5.1-local.zip
+https://raw.githubusercontent.com/growdai1y/ontology-sw-bm/0afb69fc35286715d244567d0ba8da13c17b81f0/distributions/Ontology-Studio-1.5.2-local.zip
 
 SHA-256
-bee18d4a80c1460a01f608f32d1d82cf7a78c46993fd3471cb7e93fea50e2f63
+f0c1e9210d0853edd2bdde10e34010894493d0851092855a1461df2ce5727043
 
 다운로드에 실패하거나 해시가 다르면 중단하고 알려 줘. 다른 버전으로 대체하지 마.
 
-2. 압축을 풀고 Ontology-Studio-1.5.1-local 폴더에서 설치 스크립트를 검토한 뒤 운영체제에 맞는 명령 하나를 실행해. <프로젝트 절대경로>는 실제 경로로 바꿔.
+2. 압축을 풀고 Ontology-Studio-1.5.2-local 폴더에서 설치 스크립트를 검토한 뒤 운영체제에 맞는 명령 하나를 실행해. <프로젝트 절대경로>는 실제 경로로 바꿔.
 Windows PowerShell
 & ".\scripts\install.ps1" -Project "<프로젝트 절대경로>"
 macOS 또는 Linux
@@ -31,17 +31,17 @@ bash "./scripts/install.sh" "<프로젝트 절대경로>"
 
 기존 Studio가 실행 중이거나 사용자 파일과 충돌하면 강제 종료하거나 덮어쓰지 말고 알려 줘. 기존 모델과 검토 결과는 보존해. Java 21이 없으면 설치 스크립트가 프로젝트 전용 런타임을 설치하게 해.
 
-3. 프로젝트의 .agents/skills/ontology-studio/에서 SKILL.md, ontology.jar, fuseki.jar를 확인해. 설치된 runtime/bin/java(Windows는 java.exe)가 있으면 그 경로를, 없으면 시스템 Java 21을 사용해. 설치된 JAR의 --version 출력이 1.5.1인지 확인하고 다르면 중단해.
+3. 프로젝트의 .agents/skills/ontology-studio/에서 SKILL.md, ontology.jar, fuseki.jar를 확인해. 설치된 runtime/bin/java(Windows는 java.exe)가 있으면 그 경로를, 없으면 시스템 Java 21을 사용해. 설치된 JAR의 --version 출력이 1.5.2인지 확인하고 다르면 중단해.
 
 4. 압축을 푼 폴더의 examples/cafe-review 전체를 프로젝트 안의 새 테스트 폴더로 복사해. 아래 경로를 실제 절대 경로로 바꿔 실행해.
 java -jar "<설치된 ontology.jar 경로>" ui --review "<복사한 cafe-review 폴더>" --port 0
 
-5. 출력된 127.0.0.1 URL을 Codex Desktop 오른쪽 패널에 열고 상단의 1.5.1과 ‘모델 확인’ 버튼을 확인해. 패널을 열 수 없으면 URL을 알려 줘. 서버는 실행 상태로 두고 검증과 저장은 내가 직접 할게. AI 분석, 운영 서버 접속, 배포 스킬 설치는 하지 마. 이번에 만든 임시 폴더만 정리하고 설치 경로와 예제 폴더, URL, 실제 확인 결과를 한국어로 알려 줘.
+5. 출력된 127.0.0.1 URL을 Codex Desktop 오른쪽 패널에 열고 상단에 1.5.2가 표시되면 ‘로컬 Fuseki → 저장 구조’를 열어 줘. 패널을 열 수 없으면 URL을 알려 줘. 서버는 실행 상태로 두고 검증과 저장은 내가 직접 할게. AI 분석, 운영 서버 접속, 배포 스킬 설치는 하지 마. 이번에 만든 임시 폴더만 정리하고 설치 경로와 예제 폴더, URL, 실제 확인 결과를 한국어로 알려 줘.
 ```
 
-[1.5.1 ZIP 직접 다운로드](https://raw.githubusercontent.com/growdai1y/ontology-sw-bm/7de81e9bf5325f6caeb5e3f20d8410f20f3dbc42/distributions/Ontology-Studio-1.5.1-local.zip) · [PC 설치 안내](local-validation/README.md) · [트리플 저장 방식](local-validation/GUIDE.md)
+[1.5.2 ZIP 직접 다운로드](https://raw.githubusercontent.com/growdai1y/ontology-sw-bm/0afb69fc35286715d244567d0ba8da13c17b81f0/distributions/Ontology-Studio-1.5.2-local.zip) · [PC 설치 안내](local-validation/README.md) · [트리플 저장 방식](local-validation/GUIDE.md)
 
-**직접 확인하기** — 카페 예제에서 **모델 확인**을 누르고 반영을 승인한 뒤 **로컬 검증 → 트리플 보기**를 여세요. 검색창에 `결제`를 입력하고 주어를 누르면 같은 대상의 사실을 모아 볼 수 있습니다.
+**직접 확인하기** — 카페 예제의 **로컬 Fuseki → 저장 구조**에서 온톨로지와 KG의 차이를 살펴보세요. **가상 주문 KG 포함**을 켜고 **트리플 보기**를 누르면 실제 주문을 조회합니다. 별도 DB 설치는 필요 없습니다. **검증본 생성**은 검사를 통과한 파일을 검토 폴더에 저장합니다. 검색창에 `결제`를 입력하고 주어를 누르면 같은 대상의 사실을 모아 볼 수 있습니다.
 
 <details>
 <summary>이전 1.4.0 설치 프롬프트와 다운로드</summary>
@@ -75,7 +75,7 @@ Java 21이 없으면 설치 스크립트가 프로젝트 전용 런타임을 설
 
 </details>
 
-## 1.5.1 설치와 업데이트
+## 1.5.2 설치와 업데이트
 
 Windows에서 `C:\dev\ontology-studio` 프로젝트를 사용하면 기존 패널 작업을 저장하고 서버를 종료한 뒤 ZIP을 풀고 **Install-Windows.cmd**를 실행하세요. 다른 위치에서는 프로젝트 폴더를 이 파일 위로 끌어 놓으세요. 설치가 끝나면 Codex Desktop에서 해당 프로젝트의 새 로컬 대화를 열고 `$ontology-studio`를 입력하세요.
 
@@ -89,7 +89,7 @@ bash scripts/install.sh "/path/to/project"
 & .\scripts\install.ps1 -Project "C:\work\project"
 ```
 
-설치 프로그램은 JAR의 SHA-256과 예제 분석을 검증합니다. Java 21이 없으면 프로젝트 전용 Temurin 런타임을 내려받습니다. 수정되지 않은 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.2.1, 1.3.0, 1.4.0, 1.5.0 및 이전에 안내한 1.4.0-local(18e7fea9… ZIP) 배포본은 업데이트할 수 있습니다. 해시가 다른 사용자 파일이 있으면 설치를 중단합니다. 이전 이름의 스킬 폴더는 삭제하지 않습니다.
+설치 프로그램은 JAR의 SHA-256과 예제 분석을 검증합니다. Java 21이 없으면 프로젝트 전용 Temurin 런타임을 내려받습니다. 수정되지 않은 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.2.1, 1.3.0, 1.4.0, 1.5.0, 1.5.1 및 이전에 안내한 1.4.0-local(18e7fea9… ZIP) 배포본은 업데이트할 수 있습니다. 해시가 다른 사용자 파일이 있으면 설치를 중단합니다. 이전 이름의 스킬 폴더는 삭제하지 않습니다.
 
 ## 그래프로 검토하기
 
@@ -117,17 +117,6 @@ bash scripts/install.sh "/path/to/project"
 ```
 
 한국 시간의 주문시각으로 달을 나누고 회원별로 각 결제금액을 한 번씩 합산한 뒤 SWRL 비교 규칙을 적용합니다. 규칙, 월별 합계와 결과를 각각 Turtle로 받을 수 있습니다. [VIP 규칙 파일](examples/vip/vip-rule.ttl)과 [월별 입력 및 판정 결과](examples/vip/)를 저장소에서 바로 확인하세요. 판정은 해당 월에만 유효하며 원본 회원의 유형을 바꾸지 않습니다. 이전 연습 모델을 쓰고 있다면 새 Practice를 열어 주세요.
-
-**주문메뉴**는 주문에서 주문항목을 거쳐 메뉴를 찾는 경로를 한 번에 보여 주는 선택 관계입니다. 별도 예제의 SWRL 파일에 객체 속성으로 선언합니다. VIP 판정과는 독립적입니다.
-
-<details>
-<summary>온톨로지와 월별 VIP 판정 화면 보기</summary>
-
-![회원과 VIP고객의 상속 관계](docs/images/cafe-ontology.png)
-
-![5월에 10만 원을 결제한 김하늘의 VIP 판정 근거](docs/images/cafe-vip.png)
-
-</details>
 
 ## 대용량 프로젝트 KG
 
@@ -177,7 +166,7 @@ Claude Desktop과 독립 실행 모드의 기본 생성 버튼은 로그인된 C
 
 ## 1.4.0 소스 빌드와 테스트
 
-저장소 루트의 소스와 설치 스크립트는 1.4.0 기준입니다. 1.5.1은 위 설치 프롬프트가 내려받는 ZIP 안의 스크립트로 설치하세요.
+저장소 루트의 소스와 설치 스크립트는 1.4.0 기준입니다. 1.5.2는 위 설치 프롬프트가 내려받는 ZIP 안의 스크립트로 설치하세요.
 
 JDK 21과 Maven 3.9를 사용합니다. UI를 수정했다면 Node.js 22 이상에서 아래 첫 두 명령으로 Java 리소스도 갱신합니다. Chromium 테스트는 Linux의 /usr/bin/chromium을 사용합니다.
 
