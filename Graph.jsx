@@ -1,4 +1,10 @@
-import React, { useRef, useState, useMemo, useLayoutEffect } from "react";
+import React, {
+  useRef,
+  useState,
+  useMemo,
+  useCallback,
+  useLayoutEffect,
+} from "react";
 import { indexGraph, scopeGraph, overview } from "./graph-scope.mjs";
 import dagre from "@dagrejs/dagre";
 import {
@@ -297,15 +303,58 @@ export function Graph({
     return fit(a) > fit(b) * 0.98 ? a : b;
   }, [graph, w, h, details]);
   const scale = positions ? fit(positions) : 1;
-  const { x, y, k } = camera || {
-    x: (w - (positions?.width || 0) * scale) / 2,
-    y: (h - (positions?.height || 0) * scale) / 2,
-    k: scale,
-  };
-  function zoom(factor, cx = w / 2, cy = h / 2) {
-    const z = Math.min(3.8, Math.max(Math.min(0.14, scale), k * factor));
-    move({ k: z, x: cx - ((cx - x) * z) / k, y: cy - ((cy - y) * z) / k });
-  }
+  const canvas = useRef(null);
+  const fitted = useMemo(
+    () => ({
+      x: (w - (positions?.width || 0) * scale) / 2,
+      y: (h - (positions?.height || 0) * scale) / 2,
+      k: scale,
+    }),
+    [w, h, positions, scale],
+  );
+  const { x, y, k } = camera || fitted;
+  const zoom = useCallback(
+    (factor, cx = w / 2, cy = h / 2) => {
+      move((previous) => {
+        const current = previous || fitted;
+        if (current.k <= 0) return previous;
+        const z = Math.min(
+          3.8,
+          Math.max(Math.min(0.14, scale), current.k * factor),
+        );
+        if (z === current.k) return previous;
+        const ratio = z / current.k;
+        return {
+          k: z,
+          x: cx - (cx - current.x) * ratio,
+          y: cy - (cy - current.y) * ratio,
+        };
+      });
+    },
+    [w, h, fitted, scale],
+  );
+
+  useLayoutEffect(() => {
+    const el = canvas.current;
+    if (!el) return;
+    function wheel(event) {
+      if (!event.deltaY) return;
+      event.preventDefault();
+      if (drag.current && (event.buttons & 1)) return;
+      const rect = el.getBoundingClientRect();
+      const unit =
+        event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? rect.height : 1;
+      const pixels = Math.max(-160, Math.min(160, event.deltaY * unit));
+      zoom(
+        Math.exp(-pixels * 0.0015),
+        event.clientX - rect.left,
+        event.clientY - rect.top,
+      );
+    }
+    // React delegates wheel events passively. Only the SVG should consume scrolling.
+    el.addEventListener("wheel", wheel, { passive: false });
+    return () => el.removeEventListener("wheel", wheel);
+  }, [zoom]);
   const match = (s) =>
     s.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase());
   const found = search.trim()
@@ -510,15 +559,8 @@ export function Graph({
             className="networkCanvas"
             aria-label={kg ? "지식 그래프" : "온톨로지 그래프"}
             role="group"
-            onWheel={(e) => {
-              if (!e.ctrlKey && !e.metaKey) return;
-              const b = e.currentTarget.getBoundingClientRect();
-              zoom(
-                e.deltaY < 0 ? 1.14 : 0.88,
-                e.clientX - b.left,
-                e.clientY - b.top,
-              );
-            }}
+            ref={canvas}
+            aria-description="마우스 휠로 확대·축소하고 드래그로 이동합니다."
             onPointerDown={(e) => {
               drag.current = {
                 x,
