@@ -1,25 +1,44 @@
-# Onto Studio · Codex Desktop용 온톨로지 편집기
+# Ontology Studio 1.1.1
 
-## 한 번에 설치하기
+산출물을 업로드하면 현재 Codex 대화에서 온톨로지를 생성합니다. 패널에서 근거를 확인하고 AI 초안을 수정한 뒤 승인한 항목을 OWL Turtle로 저장할 수 있습니다.
 
-Codex Desktop에서 **설치할 프로젝트 폴더**를 열고 아래 블록 전체를 복사해 한 번만 보내세요. 이 비공개 저장소를 읽을 수 있는 GitHub 계정으로 Git 또는 GitHub CLI에 로그인되어 있어야 합니다. 환경에 따라 네트워크와 파일 쓰기 승인 창이 뜰 수 있습니다.
+## 설치 프롬프트
+
+Codex Desktop에서 **설치할 프로젝트의 로컬 대화**를 열고 아래 블록 전체를 복사해 보내세요. ZIP 다운로드부터 설치와 패널 확인까지 한 번에 요청할 수 있습니다.
 
 ```text
-현재 열린 프로젝트에 https://github.com/growdai1y/ontology-sw-bm 의 Onto Studio 스킬을 설치하고 검증까지 끝내 줘. 설명만 하지 말고 직접 실행해 줘.
-현재 프로젝트 루트의 절대 경로를 먼저 기록하고, 별도 임시 폴더에 위 저장소의 main 브랜치를 git clone --depth 1로 받아. 인증이 필요하면 로그인된 gh repo clone growdai1y/ontology-sw-bm <임시경로> -- --depth 1 --branch main 을 사용해. 토큰을 대화창에 요구하지 마.
-받은 설치 스크립트를 검토하고 macOS/Linux에서는 bash "<임시경로>/scripts/install.sh" "<프로젝트 절대경로>"를, Windows에서는 PowerShell에서 & "<임시경로>\scripts\install.ps1" -Project "<프로젝트 절대경로>"를 실행해. 경로 자리에는 실제 값을 사용해. Java 21이 없으면 포함된 스크립트로 프로젝트 전용 Temurin을 설치해. 시스템 설정과 기존 작업 파일은 변경하지 마.
-설치 스크립트의 해시 검사와 예제 문서 분석이 성공하고 프로젝트의 .agents/skills/ontology에 SKILL.md와 ontology.jar가 있는지 확인해. runtime/bin/java(Windows는 java.exe)가 있으면 그걸, 없으면 시스템 java를 사용해 설치된 JAR의 --version도 확인해. 기존 스킬과 충돌하거나 검증에 실패하면 덮어쓰거나 성공으로 보고하지 마. 이번에 만든 임시 복제본만 정리하고 설치 경로, 검증 결과, 첫 사용 예시를 한국어로 알려줘.
+지금 열려 있는 로컬 프로젝트에 Ontology Studio 1.1.1을 설치하거나 업데이트하고, 새 패널이 열리는 것까지 확인해 줘. 아래 단계를 직접 실행해 줘.
+
+1. 현재 프로젝트 루트의 절대 경로를 기록하고 별도 임시 폴더에 아래 ZIP을 다운로드해. 저장소 루트의 구버전 설치 스크립트는 사용하지 마.
+https://raw.githubusercontent.com/growdai1y/ontology-sw-bm/76c15e8148609012e9275a08d64ac2f5d4572b19/distributions/Ontology-Studio-1.1.1.zip
+
+2. 압축을 풀기 전에 ZIP의 SHA-256이 아래 값과 일치하는지 확인해. 다르면 실행을 중단하고 알려 줘.
+af1a7c43e390bf8145483fdb85312165d335eadfe8ce70b9095a5e221a730f5a
+
+3. 임시 폴더에 압축을 풀고 Ontology-Studio-1.1.1 폴더의 설치 스크립트를 검토해. 그 폴더에서 운영체제에 맞는 명령 하나를 실행해. <프로젝트 절대경로>는 1단계에서 기록한 실제 값으로 바꿔.
+Windows PowerShell에서는 다음 명령을 실행해.
+& ".\scripts\install.ps1" -Project "<프로젝트 절대경로>"
+macOS와 Linux에서는 다음 명령을 실행해.
+bash "./scripts/install.sh" "<프로젝트 절대경로>"
+Java 21이 없으면 설치 스크립트가 프로젝트 전용 런타임을 설치하도록 해. 기존 $ontology, 사용자 수정 파일, 검토 결과는 보존하고 충돌 시 강제로 덮어쓰지 마.
+
+4. 해시 검사와 예제 분석이 성공했는지 확인해. 대상 프로젝트의 .agents/skills/ontology-studio/에서 SKILL.md와 ontology.jar를 확인해. 프로젝트 전용 runtime/bin/java(Windows는 java.exe)가 있으면 그걸, 없으면 시스템 Java 21을 사용해 설치한 JAR의 --version이 1.1.1인지 검증해.
+
+5. 대상 프로젝트 루트에서 새로 설치한 .agents/skills/ontology-studio/SKILL.md를 읽고 $ontology-studio를 실행해. --conversation 모드로 새 서버를 시작하고 Codex Desktop 오른쪽 패널에 열어 줘. ‘Codex · 현재 대화’, ‘카페 주문으로 배우기’, ‘내 산출물 업로드’가 보이는지 확인해. 내가 생성 버튼을 누르면 선택한 본문을 이 대화에서 직접 분석해 줘. 별도 Codex CLI 로그인은 요청하지 마.
+
+이번에 만든 임시 설치 폴더만 정리하고 설치 경로, 버전, 패널 확인 결과를 한국어로 알려 줘. 실패한 단계가 있으면 원인과 함께 구분해 줘.
 ```
 
 ## 설치 후 사용
 
-같은 프로젝트에서 다음과 같이 요청하세요. 스킬이 목록에 바로 나타나지 않으면 새 대화를 열거나 Codex Desktop을 다시 시작하세요.
+- **Codex Desktop**에서 같은 프로젝트의 로컬 대화에 `$ontology-studio`를 입력하세요. Claude Desktop의 Code 모드에서는 `/ontology-studio`를 사용합니다.
+- **Practice**에서 ‘연습 파일 3개 불러오기’를 선택하거나 **내 산출물 업로드**에 문서를 놓으세요. 보낼 행을 확인한 뒤 **Codex로 온톨로지 생성**을 누르세요.
+- Codex 대화의 요청 대기가 끝났다면 패널의 **요청 복사**를 눌러 같은 대화에 보내세요. Claude Desktop의 기본 생성 버튼은 로그인된 Codex CLI를 사용합니다.
 
-> $ontology 이 프로젝트의 요구사항정의서와 용어사전으로 온톨로지 후보를 만들고 편집 화면을 열어줘.
+[1.1.1 설치 ZIP 직접 다운로드](https://raw.githubusercontent.com/growdai1y/ontology-sw-bm/76c15e8148609012e9275a08d64ac2f5d4572b19/distributions/Ontology-Studio-1.1.1.zip) · 압축을 푼 폴더의 `START-HERE.md`에 상세 사용법이 있습니다.
 
-- 설치 범위는 현재 프로젝트의 `.agents/skills/ontology/`입니다. 프로젝트에 설치된 실행 파일과 런타임을 다른 Git 저장소에 올릴 때는 포함 여부를 먼저 확인하세요.
-- 별도 Node.js, Maven, API 키가 필요하지 않습니다. macOS·Linux·Windows의 x64 및 ARM64용 Java 21 다운로드 주소와 SHA-256은 [런타임 목록](scripts/runtimes.txt)에 있습니다.
-- 편집기는 요청할 때만 로컬에서 시작합니다. [사용법](START-HERE.md) · [재사용 가능한 Java SDK](java/README.md)
+<details>
+<summary>이전 버전의 소스 빌드와 웹 편집기 사용법 펼치기</summary>
 
 ## 소스 빌드 및 이전 버전
 
@@ -136,3 +155,5 @@ Node 24 환경에서 npm ci 후 npm run build로 독립 HTML을 생성합니다.
 동일한 Protégé JAR에서 추론 관련 클래스 4개를 추가 추출했습니다. evidence/inference에 추출한 멤버의 해시와 REA JVM 실행 기록을 첨부했습니다. InferredAxiomsFrameSection의 복원 코드에 상위 클래스, 클래스 단언, 하위 객체·데이터 속성 공리 생성기가 등록되어 있습니다. InferredOWLClassHierarchyViewComponent와 InferredSuperClassHierarchyViewComponent는 추론용 계층 공급자를 참조합니다. 웹에서는 이 구분을 참고해 별도의 결과 표를 구현했습니다. 실제 규칙 엔진은 독립 구현이며 Protégé의 추론기와 동등하지 않습니다.
 
 npm test로 추론, 충돌 감지, SPARQL, RDF/XML 왕복도 확인합니다. 별도 Fuseki 통합 테스트는 localhost:31309/test에 쓰기 가능한 일회용 메모리 데이터셋을 실행한 뒤 FUSEKI_TEST=1 npm test 로 수행합니다. 이 옵션은 테스트용 명명 그래프를 생성합니다. 개발 중에는 Apache Jena Fuseki 5.4.0으로 검증했습니다.
+
+</details>
