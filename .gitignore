@@ -7,8 +7,8 @@ backend/runtime.cjs
 backend/jena.jar
 backend/target/
 backend/pdfbox.jar
-.agents/skills/ontology/lib/
-.agents/skills/ontology/Documents.class
-.agents/skills/ontology/ontology.cjs
+.agents/skills/ontology-studio/lib/
+.agents/skills/ontology-studio/Documents.class
+.agents/skills/ontology-studio/ontology.cjs
 java/**/target/
-.agents/skills/ontology/runtime/
+.agents/skills/ontology-studio/runtime/

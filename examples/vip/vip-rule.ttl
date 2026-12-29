@@ -1,0 +1,53 @@
+PREFIX swrl:  <http://www.w3.org/2003/11/swrl#>
+PREFIX swrlb: <http://www.w3.org/2003/11/swrlb#>
+
+[ a          swrl:Imp;
+  <http://www.w3.org/2000/01/rdf-schema#label>
+          "월 구매액 기준 VIP고객 분류"@ko;
+  swrl:body  ( [ a                    swrl:ClassAtom;
+                 swrl:argument1       <urn:cafe:variable:c>;
+                 swrl:classPredicate  <https://example.org/generated#Class_%ED%9A%8C%EC%9B%90>
+               ]
+               [ a                       swrl:DatavaluedPropertyAtom;
+                 swrl:argument1          <urn:cafe:variable:c>;
+                 swrl:argument2          <urn:cafe:variable:amount>;
+                 swrl:propertyPredicate  <https://example.org/generated#DatatypeProperty_%EC%9B%94%EA%B5%AC%EB%A7%A4%EC%95%A1>
+               ]
+               [ a               swrl:BuiltinAtom;
+                 swrl:arguments  ( <urn:cafe:variable:amount> 100000 );
+                 swrl:builtin    swrlb:greaterThanOrEqual
+               ]
+             );
+  swrl:head  ( [ a                    swrl:ClassAtom;
+                 swrl:argument1       <urn:cafe:variable:c>;
+                 swrl:classPredicate  <https://example.org/generated#Class_VIP%EA%B3%A0%EA%B0%9D>
+               ]
+             )
+] .
+
+<https://example.org/generated#Class_VIP%EA%B3%A0%EA%B0%9D>
+        a       <http://www.w3.org/2002/07/owl#Class>;
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "VIP고객"@ko;
+        <http://www.w3.org/2000/01/rdf-schema#subClassOf>
+                <https://example.org/generated#Class_%ED%9A%8C%EC%9B%90> .
+
+<https://example.org/generated#Class_%ED%9A%8C%EC%9B%90>
+        a       <http://www.w3.org/2002/07/owl#Class>;
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "회원"@ko .
+
+<https://example.org/generated#DatatypeProperty_%EC%9B%94%EA%B5%AC%EB%A7%A4%EC%95%A1>
+        a       <http://www.w3.org/2002/07/owl#DatatypeProperty>;
+        <http://www.w3.org/2000/01/rdf-schema#domain>
+                <https://example.org/generated#Class_%ED%9A%8C%EC%9B%90>;
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "월구매액"@ko;
+        <http://www.w3.org/2000/01/rdf-schema#range>
+                <http://www.w3.org/2001/XMLSchema#integer> .
+
+<urn:cafe:variable:amount>
+        a       swrl:Variable .
+
+<urn:cafe:variable:c>
+        a       swrl:Variable .

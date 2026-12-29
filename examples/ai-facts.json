@@ -1,0 +1,15 @@
+{
+  "facts": [
+    {"row":0,"kind":"class","name":"회원"},
+    {"row":1,"kind":"class","name":"도서"},
+    {"row":2,"kind":"class","name":"구매 신청"},
+    {"row":3,"kind":"relation","subject":"회원","name":"작성","object":"구매 신청"},
+    {"row":4,"kind":"relation","subject":"구매 신청","name":"포함","object":"도서"},
+    {"row":5,"kind":"subclass","subject":"우수 회원","object":"회원"},
+    {"row":6,"kind":"data","subject":"도서","name":"가격","object":"integer"},
+    {"row":9,"kind":"class","name":"출판사"},
+    {"row":10,"kind":"relation","subject":"출판사","name":"도서 발행","object":"도서"},
+    {"row":11,"kind":"data","subject":"도서","name":"출간일","object":"date"},
+    {"row":12,"kind":"subclass","subject":"전자책","object":"도서"}
+  ]
+}

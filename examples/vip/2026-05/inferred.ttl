@@ -1,0 +1,10 @@
+<https://example.org/generated#Individual_guest7>
+        a       <https://example.org/generated#Class_VIP%EA%B3%A0%EA%B0%9D> .
+
+<urn:cafe:month:2026-05>
+        a       <http://www.w3.org/2002/07/owl#Ontology>;
+        <http://purl.org/dc/terms/temporal>
+                "2026-05"^^<http://www.w3.org/2001/XMLSchema#gYearMonth> .
+
+<https://example.org/generated#Individual_guest1>
+        a       <https://example.org/generated#Class_VIP%EA%B3%A0%EA%B0%9D> .

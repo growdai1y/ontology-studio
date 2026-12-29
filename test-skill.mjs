@@ -2,7 +2,7 @@ import { strict as assert } from "node:assert";
 import { extract, generate, csv } from "./extract.mjs";
 import { Parser } from "n3";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, writeFileSync, readFileSync } from "node:fs";
+import { mkdtempSync, writeFileSync, readFileSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 const line = (s) => ({ file: "x", location: "1줄", cells: [s] });
@@ -83,7 +83,7 @@ const tmp = mkdtempSync(path.join(tmpdir(), "skill-test-"));
 const run = (...args) =>
   execFileSync(
     process.execPath,
-    [".agents/skills/ontology/ontology.cjs", ...args],
+    [".agents/skills/ontology-studio/ontology.cjs", ...args],
     { encoding: "utf8", stdio: "pipe" },
   );
 const demo = path.join(tmp, "review");
@@ -108,6 +108,12 @@ writeFileSync(
 assert.equal(
   JSON.parse(run("prepare", demo, "--facts", ai, input)).candidates,
   1,
+);
+const preflight = path.join(tmp, "preflight");
+run("prepare", preflight, "examples/requirements.txt");
+assert.deepEqual(readdirSync(preflight), ["snippets.json"]);
+assert.throws(() =>
+  run("export", preflight, path.join(tmp, "rules.ttl"), "C1"),
 );
 const md = path.join(demo, "review.md");
 writeFileSync(md, readFileSync(md, "utf8").replace("[ ]", "[x]"));

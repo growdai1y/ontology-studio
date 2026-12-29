@@ -1,0 +1,4 @@
+<urn:cafe:month:2026-06>
+        a       <http://www.w3.org/2002/07/owl#Ontology>;
+        <http://purl.org/dc/terms/temporal>
+                "2026-06"^^<http://www.w3.org/2001/XMLSchema#gYearMonth> .

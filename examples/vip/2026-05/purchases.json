@@ -1,0 +1,148 @@
+[
+  {
+    "id": "guest7",
+    "total": "101400",
+    "vip": true,
+    "receipts": [
+      {
+        "payment": "pay8",
+        "order": "order8",
+        "date": "2026-05-01",
+        "amount": "24000"
+      },
+      {
+        "payment": "pay12",
+        "order": "order12",
+        "date": "2026-05-02",
+        "amount": "27400"
+      },
+      {
+        "payment": "pay14",
+        "order": "order14",
+        "date": "2026-05-22",
+        "amount": "50000"
+      }
+    ]
+  },
+  {
+    "id": "guest1",
+    "total": "100000",
+    "vip": true,
+    "receipts": [
+      {
+        "payment": "pay1",
+        "order": "order1",
+        "date": "2026-05-01",
+        "amount": "14000"
+      },
+      {
+        "payment": "pay7",
+        "order": "order7",
+        "date": "2026-05-01",
+        "amount": "8300"
+      },
+      {
+        "payment": "pay13",
+        "order": "order13",
+        "date": "2026-05-15",
+        "amount": "77700"
+      }
+    ]
+  },
+  {
+    "id": "guest8",
+    "total": "99900",
+    "vip": false,
+    "receipts": [
+      {
+        "payment": "pay9",
+        "order": "order9",
+        "date": "2026-05-02",
+        "amount": "46600"
+      },
+      {
+        "payment": "pay15",
+        "order": "order15",
+        "date": "2026-05-31",
+        "amount": "53300"
+      }
+    ]
+  },
+  {
+    "id": "guest6",
+    "total": "24000",
+    "vip": false,
+    "receipts": [
+      {
+        "payment": "pay6",
+        "order": "order6",
+        "date": "2026-05-01",
+        "amount": "24000"
+      }
+    ]
+  },
+  {
+    "id": "guest3",
+    "total": "23400",
+    "vip": false,
+    "receipts": [
+      {
+        "payment": "pay3",
+        "order": "order3",
+        "date": "2026-05-01",
+        "amount": "23400"
+      }
+    ]
+  },
+  {
+    "id": "guest2",
+    "total": "20700",
+    "vip": false,
+    "receipts": [
+      {
+        "payment": "pay2",
+        "order": "order2",
+        "date": "2026-05-01",
+        "amount": "11800"
+      },
+      {
+        "payment": "pay10",
+        "order": "order10",
+        "date": "2026-05-02",
+        "amount": "8900"
+      }
+    ]
+  },
+  {
+    "id": "guest4",
+    "total": "15900",
+    "vip": false,
+    "receipts": [
+      {
+        "payment": "pay4",
+        "order": "order4",
+        "date": "2026-05-01",
+        "amount": "4000"
+      },
+      {
+        "payment": "pay11",
+        "order": "order11",
+        "date": "2026-05-02",
+        "amount": "11900"
+      }
+    ]
+  },
+  {
+    "id": "guest5",
+    "total": "12100",
+    "vip": false,
+    "receipts": [
+      {
+        "payment": "pay5",
+        "order": "order5",
+        "date": "2026-05-01",
+        "amount": "12100"
+      }
+    ]
+  }
+]

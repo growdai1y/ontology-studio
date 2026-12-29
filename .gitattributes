@@ -2,3 +2,4 @@
 *.jar binary
 *.gz binary
 scripts/*.txt text eol=lf
+*.cmd text eol=crlf

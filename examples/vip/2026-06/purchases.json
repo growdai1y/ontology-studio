@@ -1,0 +1,28 @@
+[
+  {
+    "id": "guest1",
+    "total": "4000",
+    "vip": false,
+    "receipts": [
+      {
+        "payment": "pay17",
+        "order": "order17",
+        "date": "2026-06-02",
+        "amount": "4000"
+      }
+    ]
+  },
+  {
+    "id": "guest8",
+    "total": "4000",
+    "vip": false,
+    "receipts": [
+      {
+        "payment": "pay16",
+        "order": "order16",
+        "date": "2026-06-01",
+        "amount": "4000"
+      }
+    ]
+  }
+]

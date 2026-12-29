@@ -1,0 +1,313 @@
+[ {
+  "kind" : "class",
+  "subject" : "",
+  "name" : "회원",
+  "object" : "",
+  "description" : "카페 앱에서 주문하는 고객",
+  "evidence" : [ {
+    "file" : "용어사전.csv",
+    "location" : "2행",
+    "origin" : "Codex 예시",
+    "line" : ""
+  } ],
+  "selected" : false
+}, {
+  "kind" : "class",
+  "subject" : "",
+  "name" : "주문",
+  "object" : "",
+  "description" : "매장에서 수령할 메뉴를 신청한 거래",
+  "evidence" : [ {
+    "file" : "용어사전.csv",
+    "location" : "3행",
+    "origin" : "Codex 예시",
+    "line" : ""
+  } ],
+  "selected" : false
+}, {
+  "kind" : "class",
+  "subject" : "",
+  "name" : "주문항목",
+  "object" : "",
+  "description" : "주문에 담긴 메뉴 한 종류와 수량",
+  "evidence" : [ {
+    "file" : "용어사전.csv",
+    "location" : "4행",
+    "origin" : "Codex 예시",
+    "line" : ""
+  } ],
+  "selected" : false
+}, {
+  "kind" : "class",
+  "subject" : "",
+  "name" : "메뉴",
+  "object" : "",
+  "description" : "카페에서 판매하는 상품",
+  "evidence" : [ {
+    "file" : "용어사전.csv",
+    "location" : "5행",
+    "origin" : "Codex 예시",
+    "line" : ""
+  } ],
+  "selected" : false
+}, {
+  "kind" : "class",
+  "subject" : "",
+  "name" : "음료",
+  "object" : "",
+  "description" : "커피나 차처럼 마시는 메뉴",
+  "evidence" : [ {
+    "file" : "용어사전.csv",
+    "location" : "6행",
+    "origin" : "Codex 예시",
+    "line" : ""
+  } ],
+  "selected" : false
+}, {
+  "kind" : "class",
+  "subject" : "",
+  "name" : "디저트",
+  "object" : "",
+  "description" : "케이크나 쿠키처럼 먹는 메뉴",
+  "evidence" : [ {
+    "file" : "용어사전.csv",
+    "location" : "7행",
+    "origin" : "Codex 예시",
+    "line" : ""
+  } ],
+  "selected" : false
+}, {
+  "kind" : "class",
+  "subject" : "",
+  "name" : "매장",
+  "object" : "",
+  "description" : "주문한 상품을 준비하고 전달하는 지점",
+  "evidence" : [ {
+    "file" : "용어사전.csv",
+    "location" : "8행",
+    "origin" : "Codex 예시",
+    "line" : ""
+  } ],
+  "selected" : false
+}, {
+  "kind" : "class",
+  "subject" : "",
+  "name" : "결제",
+  "object" : "",
+  "description" : "주문 대금을 지불한 기록",
+  "evidence" : [ {
+    "file" : "용어사전.csv",
+    "location" : "9행",
+    "origin" : "Codex 예시",
+    "line" : ""
+  } ],
+  "selected" : false
+}, {
+  "kind" : "class",
+  "subject" : "",
+  "name" : "VIP고객",
+  "object" : "",
+  "description" : "해당 월의 구매액이 100000원 이상인 회원",
+  "evidence" : [ {
+    "file" : "용어사전.csv",
+    "location" : "10행",
+    "origin" : "Codex 예시",
+    "line" : ""
+  } ],
+  "selected" : false
+}, {
+  "kind" : "subclass",
+  "subject" : "VIP고객",
+  "name" : "",
+  "object" : "회원",
+  "description" : "",
+  "evidence" : [ {
+    "file" : "요구사항정의서.txt",
+    "location" : "9줄",
+    "origin" : "Codex 예시",
+    "line" : ""
+  } ],
+  "selected" : false
+}, {
+  "kind" : "subclass",
+  "subject" : "음료",
+  "name" : "",
+  "object" : "메뉴",
+  "description" : "",
+  "evidence" : [ {
+    "file" : "요구사항정의서.txt",
+    "location" : "6줄",
+    "origin" : "Codex 예시",
+    "line" : ""
+  } ],
+  "selected" : false
+}, {
+  "kind" : "subclass",
+  "subject" : "디저트",
+  "name" : "",
+  "object" : "메뉴",
+  "description" : "",
+  "evidence" : [ {
+    "file" : "요구사항정의서.txt",
+    "location" : "7줄",
+    "origin" : "Codex 예시",
+    "line" : ""
+  } ],
+  "selected" : false
+}, {
+  "kind" : "relation",
+  "subject" : "회원",
+  "name" : "생성",
+  "object" : "주문",
+  "description" : "",
+  "evidence" : [ {
+    "file" : "요구사항정의서.txt",
+    "location" : "1줄",
+    "origin" : "Codex 예시",
+    "line" : ""
+  } ],
+  "selected" : false
+}, {
+  "kind" : "relation",
+  "subject" : "주문",
+  "name" : "포함",
+  "object" : "주문항목",
+  "description" : "",
+  "evidence" : [ {
+    "file" : "요구사항정의서.txt",
+    "location" : "2줄",
+    "origin" : "Codex 예시",
+    "line" : ""
+  } ],
+  "selected" : false
+}, {
+  "kind" : "relation",
+  "subject" : "주문항목",
+  "name" : "참조",
+  "object" : "메뉴",
+  "description" : "",
+  "evidence" : [ {
+    "file" : "요구사항정의서.txt",
+    "location" : "3줄",
+    "origin" : "Codex 예시",
+    "line" : ""
+  } ],
+  "selected" : false
+}, {
+  "kind" : "relation",
+  "subject" : "주문",
+  "name" : "지정",
+  "object" : "매장",
+  "description" : "",
+  "evidence" : [ {
+    "file" : "요구사항정의서.txt",
+    "location" : "4줄",
+    "origin" : "Codex 예시",
+    "line" : ""
+  } ],
+  "selected" : false
+}, {
+  "kind" : "relation",
+  "subject" : "결제",
+  "name" : "정산",
+  "object" : "주문",
+  "description" : "",
+  "evidence" : [ {
+    "file" : "요구사항정의서.txt",
+    "location" : "5줄",
+    "origin" : "Codex 예시",
+    "line" : ""
+  } ],
+  "selected" : false
+}, {
+  "kind" : "data",
+  "subject" : "주문",
+  "name" : "주문번호",
+  "object" : "string",
+  "description" : "주문을 식별하는 번호",
+  "evidence" : [ {
+    "file" : "속성정의서.csv",
+    "location" : "2행",
+    "origin" : "Codex 예시",
+    "line" : ""
+  } ],
+  "selected" : false
+}, {
+  "kind" : "data",
+  "subject" : "주문",
+  "name" : "주문시각",
+  "object" : "dateTime",
+  "description" : "주문이 접수된 시각",
+  "evidence" : [ {
+    "file" : "속성정의서.csv",
+    "location" : "3행",
+    "origin" : "Codex 예시",
+    "line" : ""
+  } ],
+  "selected" : false
+}, {
+  "kind" : "data",
+  "subject" : "주문항목",
+  "name" : "수량",
+  "object" : "integer",
+  "description" : "같은 메뉴를 주문한 개수",
+  "evidence" : [ {
+    "file" : "속성정의서.csv",
+    "location" : "4행",
+    "origin" : "Codex 예시",
+    "line" : ""
+  } ],
+  "selected" : false
+}, {
+  "kind" : "data",
+  "subject" : "메뉴",
+  "name" : "판매가격",
+  "object" : "integer",
+  "description" : "원 단위 가격",
+  "evidence" : [ {
+    "file" : "속성정의서.csv",
+    "location" : "5행",
+    "origin" : "Codex 예시",
+    "line" : ""
+  } ],
+  "selected" : false
+}, {
+  "kind" : "data",
+  "subject" : "매장",
+  "name" : "매장명",
+  "object" : "string",
+  "description" : "고객에게 표시되는 매장 이름",
+  "evidence" : [ {
+    "file" : "속성정의서.csv",
+    "location" : "6행",
+    "origin" : "Codex 예시",
+    "line" : ""
+  } ],
+  "selected" : false
+}, {
+  "kind" : "data",
+  "subject" : "결제",
+  "name" : "결제금액",
+  "object" : "integer",
+  "description" : "실제로 지불한 원 단위 금액",
+  "evidence" : [ {
+    "file" : "속성정의서.csv",
+    "location" : "7행",
+    "origin" : "Codex 예시",
+    "line" : ""
+  } ],
+  "selected" : false
+}, {
+  "kind" : "data",
+  "subject" : "회원",
+  "name" : "월구매액",
+  "object" : "integer",
+  "description" : "선택한 달의 결제금액 합계(원)",
+  "evidence" : [ {
+    "file" : "속성정의서.csv",
+    "location" : "8행",
+    "origin" : "Codex 예시",
+    "line" : ""
+  } ],
+  "selected" : false
+} ]

@@ -1,0 +1,103 @@
+> 이전 버전의 기록입니다. 현재 사용법은 [시작 안내](../START-HERE.md)를 참고하세요.
+
+# Ontology Studio · OWL 웹 편집기
+
+## v4 실행
+
+배포 ZIP을 풀고 Node.js 22 이상과 Java 17 이상이 PATH에 있는 상태에서 해당 폴더에서 `npm start`를 실행합니다. 브라우저로 http://127.0.0.1:8080/ 을 여세요. 서버는 로컬에서만 접속할 수 있습니다. HTML만 열면 HermiT와 SHACL을 사용할 수 없습니다.
+
+## v4에서 추가된 기능
+
+### 모순 원인 확인
+
+examples/consistency.ttl을 열고 추론 탭에서 HermiT를 선택합니다. 모순 원인 분석을 누르면 두 유형 선언, 두 상속 관계, 서로소 정의로 구성된 공리 5개가 표시됩니다. 항목을 펼치면 원문 IRI를 확인할 수 있습니다. examples/hermit.ttl은 전체 모델이 일관되지만 개체가 존재할 수 없는 클래스가 있는 예제입니다. 해당 클래스 아래에서 원인 3개를 확인할 수 있습니다.
+
+논리 공리를 하나씩 제거하며 HermiT로 재검사합니다. 결과는 한 항목이라도 더 빼면 같은 모순을 재현할 수 없는 공리 집합 한 가지입니다. 모든 가능한 원인이나 공리 개수가 가장 적은 설명을 보장하지 않습니다. 설명 입력은 논리 공리 150개까지이며 모델에 따라 60초 제한에 먼저 도달할 수 있습니다.
+
+### SHACL 검증
+
+기본 커머스 모델에서 SHACL → 검증 실행을 누릅니다. 주문 101에 상품이 누락되어 위반 1건이 나타납니다. 대상 이름을 눌러 편집기로 이동하세요. 상품 유형의 개체를 만들고 주문 101의 객체 속성 값에서 상품 포함 관계로 연결한 후 다시 검사합니다. 다른 모델을 사용할 때는 제약 문서를 바꾸세요. 규칙과 보고서는 각자 파일로 저장하며 수정한 규칙은 새로고침 전에 저장해야 합니다.
+
+Java 프로세스에서 Apache Jena 5.4.0의 SHACL 라이브러리를 사용합니다. 별도 Fuseki 서버는 시작하지 않습니다. 명시된 데이터에만 적용하며 명시적인 sh:targetClass, sh:targetNode, sh:targetSubjectsOf 또는 sh:targetObjectsOf가 있는 Turtle 규칙이 필요합니다. SPARQL 및 실행형 제약은 범위 밖입니다. 위반 없음은 검증 대상이 하나도 없을 때도 나타날 수 있습니다. 화면에는 최대 1,000건을 표시하고 보고서에는 전체 결과를 담습니다.
+
+### 로컬 Imports
+
+examples/root.ttl을 열면 Imports 탭으로 전환됩니다. 참조 파일 선택에서 examples/sales.ttl과 examples/core.ttl을 선택합니다. 하나라도 누락되면 병합할 수 없습니다. 온톨로지 IRI와 버전 IRI를 확인하고 현재 모델에 병합을 누릅니다. 가져온 클래스와 관계가 편집 및 추론에 반영됩니다. 원본 파일은 그대로 유지되며 실행 취소로 이전 모델을 복구할 수 있습니다.
+
+각 참조 파일에는 명명된 owl:Ontology 선언 하나가 필요합니다. 절대 IRI를 권장합니다. 인터넷에서 자동으로 다운로드하지 않습니다. 참조된 파일만 재귀적으로 한 번씩 병합하고 owl:imports 및 가져온 온톨로지의 타입·버전 선언을 제거합니다. 별도 파일의 변경 사항은 자동 동기화되지 않습니다. SHACL과 HermiT는 미해결 imports가 있으면 실행하지 않습니다.
+
+### 분석 및 검증 기록
+
+REA JVM으로 Protégé 5.6.6의 ExplanationManager 계열 및 MissingImportWizard, OntologyImportWizard, GetImportsVisitor 등 클래스 6개를 추가 분석했습니다. evidence/explanations에 해당 멤버 해시와 결과가 있습니다. 설명 서비스와 가져오기 목록 관리 구조를 참고했습니다. 공리 제거 알고리즘, 로컬 파일 매칭, Jena 검증은 웹 버전에서 독립 구현했습니다. npm test는 기본 편집 및 참조 병합 검사를 포함합니다. DL_TEST=1 npm test로 HermiT와 Jena 통합 검사를 함께 실행합니다. JSON 요청 본문은 모델과 규칙을 합쳐 2 MiB까지 허용합니다.
+
+## HermiT 사용 예시
+
+1. 추론 탭에서 ‘추론 예제 열기’를 누릅니다. 현재 문서를 바꾸기 전 별도로 저장하세요.
+2. 추론 탭으로 돌아가 ‘HermiT · OWL 2 DL’을 선택합니다. 모델 변경 후 추론 탭을 다시 열면 재계산됩니다.
+3. 구매금액 1,500만 원인 홍길동이 우수고객으로 분류되고 주문 서비스의 인증 서비스 의존 관계가 도출됩니다. ‘고객이면서 상품인 항목’은 개체가 존재할 수 없는 클래스로 표시됩니다. 인스턴스가 없으므로 이 정의만으로 전체 모델이 모순이 되지는 않습니다.
+4. SPARQL에서 아래 질의를 실행하고 ‘추론 포함’을 켜 HermiT 결과를 비교합니다. false에서 true로 바뀝니다.
+
+```sparql
+ASK { <https://example.org/shop#Hong> a <https://example.org/shop#VIP> }
+```
+
+5. examples/consistency.ttl을 열어 HermiT를 실행하면 온톨로지 전체 모순으로 분류와 내보내기가 중단됩니다. 원본 저장은 계속 가능합니다.
+
+### 구현과 한계
+
+Protégé 5.6.6의 OWLReasonerManagerImpl 및 ClassificationRunner 등 5개 클래스를 REA JVM으로 추가 분석했습니다. evidence/manager에 분석 대상 해시와 결과가 있습니다. 일관성 검사, 선택한 추론 작업의 사전 계산, 자원 해제 흐름을 참고해 로컬 Node 서버와 Java 실행부를 독립 구현했습니다. 논리 계산에는 기존 OWL API 5.1.20과 HermiT 1.4.5.519를 사용합니다. 요청마다 격리된 Java 프로세스를 실행하고 종료합니다. Protégé 플러그인이나 자체 제작 DL 알고리즘은 포함하지 않습니다.
+
+OWL 2 DL 프로파일 검사 후 일관성, 충족 불가능한 명명 클래스, 명명 클래스 간 상속과 동등 관계, 개체 유형, 객체·데이터 속성 계층, 명명된 개체 간 객체 속성 값을 확인합니다. 표, TTL 추가분 및 SPARQL에는 이 범위의 새 문장만 사용합니다. 전체 논리적 귀결의 열거, 익명 개체 생성은 제공하지 않습니다. 입력은 최대 2 MiB의 N-Triples이고 미해결 owl:imports는 차단합니다. 동시에 1개 요청만 허용하며 Java 힙 512 MiB, 실행 60초, 원본 중복 제거 전 후보 50,000건을 상한으로 둡니다. 신뢰할 수 있는 모델을 로컬에서 사용하세요.
+
+배포본에는 실행용 클래스와 원본 Maven JAR이 들어 있습니다. 소스에서 다시 만들 때는 Node.js, JDK 17 이상, Maven을 설치하고 npm ci, npm run dependencies, npm run compile, npm run build 순서로 실행합니다. API 변경 후에는 npm run build로 runtime.cjs도 갱신해야 합니다. Linux에서 DL_TEST=1 npm test로 통합 테스트를 실행합니다. Java 구성 요소는 backend/pom.xml 및 backend/dependencies.txt에서 확인할 수 있습니다. 각 JAR에 포함된 라이선스와 고지를 참조하세요.
+
+## 작업 시작
+
+ 처음에는 커머스 예시가 열립니다. 새 파일로 온톨로지 이름과 기본 IRI를 설정하거나 열기에서 Turtle 파일을 선택하세요. 작업은 현재 브라우저의 로컬 저장소 한 곳에 보관됩니다. 작업 전환 전과 종료 전에 TTL 저장을 권장합니다. 서버로 전송하지 않습니다.
+
+## 기존 웹 기능
+
+- **브라우저 규칙** 옵션은 원본과 분리된 결과 및 적용 규칙을 표시합니다. 명명된 클래스와 속성 계층 이행, 유형 전파, 동등 클래스·속성의 양방향 상속, 역속성, 도메인과 범위를 처리합니다. 동일 개체가 owl:disjointWith로 연결된 두 클래스에 동시에 속하는지 검사합니다. examples/consistency.ttl 파일을 열어 VIP → 회원 → 고객 상속으로 생긴 상품과 고객의 충돌을 확인할 수 있습니다. 익명 제약과 데이터 타입 추론은 적용하지 않습니다.
+- **SPARQL** 탭에서 질의 실행 후 추론 포함을 선택해 다시 실행하면 상위 유형도 조회됩니다. Oxigraph WebAssembly가 브라우저 내부에서 SELECT, ASK, CONSTRUCT, DESCRIBE를 처리합니다. 쓰기 질의는 지원하지 않습니다. 결과 표와 JSON은 처음 1,000행까지 제공하며 질의 자체는 모두 실행하므로 큰 그래프에는 LIMIT을 사용하세요. 웹 워커 작업 제한은 20초이며 추론은 최대 25,000개 신규 문장까지 계산합니다.
+- **Fuseki** 탭에서 데이터셋 주소(예시 http://localhost:3030/knowledge)와 명명 그래프의 HTTP(S) IRI를 입력합니다. 서버에서 불러오기는 GET, 서버에 저장은 확인 후 PUT으로 대상 그래프 전체를 교체합니다. 공유 그래프의 최신 내용은 먼저 별도로 백업하세요. 병합, 변경 충돌 감지, 인증 설정은 없습니다. 브라우저에서 접근 가능하고 교차 출처 요청을 허용하는 서버가 필요합니다. 편집기와 Fuseki의 자동 동기화는 없습니다.
+- **RDF/XML** 버튼은 현재 원본 모델을 .rdf로 내려받습니다. 열기에서 XML 형식의 .owl, .rdf, .xml도 사용할 수 있습니다. OWL/XML과 RDF/XML은 다른 구문입니다.
+- **실행**은 압축 해제 후 Node 24에서 npm start로 로컬 서버를 시작하고 http://127.0.0.1:8080/ 에 접속하세요. HermiT를 쓰려면 backend 폴더를 함께 유지하세요. 단일 HTML 직접 열기는 브라우저 보안 설정에 따라 제한될 수 있습니다.
+
+## 사용 예
+
+1. 클래스 탭에서 주문을 선택합니다. 상위 클래스의 제약 추가에서 상품 포함, some, 상품을 선택합니다.
+2. 소속 개체의 새 개체로 주문 102와 Order102를 입력합니다. 개체 탭에 주문 유형이 연결됩니다.
+3. 데이터 속성 값에서 주문 금액, 42000, xsd:decimal을 입력합니다. 객체 속성 값에서 주문 고객과 고객 1을 연결합니다.
+4. TTL 저장 후 다시 열어 확인합니다. 저장 파일은 Turtle 호환 N-Triples 구문을 사용합니다. 주석의 언어와 데이터 타입은 유지하며 원본 접두사, 공백, 주석문, 익명 노드 ID는 달라질 수 있습니다.
+
+## REA 분석 기록
+
+분석 기준은 [Protégé Desktop 5.6.6 OWL 편집기 JAR](https://repo.maven.apache.org/maven2/edu/stanford/protege/protege-editor-owl/5.6.6/protege-editor-owl-5.6.6.jar)입니다. 원본 SHA-256은 504fc4607633ba713f12d709bb96dd21ac7d9ca03ca86782d5bf275516bcadde 입니다.
+
+[REA 스킬](https://github.com/morluto/rea/blob/659bea0dcd8ef85c32539549185d0c2d750c74f2/.agents/skills/reverse-engineer-anything/SKILL.md)의 JVM 절차를 적용했습니다. npm rea-agents 7.2.0 CLI에는 해당 명령이 없어 같은 저장소 커밋의 src/composition/jvm.ts를 esbuild로 번들하고 createJvmAnalysisProvider를 직접 호출했습니다. evidence/run.cjs는 당시 사용한 호출 코드이며 앱의 실행 의존성이 아닙니다. evidence/members.sha256의 11개 원본 멤버를 상대 경로 그대로 frames.jar로 묶고 Vineflower 1.11.1로 정적 분석했습니다. evidence 폴더에 도구 점검과 실행 결과 JSON을 담았습니다. 배포본의 바이트코드와 복원한 Java는 실행하거나 웹 앱에 포함하지 않았습니다.
+
+| 배포본 근거 | 확인한 구조 | 웹 구현 |
+|---|---|---|
+| plugin.xml | OWLClassesTab, OWLObjectPropertiesTab, OWLDataPropertiesTab, OWLIndividualsTab, OWLAnnotationsPropertiesTab | 엔티티 종류별 탐색 |
+| OWLClassDescriptionFrame | EquivalentClasses, SubClass, Members, DisjointClasses 등 | 동등·상위·서로소 클래스, 소속 개체와 일부 익명 제약 |
+| OWLObjectPropertyDescriptionFrame 및 DomainsAndRangesFrame | SuperProperty, Inverse, Domain, Range, Equivalent, Disjoint, Chain | 명명된 속성 간 관계와 정의역·치역. 속성 체인 폼 제외 |
+| OWLDataPropertyDescriptionFrame 및 DomainsAndRangesFrame | 상위·동등·배타 속성 및 도메인과 범위 | 클래스와 XSD 타입 선택 |
+| OWLIndividualFrame 및 OWLIndividualPropertyAssertionsFrame | 유형, 동일·다른 개체, 긍정 및 부정 속성 단언 | 유형과 개체 관계, 긍정 객체·데이터 값 |
+| CreateInstanceOfSelectedClassAction | getLastSelectedClass → getOWLClassAssertionAxiom → AddAxiom | 선택 클래스에서 새 개체 생성 시 rdf:type 동시 추가 |
+| OWLAnnotationPropertyDescriptionFrame | 도메인·범위 및 상위 주석 속성 | 명명된 클래스와 상위 주석 속성 선택 |
+| OWLDatatypeDescriptionFrame, OWLOntologyFrame | 데이터 타입 정의 및 추론 공리 | 전용 화면 미구현 |
+
+## 범위와 검증
+
+정적 분석으로 확인한 구조를 참고해 독립 구현했습니다. 원본 런타임과의 동등성은 확인하지 않았습니다. 한글 화면, 사용처, RDF 원문, 로컬 기록, 제약 입력 방식은 웹 설계 선택입니다. legacy 폴더의 기존 그래프 데모는 별개 앱이며 동기화되지 않습니다.
+
+명시적으로 선언된 명명 엔티티를 편집합니다. 임의의 OWL 문장 전체를 시각적으로 편집할 수는 없습니다. 미지원 문장도 원본 RDF 그래프에 남기지만 엔티티 삭제 시 참조 문장이 제거되므로 백업하세요. 원격 imports 자동 로딩과 AI 추출은 지원하지 않습니다.
+
+Node 24 환경에서 npm ci 후 npm run build로 독립 HTML을 생성합니다. npm test는 /usr/bin/chromium이 있는 Linux에서 Playwright로 로컬 응답을 제공하여 하위 클래스와 개체 생성, 제약, 타입이 있는 값, 재로드, Turtle 왕복, 실행 취소와 다시 실행을 점검합니다.
+
+
+## 추가 REA 분석과 테스트
+
+동일한 Protégé JAR에서 추론 관련 클래스 4개를 추가 추출했습니다. evidence/inference에 추출한 멤버의 해시와 REA JVM 실행 기록을 첨부했습니다. InferredAxiomsFrameSection의 복원 코드에 상위 클래스, 클래스 단언, 하위 객체·데이터 속성 공리 생성기가 등록되어 있습니다. InferredOWLClassHierarchyViewComponent와 InferredSuperClassHierarchyViewComponent는 추론용 계층 공급자를 참조합니다. 웹에서는 이 구분을 참고해 별도의 결과 표를 구현했습니다. 실제 규칙 엔진은 독립 구현이며 Protégé의 추론기와 동등하지 않습니다.
+
+npm test로 추론, 충돌 감지, SPARQL, RDF/XML 왕복도 확인합니다. 별도 Fuseki 통합 테스트는 localhost:31309/test에 쓰기 가능한 일회용 메모리 데이터셋을 실행한 뒤 FUSEKI_TEST=1 npm test 로 수행합니다. 이 옵션은 테스트용 명명 그래프를 생성합니다. 개발 중에는 Apache Jena Fuseki 5.4.0으로 검증했습니다.

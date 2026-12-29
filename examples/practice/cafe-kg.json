@@ -1,0 +1,1940 @@
+{
+  "nodes": [
+    {
+      "id": "guest1",
+      "type": "회원",
+      "label": "김하늘",
+      "row": 1
+    },
+    {
+      "id": "order1",
+      "type": "주문",
+      "label": "주문 1042",
+      "row": 1
+    },
+    {
+      "id": "pay1",
+      "type": "결제",
+      "label": "카드 결제",
+      "row": 2
+    },
+    {
+      "id": "store1",
+      "type": "매장",
+      "label": "성수점",
+      "row": 3
+    },
+    {
+      "id": "line1",
+      "type": "주문항목",
+      "label": "항목 1",
+      "row": 4
+    },
+    {
+      "id": "line2",
+      "type": "주문항목",
+      "label": "항목 2",
+      "row": 5
+    },
+    {
+      "id": "drink1",
+      "type": "음료",
+      "label": "아메리카노",
+      "row": 4
+    },
+    {
+      "id": "cake1",
+      "type": "디저트",
+      "label": "치즈케이크",
+      "row": 5
+    },
+    {
+      "id": "guest2",
+      "type": "회원",
+      "label": "박서윤",
+      "row": 6
+    },
+    {
+      "id": "order2",
+      "type": "주문",
+      "label": "주문 1043",
+      "row": 6
+    },
+    {
+      "id": "pay2",
+      "type": "결제",
+      "label": "간편결제 결제 1043",
+      "row": 7
+    },
+    {
+      "id": "line3",
+      "type": "주문항목",
+      "label": "항목 3",
+      "row": 9
+    },
+    {
+      "id": "menu2",
+      "type": "음료",
+      "label": "카페라테",
+      "row": 9
+    },
+    {
+      "id": "line4",
+      "type": "주문항목",
+      "label": "항목 4",
+      "row": 10
+    },
+    {
+      "id": "menu10",
+      "type": "디저트",
+      "label": "소금빵",
+      "row": 10
+    },
+    {
+      "id": "guest3",
+      "type": "회원",
+      "label": "최유진",
+      "row": 11
+    },
+    {
+      "id": "order3",
+      "type": "주문",
+      "label": "주문 1044",
+      "row": 11
+    },
+    {
+      "id": "pay3",
+      "type": "결제",
+      "label": "카드 결제 1044",
+      "row": 12
+    },
+    {
+      "id": "store2",
+      "type": "매장",
+      "label": "연남점",
+      "row": 13
+    },
+    {
+      "id": "line5",
+      "type": "주문항목",
+      "label": "항목 5",
+      "row": 14
+    },
+    {
+      "id": "menu5",
+      "type": "음료",
+      "label": "콜드브루",
+      "row": 14
+    },
+    {
+      "id": "line6",
+      "type": "주문항목",
+      "label": "항목 6",
+      "row": 15
+    },
+    {
+      "id": "menu7",
+      "type": "음료",
+      "label": "자몽 에이드",
+      "row": 15
+    },
+    {
+      "id": "line7",
+      "type": "주문항목",
+      "label": "항목 7",
+      "row": 16
+    },
+    {
+      "id": "menu11",
+      "type": "디저트",
+      "label": "버터 크루아상",
+      "row": 16
+    },
+    {
+      "id": "guest4",
+      "type": "회원",
+      "label": "정도현",
+      "row": 17
+    },
+    {
+      "id": "order4",
+      "type": "주문",
+      "label": "주문 1045",
+      "row": 17
+    },
+    {
+      "id": "pay4",
+      "type": "결제",
+      "label": "현금 결제 1045",
+      "row": 18
+    },
+    {
+      "id": "store3",
+      "type": "매장",
+      "label": "광화문점",
+      "row": 19
+    },
+    {
+      "id": "line8",
+      "type": "주문항목",
+      "label": "항목 8",
+      "row": 20
+    },
+    {
+      "id": "guest5",
+      "type": "회원",
+      "label": "이봄",
+      "row": 21
+    },
+    {
+      "id": "order5",
+      "type": "주문",
+      "label": "주문 1046",
+      "row": 21
+    },
+    {
+      "id": "pay5",
+      "type": "결제",
+      "label": "카드 결제 1046",
+      "row": 22
+    },
+    {
+      "id": "line9",
+      "type": "주문항목",
+      "label": "항목 9",
+      "row": 24
+    },
+    {
+      "id": "menu6",
+      "type": "음료",
+      "label": "말차라테",
+      "row": 24
+    },
+    {
+      "id": "line10",
+      "type": "주문항목",
+      "label": "항목 10",
+      "row": 25
+    },
+    {
+      "id": "menu14",
+      "type": "디저트",
+      "label": "티라미수",
+      "row": 25
+    },
+    {
+      "id": "guest6",
+      "type": "회원",
+      "label": "윤지호",
+      "row": 26
+    },
+    {
+      "id": "order6",
+      "type": "주문",
+      "label": "주문 1047",
+      "row": 26
+    },
+    {
+      "id": "pay6",
+      "type": "결제",
+      "label": "간편결제 결제 1047",
+      "row": 27
+    },
+    {
+      "id": "line11",
+      "type": "주문항목",
+      "label": "항목 11",
+      "row": 29
+    },
+    {
+      "id": "menu3",
+      "type": "음료",
+      "label": "바닐라라테",
+      "row": 29
+    },
+    {
+      "id": "line12",
+      "type": "주문항목",
+      "label": "항목 12",
+      "row": 30
+    },
+    {
+      "id": "menu4",
+      "type": "음료",
+      "label": "플랫화이트",
+      "row": 30
+    },
+    {
+      "id": "line13",
+      "type": "주문항목",
+      "label": "항목 13",
+      "row": 31
+    },
+    {
+      "id": "menu12",
+      "type": "디저트",
+      "label": "초코 브라우니",
+      "row": 31
+    },
+    {
+      "id": "order7",
+      "type": "주문",
+      "label": "주문 1048",
+      "row": 32
+    },
+    {
+      "id": "pay7",
+      "type": "결제",
+      "label": "카드 결제 1048",
+      "row": 33
+    },
+    {
+      "id": "line14",
+      "type": "주문항목",
+      "label": "항목 14",
+      "row": 35
+    },
+    {
+      "id": "menu8",
+      "type": "음료",
+      "label": "얼그레이",
+      "row": 35
+    },
+    {
+      "id": "line15",
+      "type": "주문항목",
+      "label": "항목 15",
+      "row": 36
+    },
+    {
+      "id": "menu13",
+      "type": "디저트",
+      "label": "블루베리 스콘",
+      "row": 36
+    },
+    {
+      "id": "guest7",
+      "type": "회원",
+      "label": "한나래",
+      "row": 37
+    },
+    {
+      "id": "order8",
+      "type": "주문",
+      "label": "주문 1049",
+      "row": 37
+    },
+    {
+      "id": "pay8",
+      "type": "결제",
+      "label": "간편결제 결제 1049",
+      "row": 38
+    },
+    {
+      "id": "line16",
+      "type": "주문항목",
+      "label": "항목 16",
+      "row": 40
+    },
+    {
+      "id": "menu9",
+      "type": "음료",
+      "label": "딸기 스무디",
+      "row": 40
+    },
+    {
+      "id": "line17",
+      "type": "주문항목",
+      "label": "항목 17",
+      "row": 41
+    },
+    {
+      "id": "menu15",
+      "type": "디저트",
+      "label": "휘낭시에",
+      "row": 41
+    },
+    {
+      "id": "guest8",
+      "type": "회원",
+      "label": "김세진",
+      "row": 42
+    },
+    {
+      "id": "order9",
+      "type": "주문",
+      "label": "주문 1050",
+      "row": 42
+    },
+    {
+      "id": "pay9",
+      "type": "결제",
+      "label": "카드 결제 1050",
+      "row": 43
+    },
+    {
+      "id": "line18",
+      "type": "주문항목",
+      "label": "항목 18",
+      "row": 45
+    },
+    {
+      "id": "line19",
+      "type": "주문항목",
+      "label": "항목 19",
+      "row": 46
+    },
+    {
+      "id": "line20",
+      "type": "주문항목",
+      "label": "항목 20",
+      "row": 47
+    },
+    {
+      "id": "order10",
+      "type": "주문",
+      "label": "주문 1051",
+      "row": 48
+    },
+    {
+      "id": "pay10",
+      "type": "결제",
+      "label": "현금 결제 1051",
+      "row": 49
+    },
+    {
+      "id": "line21",
+      "type": "주문항목",
+      "label": "항목 21",
+      "row": 51
+    },
+    {
+      "id": "line22",
+      "type": "주문항목",
+      "label": "항목 22",
+      "row": 52
+    },
+    {
+      "id": "order11",
+      "type": "주문",
+      "label": "주문 1052",
+      "row": 53
+    },
+    {
+      "id": "pay11",
+      "type": "결제",
+      "label": "카드 결제 1052",
+      "row": 54
+    },
+    {
+      "id": "line23",
+      "type": "주문항목",
+      "label": "항목 23",
+      "row": 56
+    },
+    {
+      "id": "line24",
+      "type": "주문항목",
+      "label": "항목 24",
+      "row": 57
+    },
+    {
+      "id": "line25",
+      "type": "주문항목",
+      "label": "항목 25",
+      "row": 58
+    },
+    {
+      "id": "order12",
+      "type": "주문",
+      "label": "주문 1053",
+      "row": 59
+    },
+    {
+      "id": "pay12",
+      "type": "결제",
+      "label": "간편결제 결제 1053",
+      "row": 60
+    },
+    {
+      "id": "line26",
+      "type": "주문항목",
+      "label": "항목 26",
+      "row": 62
+    },
+    {
+      "id": "line27",
+      "type": "주문항목",
+      "label": "항목 27",
+      "row": 63
+    },
+    {
+      "id": "line28",
+      "type": "주문항목",
+      "label": "항목 28",
+      "row": 64
+    },
+    {
+      "id": "order13",
+      "type": "주문",
+      "label": "주문 1054",
+      "row": 65
+    },
+    {
+      "id": "pay13",
+      "type": "결제",
+      "label": "카드 결제 1054",
+      "row": 66
+    },
+    {
+      "id": "line29",
+      "type": "주문항목",
+      "label": "항목 29",
+      "row": 68
+    },
+    {
+      "id": "line30",
+      "type": "주문항목",
+      "label": "항목 30",
+      "row": 69
+    },
+    {
+      "id": "order14",
+      "type": "주문",
+      "label": "주문 1055",
+      "row": 70
+    },
+    {
+      "id": "pay14",
+      "type": "결제",
+      "label": "간편결제 결제 1055",
+      "row": 71
+    },
+    {
+      "id": "line31",
+      "type": "주문항목",
+      "label": "항목 31",
+      "row": 73
+    },
+    {
+      "id": "order15",
+      "type": "주문",
+      "label": "주문 1056",
+      "row": 74
+    },
+    {
+      "id": "pay15",
+      "type": "결제",
+      "label": "카드 결제 1056",
+      "row": 75
+    },
+    {
+      "id": "line32",
+      "type": "주문항목",
+      "label": "항목 32",
+      "row": 77
+    },
+    {
+      "id": "line33",
+      "type": "주문항목",
+      "label": "항목 33",
+      "row": 78
+    },
+    {
+      "id": "order16",
+      "type": "주문",
+      "label": "주문 1057",
+      "row": 79
+    },
+    {
+      "id": "pay16",
+      "type": "결제",
+      "label": "카드 결제 1057",
+      "row": 80
+    },
+    {
+      "id": "line34",
+      "type": "주문항목",
+      "label": "항목 34",
+      "row": 82
+    },
+    {
+      "id": "order17",
+      "type": "주문",
+      "label": "주문 1058",
+      "row": 83
+    },
+    {
+      "id": "pay17",
+      "type": "결제",
+      "label": "카드 결제 1058",
+      "row": 84
+    },
+    {
+      "id": "line35",
+      "type": "주문항목",
+      "label": "항목 35",
+      "row": 86
+    }
+  ],
+  "edges": [
+    {
+      "source": "guest1",
+      "property": "생성",
+      "target": "order1",
+      "row": 1
+    },
+    {
+      "source": "pay1",
+      "property": "정산",
+      "target": "order1",
+      "row": 2
+    },
+    {
+      "source": "order1",
+      "property": "지정",
+      "target": "store1",
+      "row": 3
+    },
+    {
+      "source": "order1",
+      "property": "포함",
+      "target": "line1",
+      "row": 4
+    },
+    {
+      "source": "order1",
+      "property": "포함",
+      "target": "line2",
+      "row": 5
+    },
+    {
+      "source": "line1",
+      "property": "참조",
+      "target": "drink1",
+      "row": 4
+    },
+    {
+      "source": "line2",
+      "property": "참조",
+      "target": "cake1",
+      "row": 5
+    },
+    {
+      "source": "guest2",
+      "property": "생성",
+      "target": "order2",
+      "row": 6
+    },
+    {
+      "source": "pay2",
+      "property": "정산",
+      "target": "order2",
+      "row": 7
+    },
+    {
+      "source": "order2",
+      "property": "지정",
+      "target": "store1",
+      "row": 8
+    },
+    {
+      "source": "order2",
+      "property": "포함",
+      "target": "line3",
+      "row": 9
+    },
+    {
+      "source": "line3",
+      "property": "참조",
+      "target": "menu2",
+      "row": 9
+    },
+    {
+      "source": "order2",
+      "property": "포함",
+      "target": "line4",
+      "row": 10
+    },
+    {
+      "source": "line4",
+      "property": "참조",
+      "target": "menu10",
+      "row": 10
+    },
+    {
+      "source": "guest3",
+      "property": "생성",
+      "target": "order3",
+      "row": 11
+    },
+    {
+      "source": "pay3",
+      "property": "정산",
+      "target": "order3",
+      "row": 12
+    },
+    {
+      "source": "order3",
+      "property": "지정",
+      "target": "store2",
+      "row": 13
+    },
+    {
+      "source": "order3",
+      "property": "포함",
+      "target": "line5",
+      "row": 14
+    },
+    {
+      "source": "line5",
+      "property": "참조",
+      "target": "menu5",
+      "row": 14
+    },
+    {
+      "source": "order3",
+      "property": "포함",
+      "target": "line6",
+      "row": 15
+    },
+    {
+      "source": "line6",
+      "property": "참조",
+      "target": "menu7",
+      "row": 15
+    },
+    {
+      "source": "order3",
+      "property": "포함",
+      "target": "line7",
+      "row": 16
+    },
+    {
+      "source": "line7",
+      "property": "참조",
+      "target": "menu11",
+      "row": 16
+    },
+    {
+      "source": "guest4",
+      "property": "생성",
+      "target": "order4",
+      "row": 17
+    },
+    {
+      "source": "pay4",
+      "property": "정산",
+      "target": "order4",
+      "row": 18
+    },
+    {
+      "source": "order4",
+      "property": "지정",
+      "target": "store3",
+      "row": 19
+    },
+    {
+      "source": "order4",
+      "property": "포함",
+      "target": "line8",
+      "row": 20
+    },
+    {
+      "source": "line8",
+      "property": "참조",
+      "target": "drink1",
+      "row": 20
+    },
+    {
+      "source": "guest5",
+      "property": "생성",
+      "target": "order5",
+      "row": 21
+    },
+    {
+      "source": "pay5",
+      "property": "정산",
+      "target": "order5",
+      "row": 22
+    },
+    {
+      "source": "order5",
+      "property": "지정",
+      "target": "store2",
+      "row": 23
+    },
+    {
+      "source": "order5",
+      "property": "포함",
+      "target": "line9",
+      "row": 24
+    },
+    {
+      "source": "line9",
+      "property": "참조",
+      "target": "menu6",
+      "row": 24
+    },
+    {
+      "source": "order5",
+      "property": "포함",
+      "target": "line10",
+      "row": 25
+    },
+    {
+      "source": "line10",
+      "property": "참조",
+      "target": "menu14",
+      "row": 25
+    },
+    {
+      "source": "guest6",
+      "property": "생성",
+      "target": "order6",
+      "row": 26
+    },
+    {
+      "source": "pay6",
+      "property": "정산",
+      "target": "order6",
+      "row": 27
+    },
+    {
+      "source": "order6",
+      "property": "지정",
+      "target": "store3",
+      "row": 28
+    },
+    {
+      "source": "order6",
+      "property": "포함",
+      "target": "line11",
+      "row": 29
+    },
+    {
+      "source": "line11",
+      "property": "참조",
+      "target": "menu3",
+      "row": 29
+    },
+    {
+      "source": "order6",
+      "property": "포함",
+      "target": "line12",
+      "row": 30
+    },
+    {
+      "source": "line12",
+      "property": "참조",
+      "target": "menu4",
+      "row": 30
+    },
+    {
+      "source": "order6",
+      "property": "포함",
+      "target": "line13",
+      "row": 31
+    },
+    {
+      "source": "line13",
+      "property": "참조",
+      "target": "menu12",
+      "row": 31
+    },
+    {
+      "source": "guest1",
+      "property": "생성",
+      "target": "order7",
+      "row": 32
+    },
+    {
+      "source": "pay7",
+      "property": "정산",
+      "target": "order7",
+      "row": 33
+    },
+    {
+      "source": "order7",
+      "property": "지정",
+      "target": "store1",
+      "row": 34
+    },
+    {
+      "source": "order7",
+      "property": "포함",
+      "target": "line14",
+      "row": 35
+    },
+    {
+      "source": "line14",
+      "property": "참조",
+      "target": "menu8",
+      "row": 35
+    },
+    {
+      "source": "order7",
+      "property": "포함",
+      "target": "line15",
+      "row": 36
+    },
+    {
+      "source": "line15",
+      "property": "참조",
+      "target": "menu13",
+      "row": 36
+    },
+    {
+      "source": "guest7",
+      "property": "생성",
+      "target": "order8",
+      "row": 37
+    },
+    {
+      "source": "pay8",
+      "property": "정산",
+      "target": "order8",
+      "row": 38
+    },
+    {
+      "source": "order8",
+      "property": "지정",
+      "target": "store2",
+      "row": 39
+    },
+    {
+      "source": "order8",
+      "property": "포함",
+      "target": "line16",
+      "row": 40
+    },
+    {
+      "source": "line16",
+      "property": "참조",
+      "target": "menu9",
+      "row": 40
+    },
+    {
+      "source": "order8",
+      "property": "포함",
+      "target": "line17",
+      "row": 41
+    },
+    {
+      "source": "line17",
+      "property": "참조",
+      "target": "menu15",
+      "row": 41
+    },
+    {
+      "source": "guest8",
+      "property": "생성",
+      "target": "order9",
+      "row": 42
+    },
+    {
+      "source": "pay9",
+      "property": "정산",
+      "target": "order9",
+      "row": 43
+    },
+    {
+      "source": "order9",
+      "property": "지정",
+      "target": "store3",
+      "row": 44
+    },
+    {
+      "source": "order9",
+      "property": "포함",
+      "target": "line18",
+      "row": 45
+    },
+    {
+      "source": "line18",
+      "property": "참조",
+      "target": "drink1",
+      "row": 45
+    },
+    {
+      "source": "order9",
+      "property": "포함",
+      "target": "line19",
+      "row": 46
+    },
+    {
+      "source": "line19",
+      "property": "참조",
+      "target": "menu2",
+      "row": 46
+    },
+    {
+      "source": "order9",
+      "property": "포함",
+      "target": "line20",
+      "row": 47
+    },
+    {
+      "source": "line20",
+      "property": "참조",
+      "target": "menu10",
+      "row": 47
+    },
+    {
+      "source": "guest2",
+      "property": "생성",
+      "target": "order10",
+      "row": 48
+    },
+    {
+      "source": "pay10",
+      "property": "정산",
+      "target": "order10",
+      "row": 49
+    },
+    {
+      "source": "order10",
+      "property": "지정",
+      "target": "store1",
+      "row": 50
+    },
+    {
+      "source": "order10",
+      "property": "포함",
+      "target": "line21",
+      "row": 51
+    },
+    {
+      "source": "line21",
+      "property": "참조",
+      "target": "menu4",
+      "row": 51
+    },
+    {
+      "source": "order10",
+      "property": "포함",
+      "target": "line22",
+      "row": 52
+    },
+    {
+      "source": "line22",
+      "property": "참조",
+      "target": "menu11",
+      "row": 52
+    },
+    {
+      "source": "guest4",
+      "property": "생성",
+      "target": "order11",
+      "row": 53
+    },
+    {
+      "source": "pay11",
+      "property": "정산",
+      "target": "order11",
+      "row": 54
+    },
+    {
+      "source": "order11",
+      "property": "지정",
+      "target": "store3",
+      "row": 55
+    },
+    {
+      "source": "order11",
+      "property": "포함",
+      "target": "line23",
+      "row": 56
+    },
+    {
+      "source": "line23",
+      "property": "참조",
+      "target": "menu2",
+      "row": 56
+    },
+    {
+      "source": "order11",
+      "property": "포함",
+      "target": "line24",
+      "row": 57
+    },
+    {
+      "source": "line24",
+      "property": "참조",
+      "target": "menu12",
+      "row": 57
+    },
+    {
+      "source": "order11",
+      "property": "포함",
+      "target": "line25",
+      "row": 58
+    },
+    {
+      "source": "line25",
+      "property": "참조",
+      "target": "menu15",
+      "row": 58
+    },
+    {
+      "source": "guest7",
+      "property": "생성",
+      "target": "order12",
+      "row": 59
+    },
+    {
+      "source": "pay12",
+      "property": "정산",
+      "target": "order12",
+      "row": 60
+    },
+    {
+      "source": "order12",
+      "property": "지정",
+      "target": "store2",
+      "row": 61
+    },
+    {
+      "source": "order12",
+      "property": "포함",
+      "target": "line26",
+      "row": 62
+    },
+    {
+      "source": "line26",
+      "property": "참조",
+      "target": "menu5",
+      "row": 62
+    },
+    {
+      "source": "order12",
+      "property": "포함",
+      "target": "line27",
+      "row": 63
+    },
+    {
+      "source": "line27",
+      "property": "참조",
+      "target": "menu6",
+      "row": 63
+    },
+    {
+      "source": "order12",
+      "property": "포함",
+      "target": "line28",
+      "row": 64
+    },
+    {
+      "source": "line28",
+      "property": "참조",
+      "target": "cake1",
+      "row": 64
+    },
+    {
+      "source": "guest1",
+      "property": "생성",
+      "target": "order13",
+      "row": 65
+    },
+    {
+      "source": "pay13",
+      "property": "정산",
+      "target": "order13",
+      "row": 66
+    },
+    {
+      "source": "order13",
+      "property": "지정",
+      "target": "store1",
+      "row": 67
+    },
+    {
+      "source": "order13",
+      "property": "포함",
+      "target": "line29",
+      "row": 68
+    },
+    {
+      "source": "line29",
+      "property": "참조",
+      "target": "menu5",
+      "row": 68
+    },
+    {
+      "source": "order13",
+      "property": "포함",
+      "target": "line30",
+      "row": 69
+    },
+    {
+      "source": "line30",
+      "property": "참조",
+      "target": "menu12",
+      "row": 69
+    },
+    {
+      "source": "guest7",
+      "property": "생성",
+      "target": "order14",
+      "row": 70
+    },
+    {
+      "source": "pay14",
+      "property": "정산",
+      "target": "order14",
+      "row": 71
+    },
+    {
+      "source": "order14",
+      "property": "지정",
+      "target": "store2",
+      "row": 72
+    },
+    {
+      "source": "order14",
+      "property": "포함",
+      "target": "line31",
+      "row": 73
+    },
+    {
+      "source": "line31",
+      "property": "참조",
+      "target": "menu4",
+      "row": 73
+    },
+    {
+      "source": "guest8",
+      "property": "생성",
+      "target": "order15",
+      "row": 74
+    },
+    {
+      "source": "pay15",
+      "property": "정산",
+      "target": "order15",
+      "row": 75
+    },
+    {
+      "source": "order15",
+      "property": "지정",
+      "target": "store3",
+      "row": 76
+    },
+    {
+      "source": "order15",
+      "property": "포함",
+      "target": "line32",
+      "row": 77
+    },
+    {
+      "source": "line32",
+      "property": "참조",
+      "target": "menu3",
+      "row": 77
+    },
+    {
+      "source": "order15",
+      "property": "포함",
+      "target": "line33",
+      "row": 78
+    },
+    {
+      "source": "line33",
+      "property": "참조",
+      "target": "menu6",
+      "row": 78
+    },
+    {
+      "source": "guest8",
+      "property": "생성",
+      "target": "order16",
+      "row": 79
+    },
+    {
+      "source": "pay16",
+      "property": "정산",
+      "target": "order16",
+      "row": 80
+    },
+    {
+      "source": "order16",
+      "property": "지정",
+      "target": "store3",
+      "row": 81
+    },
+    {
+      "source": "order16",
+      "property": "포함",
+      "target": "line34",
+      "row": 82
+    },
+    {
+      "source": "line34",
+      "property": "참조",
+      "target": "drink1",
+      "row": 82
+    },
+    {
+      "source": "guest1",
+      "property": "생성",
+      "target": "order17",
+      "row": 83
+    },
+    {
+      "source": "pay17",
+      "property": "정산",
+      "target": "order17",
+      "row": 84
+    },
+    {
+      "source": "order17",
+      "property": "지정",
+      "target": "store1",
+      "row": 85
+    },
+    {
+      "source": "order17",
+      "property": "포함",
+      "target": "line35",
+      "row": 86
+    },
+    {
+      "source": "line35",
+      "property": "참조",
+      "target": "drink1",
+      "row": 86
+    }
+  ],
+  "values": [
+    {
+      "source": "order1",
+      "property": "주문번호",
+      "value": "1042",
+      "row": 1
+    },
+    {
+      "source": "order1",
+      "property": "주문시각",
+      "value": "2026-05-01T10:15:00",
+      "row": 1
+    },
+    {
+      "source": "pay1",
+      "property": "결제금액",
+      "value": "14000",
+      "row": 2
+    },
+    {
+      "source": "store1",
+      "property": "매장명",
+      "value": "성수점",
+      "row": 3
+    },
+    {
+      "source": "line1",
+      "property": "수량",
+      "value": "2",
+      "row": 4
+    },
+    {
+      "source": "line2",
+      "property": "수량",
+      "value": "1",
+      "row": 5
+    },
+    {
+      "source": "drink1",
+      "property": "판매가격",
+      "value": "4000",
+      "row": 4
+    },
+    {
+      "source": "cake1",
+      "property": "판매가격",
+      "value": "6000",
+      "row": 5
+    },
+    {
+      "source": "order2",
+      "property": "주문번호",
+      "value": "1043",
+      "row": 6
+    },
+    {
+      "source": "order2",
+      "property": "주문시각",
+      "value": "2026-05-01T10:28:00",
+      "row": 6
+    },
+    {
+      "source": "pay2",
+      "property": "결제금액",
+      "value": "11800",
+      "row": 7
+    },
+    {
+      "source": "line3",
+      "property": "수량",
+      "value": "1",
+      "row": 9
+    },
+    {
+      "source": "menu2",
+      "property": "판매가격",
+      "value": "4800",
+      "row": 9
+    },
+    {
+      "source": "line4",
+      "property": "수량",
+      "value": "2",
+      "row": 10
+    },
+    {
+      "source": "menu10",
+      "property": "판매가격",
+      "value": "3500",
+      "row": 10
+    },
+    {
+      "source": "order3",
+      "property": "주문번호",
+      "value": "1044",
+      "row": 11
+    },
+    {
+      "source": "order3",
+      "property": "주문시각",
+      "value": "2026-05-01T11:12:00",
+      "row": 11
+    },
+    {
+      "source": "pay3",
+      "property": "결제금액",
+      "value": "23400",
+      "row": 12
+    },
+    {
+      "source": "store2",
+      "property": "매장명",
+      "value": "연남점",
+      "row": 13
+    },
+    {
+      "source": "line5",
+      "property": "수량",
+      "value": "2",
+      "row": 14
+    },
+    {
+      "source": "menu5",
+      "property": "판매가격",
+      "value": "4900",
+      "row": 14
+    },
+    {
+      "source": "line6",
+      "property": "수량",
+      "value": "1",
+      "row": 15
+    },
+    {
+      "source": "menu7",
+      "property": "판매가격",
+      "value": "5800",
+      "row": 15
+    },
+    {
+      "source": "line7",
+      "property": "수량",
+      "value": "2",
+      "row": 16
+    },
+    {
+      "source": "menu11",
+      "property": "판매가격",
+      "value": "3900",
+      "row": 16
+    },
+    {
+      "source": "order4",
+      "property": "주문번호",
+      "value": "1045",
+      "row": 17
+    },
+    {
+      "source": "order4",
+      "property": "주문시각",
+      "value": "2026-05-01T11:44:00",
+      "row": 17
+    },
+    {
+      "source": "pay4",
+      "property": "결제금액",
+      "value": "4000",
+      "row": 18
+    },
+    {
+      "source": "store3",
+      "property": "매장명",
+      "value": "광화문점",
+      "row": 19
+    },
+    {
+      "source": "line8",
+      "property": "수량",
+      "value": "1",
+      "row": 20
+    },
+    {
+      "source": "order5",
+      "property": "주문번호",
+      "value": "1046",
+      "row": 21
+    },
+    {
+      "source": "order5",
+      "property": "주문시각",
+      "value": "2026-05-01T12:15:00",
+      "row": 21
+    },
+    {
+      "source": "pay5",
+      "property": "결제금액",
+      "value": "12100",
+      "row": 22
+    },
+    {
+      "source": "line9",
+      "property": "수량",
+      "value": "1",
+      "row": 24
+    },
+    {
+      "source": "menu6",
+      "property": "판매가격",
+      "value": "5600",
+      "row": 24
+    },
+    {
+      "source": "line10",
+      "property": "수량",
+      "value": "1",
+      "row": 25
+    },
+    {
+      "source": "menu14",
+      "property": "판매가격",
+      "value": "6500",
+      "row": 25
+    },
+    {
+      "source": "order6",
+      "property": "주문번호",
+      "value": "1047",
+      "row": 26
+    },
+    {
+      "source": "order6",
+      "property": "주문시각",
+      "value": "2026-05-01T13:07:00",
+      "row": 26
+    },
+    {
+      "source": "pay6",
+      "property": "결제금액",
+      "value": "24000",
+      "row": 27
+    },
+    {
+      "source": "line11",
+      "property": "수량",
+      "value": "2",
+      "row": 29
+    },
+    {
+      "source": "menu3",
+      "property": "판매가격",
+      "value": "5300",
+      "row": 29
+    },
+    {
+      "source": "line12",
+      "property": "수량",
+      "value": "1",
+      "row": 30
+    },
+    {
+      "source": "menu4",
+      "property": "판매가격",
+      "value": "5000",
+      "row": 30
+    },
+    {
+      "source": "line13",
+      "property": "수량",
+      "value": "2",
+      "row": 31
+    },
+    {
+      "source": "menu12",
+      "property": "판매가격",
+      "value": "4200",
+      "row": 31
+    },
+    {
+      "source": "order7",
+      "property": "주문번호",
+      "value": "1048",
+      "row": 32
+    },
+    {
+      "source": "order7",
+      "property": "주문시각",
+      "value": "2026-05-01T14:25:00",
+      "row": 32
+    },
+    {
+      "source": "pay7",
+      "property": "결제금액",
+      "value": "8300",
+      "row": 33
+    },
+    {
+      "source": "line14",
+      "property": "수량",
+      "value": "1",
+      "row": 35
+    },
+    {
+      "source": "menu8",
+      "property": "판매가격",
+      "value": "4500",
+      "row": 35
+    },
+    {
+      "source": "line15",
+      "property": "수량",
+      "value": "1",
+      "row": 36
+    },
+    {
+      "source": "menu13",
+      "property": "판매가격",
+      "value": "3800",
+      "row": 36
+    },
+    {
+      "source": "order8",
+      "property": "주문번호",
+      "value": "1049",
+      "row": 37
+    },
+    {
+      "source": "order8",
+      "property": "주문시각",
+      "value": "2026-05-01T16:20:00",
+      "row": 37
+    },
+    {
+      "source": "pay8",
+      "property": "결제금액",
+      "value": "24000",
+      "row": 38
+    },
+    {
+      "source": "line16",
+      "property": "수량",
+      "value": "2",
+      "row": 40
+    },
+    {
+      "source": "menu9",
+      "property": "판매가격",
+      "value": "6200",
+      "row": 40
+    },
+    {
+      "source": "line17",
+      "property": "수량",
+      "value": "4",
+      "row": 41
+    },
+    {
+      "source": "menu15",
+      "property": "판매가격",
+      "value": "2900",
+      "row": 41
+    },
+    {
+      "source": "order9",
+      "property": "주문번호",
+      "value": "1050",
+      "row": 42
+    },
+    {
+      "source": "order9",
+      "property": "주문시각",
+      "value": "2026-05-02T08:32:00",
+      "row": 42
+    },
+    {
+      "source": "pay9",
+      "property": "결제금액",
+      "value": "46600",
+      "row": 43
+    },
+    {
+      "source": "line18",
+      "property": "수량",
+      "value": "4",
+      "row": 45
+    },
+    {
+      "source": "line19",
+      "property": "수량",
+      "value": "2",
+      "row": 46
+    },
+    {
+      "source": "line20",
+      "property": "수량",
+      "value": "6",
+      "row": 47
+    },
+    {
+      "source": "order10",
+      "property": "주문번호",
+      "value": "1051",
+      "row": 48
+    },
+    {
+      "source": "order10",
+      "property": "주문시각",
+      "value": "2026-05-02T09:10:00",
+      "row": 48
+    },
+    {
+      "source": "pay10",
+      "property": "결제금액",
+      "value": "8900",
+      "row": 49
+    },
+    {
+      "source": "line21",
+      "property": "수량",
+      "value": "1",
+      "row": 51
+    },
+    {
+      "source": "line22",
+      "property": "수량",
+      "value": "1",
+      "row": 52
+    },
+    {
+      "source": "order11",
+      "property": "주문번호",
+      "value": "1052",
+      "row": 53
+    },
+    {
+      "source": "order11",
+      "property": "주문시각",
+      "value": "2026-05-02T12:43:00",
+      "row": 53
+    },
+    {
+      "source": "pay11",
+      "property": "결제금액",
+      "value": "11900",
+      "row": 54
+    },
+    {
+      "source": "line23",
+      "property": "수량",
+      "value": "1",
+      "row": 56
+    },
+    {
+      "source": "line24",
+      "property": "수량",
+      "value": "1",
+      "row": 57
+    },
+    {
+      "source": "line25",
+      "property": "수량",
+      "value": "1",
+      "row": 58
+    },
+    {
+      "source": "order12",
+      "property": "주문번호",
+      "value": "1053",
+      "row": 59
+    },
+    {
+      "source": "order12",
+      "property": "주문시각",
+      "value": "2026-05-02T15:10:00",
+      "row": 59
+    },
+    {
+      "source": "pay12",
+      "property": "결제금액",
+      "value": "27400",
+      "row": 60
+    },
+    {
+      "source": "line26",
+      "property": "수량",
+      "value": "2",
+      "row": 62
+    },
+    {
+      "source": "line27",
+      "property": "수량",
+      "value": "1",
+      "row": 63
+    },
+    {
+      "source": "line28",
+      "property": "수량",
+      "value": "2",
+      "row": 64
+    },
+    {
+      "source": "order13",
+      "property": "주문번호",
+      "value": "1054",
+      "row": 65
+    },
+    {
+      "source": "order13",
+      "property": "주문시각",
+      "value": "2026-05-15T10:10:00",
+      "row": 65
+    },
+    {
+      "source": "pay13",
+      "property": "결제금액",
+      "value": "77700",
+      "row": 66
+    },
+    {
+      "source": "line29",
+      "property": "수량",
+      "value": "15",
+      "row": 68
+    },
+    {
+      "source": "line30",
+      "property": "수량",
+      "value": "1",
+      "row": 69
+    },
+    {
+      "source": "order14",
+      "property": "주문번호",
+      "value": "1055",
+      "row": 70
+    },
+    {
+      "source": "order14",
+      "property": "주문시각",
+      "value": "2026-05-22T09:20:00",
+      "row": 70
+    },
+    {
+      "source": "pay14",
+      "property": "결제금액",
+      "value": "50000",
+      "row": 71
+    },
+    {
+      "source": "line31",
+      "property": "수량",
+      "value": "10",
+      "row": 73
+    },
+    {
+      "source": "order15",
+      "property": "주문번호",
+      "value": "1056",
+      "row": 74
+    },
+    {
+      "source": "order15",
+      "property": "주문시각",
+      "value": "2026-05-31T23:55:00",
+      "row": 74
+    },
+    {
+      "source": "pay15",
+      "property": "결제금액",
+      "value": "53300",
+      "row": 75
+    },
+    {
+      "source": "line32",
+      "property": "수량",
+      "value": "9",
+      "row": 77
+    },
+    {
+      "source": "line33",
+      "property": "수량",
+      "value": "1",
+      "row": 78
+    },
+    {
+      "source": "order16",
+      "property": "주문번호",
+      "value": "1057",
+      "row": 79
+    },
+    {
+      "source": "order16",
+      "property": "주문시각",
+      "value": "2026-06-01T00:05:00",
+      "row": 79
+    },
+    {
+      "source": "pay16",
+      "property": "결제금액",
+      "value": "4000",
+      "row": 80
+    },
+    {
+      "source": "line34",
+      "property": "수량",
+      "value": "1",
+      "row": 82
+    },
+    {
+      "source": "order17",
+      "property": "주문번호",
+      "value": "1058",
+      "row": 83
+    },
+    {
+      "source": "order17",
+      "property": "주문시각",
+      "value": "2026-06-02T15:30:00",
+      "row": 83
+    },
+    {
+      "source": "pay17",
+      "property": "결제금액",
+      "value": "4000",
+      "row": 84
+    },
+    {
+      "source": "line35",
+      "property": "수량",
+      "value": "1",
+      "row": 86
+    }
+  ]
+}

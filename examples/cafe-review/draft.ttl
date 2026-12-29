@@ -1,0 +1,111 @@
+<urn:onto-studio:sourceEvidence> <http://www.w3.org/2000/01/rdf-schema#label> "산출물 근거"@ko .
+<urn:onto-studio:sourceEvidence> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <urn:onto-studio:sourceEvidence> "요구사항정의서.txt · 3줄 · Codex 예시 · relation · 주문항목 → 참조 → 메뉴" .
+<https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <http://www.w3.org/2000/01/rdf-schema#range> <https://example.org/generated#Class_%EB%A9%94%EB%89%B4> .
+<https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <http://www.w3.org/2000/01/rdf-schema#label> "참조"@ko .
+<https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EC%8B%9C%EA%B0%81> <urn:onto-studio:sourceEvidence> "속성정의서.csv · 3행 · Codex 예시 · data · 주문 → 주문시각 → dateTime" .
+<https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EC%8B%9C%EA%B0%81> <http://www.w3.org/2000/01/rdf-schema#comment> "주문이 접수된 시각"@ko .
+<https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EC%8B%9C%EA%B0%81> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EC%8B%9C%EA%B0%81> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> .
+<https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EC%8B%9C%EA%B0%81> <http://www.w3.org/2000/01/rdf-schema#label> "주문시각"@ko .
+<https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EC%8B%9C%EA%B0%81> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://example.org/generated#Class_%EB%A9%94%EB%89%B4> <urn:onto-studio:sourceEvidence> "용어사전.csv · 5행 · Codex 예시 · class · 메뉴" .
+<https://example.org/generated#Class_%EB%A9%94%EB%89%B4> <http://www.w3.org/2000/01/rdf-schema#comment> "카페에서 판매하는 상품"@ko .
+<https://example.org/generated#Class_%EB%A9%94%EB%89%B4> <http://www.w3.org/2000/01/rdf-schema#label> "메뉴"@ko .
+<https://example.org/generated#Class_%EB%A9%94%EB%89%B4> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://example.org/generated#ObjectProperty_%EC%A7%80%EC%A0%95> <urn:onto-studio:sourceEvidence> "요구사항정의서.txt · 4줄 · Codex 예시 · relation · 주문 → 지정 → 매장" .
+<https://example.org/generated#ObjectProperty_%EC%A7%80%EC%A0%95> <http://www.w3.org/2000/01/rdf-schema#range> <https://example.org/generated#Class_%EB%A7%A4%EC%9E%A5> .
+<https://example.org/generated#ObjectProperty_%EC%A7%80%EC%A0%95> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> .
+<https://example.org/generated#ObjectProperty_%EC%A7%80%EC%A0%95> <http://www.w3.org/2000/01/rdf-schema#label> "지정"@ko .
+<https://example.org/generated#ObjectProperty_%EC%A7%80%EC%A0%95> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> <urn:onto-studio:sourceEvidence> "용어사전.csv · 4행 · Codex 예시 · class · 주문항목" .
+<https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> <http://www.w3.org/2000/01/rdf-schema#comment> "주문에 담긴 메뉴 한 종류와 수량"@ko .
+<https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> <http://www.w3.org/2000/01/rdf-schema#label> "주문항목"@ko .
+<https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://example.org/generated#DatatypeProperty_%ED%8C%90%EB%A7%A4%EA%B0%80%EA%B2%A9> <urn:onto-studio:sourceEvidence> "속성정의서.csv · 5행 · Codex 예시 · data · 메뉴 → 판매가격 → integer" .
+<https://example.org/generated#DatatypeProperty_%ED%8C%90%EB%A7%A4%EA%B0%80%EA%B2%A9> <http://www.w3.org/2000/01/rdf-schema#comment> "원 단위 가격"@ko .
+<https://example.org/generated#DatatypeProperty_%ED%8C%90%EB%A7%A4%EA%B0%80%EA%B2%A9> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#DatatypeProperty_%ED%8C%90%EB%A7%A4%EA%B0%80%EA%B2%A9> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/generated#Class_%EB%A9%94%EB%89%B4> .
+<https://example.org/generated#DatatypeProperty_%ED%8C%90%EB%A7%A4%EA%B0%80%EA%B2%A9> <http://www.w3.org/2000/01/rdf-schema#label> "판매가격"@ko .
+<https://example.org/generated#DatatypeProperty_%ED%8C%90%EB%A7%A4%EA%B0%80%EA%B2%A9> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://example.org/generated#Class_%ED%9A%8C%EC%9B%90> <urn:onto-studio:sourceEvidence> "용어사전.csv · 2행 · Codex 예시 · class · 회원" .
+<https://example.org/generated#Class_%ED%9A%8C%EC%9B%90> <http://www.w3.org/2000/01/rdf-schema#comment> "카페 앱에서 주문하는 고객"@ko .
+<https://example.org/generated#Class_%ED%9A%8C%EC%9B%90> <http://www.w3.org/2000/01/rdf-schema#label> "회원"@ko .
+<https://example.org/generated#Class_%ED%9A%8C%EC%9B%90> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> <urn:onto-studio:sourceEvidence> "용어사전.csv · 3행 · Codex 예시 · class · 주문" .
+<https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> <http://www.w3.org/2000/01/rdf-schema#comment> "매장에서 수령할 메뉴를 신청한 거래"@ko .
+<https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> <http://www.w3.org/2000/01/rdf-schema#label> "주문"@ko .
+<https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EB%B2%88%ED%98%B8> <urn:onto-studio:sourceEvidence> "속성정의서.csv · 2행 · Codex 예시 · data · 주문 → 주문번호 → string" .
+<https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EB%B2%88%ED%98%B8> <http://www.w3.org/2000/01/rdf-schema#comment> "주문을 식별하는 번호"@ko .
+<https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EB%B2%88%ED%98%B8> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EB%B2%88%ED%98%B8> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> .
+<https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EB%B2%88%ED%98%B8> <http://www.w3.org/2000/01/rdf-schema#label> "주문번호"@ko .
+<https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EB%B2%88%ED%98%B8> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <urn:onto-studio:sourceEvidence> "요구사항정의서.txt · 2줄 · Codex 예시 · relation · 주문 → 포함 → 주문항목" .
+<https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <http://www.w3.org/2000/01/rdf-schema#range> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> .
+<https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <http://www.w3.org/2000/01/rdf-schema#label> "포함"@ko .
+<https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://example.org/generated#ObjectProperty_%EC%A0%95%EC%82%B0> <urn:onto-studio:sourceEvidence> "요구사항정의서.txt · 5줄 · Codex 예시 · relation · 결제 → 정산 → 주문" .
+<https://example.org/generated#ObjectProperty_%EC%A0%95%EC%82%B0> <http://www.w3.org/2000/01/rdf-schema#range> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> .
+<https://example.org/generated#ObjectProperty_%EC%A0%95%EC%82%B0> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/generated#Class_%EA%B2%B0%EC%A0%9C> .
+<https://example.org/generated#ObjectProperty_%EC%A0%95%EC%82%B0> <http://www.w3.org/2000/01/rdf-schema#label> "정산"@ko .
+<https://example.org/generated#ObjectProperty_%EC%A0%95%EC%82%B0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> <urn:onto-studio:sourceEvidence> "속성정의서.csv · 4행 · Codex 예시 · data · 주문항목 → 수량 → integer" .
+<https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> <http://www.w3.org/2000/01/rdf-schema#comment> "같은 메뉴를 주문한 개수"@ko .
+<https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> <http://www.w3.org/2000/01/rdf-schema#label> "수량"@ko .
+<https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://example.org/generated#Class_%EA%B2%B0%EC%A0%9C> <urn:onto-studio:sourceEvidence> "용어사전.csv · 9행 · Codex 예시 · class · 결제" .
+<https://example.org/generated#Class_%EA%B2%B0%EC%A0%9C> <http://www.w3.org/2000/01/rdf-schema#comment> "주문 대금을 지불한 기록"@ko .
+<https://example.org/generated#Class_%EA%B2%B0%EC%A0%9C> <http://www.w3.org/2000/01/rdf-schema#label> "결제"@ko .
+<https://example.org/generated#Class_%EA%B2%B0%EC%A0%9C> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://example.org/generated#ObjectProperty_%EC%83%9D%EC%84%B1> <urn:onto-studio:sourceEvidence> "요구사항정의서.txt · 1줄 · Codex 예시 · relation · 회원 → 생성 → 주문" .
+<https://example.org/generated#ObjectProperty_%EC%83%9D%EC%84%B1> <http://www.w3.org/2000/01/rdf-schema#range> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> .
+<https://example.org/generated#ObjectProperty_%EC%83%9D%EC%84%B1> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/generated#Class_%ED%9A%8C%EC%9B%90> .
+<https://example.org/generated#ObjectProperty_%EC%83%9D%EC%84%B1> <http://www.w3.org/2000/01/rdf-schema#label> "생성"@ko .
+<https://example.org/generated#ObjectProperty_%EC%83%9D%EC%84%B1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://example.org/generated#Class_VIP%EA%B3%A0%EA%B0%9D> <urn:onto-studio:sourceEvidence> "요구사항정의서.txt · 9줄 · Codex 예시 · subclass · VIP고객 → 회원" .
+<https://example.org/generated#Class_VIP%EA%B3%A0%EA%B0%9D> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://example.org/generated#Class_%ED%9A%8C%EC%9B%90> .
+<https://example.org/generated#Class_VIP%EA%B3%A0%EA%B0%9D> <urn:onto-studio:sourceEvidence> "용어사전.csv · 10행 · Codex 예시 · class · VIP고객" .
+<https://example.org/generated#Class_VIP%EA%B3%A0%EA%B0%9D> <http://www.w3.org/2000/01/rdf-schema#comment> "해당 월의 구매액이 100000원 이상인 회원"@ko .
+<https://example.org/generated#Class_VIP%EA%B3%A0%EA%B0%9D> <http://www.w3.org/2000/01/rdf-schema#label> "VIP고객"@ko .
+<https://example.org/generated#Class_VIP%EA%B3%A0%EA%B0%9D> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://example.org/generated#DatatypeProperty_%EC%9B%94%EA%B5%AC%EB%A7%A4%EC%95%A1> <urn:onto-studio:sourceEvidence> "속성정의서.csv · 8행 · Codex 예시 · data · 회원 → 월구매액 → integer" .
+<https://example.org/generated#DatatypeProperty_%EC%9B%94%EA%B5%AC%EB%A7%A4%EC%95%A1> <http://www.w3.org/2000/01/rdf-schema#comment> "선택한 달의 결제금액 합계(원)"@ko .
+<https://example.org/generated#DatatypeProperty_%EC%9B%94%EA%B5%AC%EB%A7%A4%EC%95%A1> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#DatatypeProperty_%EC%9B%94%EA%B5%AC%EB%A7%A4%EC%95%A1> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/generated#Class_%ED%9A%8C%EC%9B%90> .
+<https://example.org/generated#DatatypeProperty_%EC%9B%94%EA%B5%AC%EB%A7%A4%EC%95%A1> <http://www.w3.org/2000/01/rdf-schema#label> "월구매액"@ko .
+<https://example.org/generated#DatatypeProperty_%EC%9B%94%EA%B5%AC%EB%A7%A4%EC%95%A1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://example.org/generated#DatatypeProperty_%EA%B2%B0%EC%A0%9C%EA%B8%88%EC%95%A1> <urn:onto-studio:sourceEvidence> "속성정의서.csv · 7행 · Codex 예시 · data · 결제 → 결제금액 → integer" .
+<https://example.org/generated#DatatypeProperty_%EA%B2%B0%EC%A0%9C%EA%B8%88%EC%95%A1> <http://www.w3.org/2000/01/rdf-schema#comment> "실제로 지불한 원 단위 금액"@ko .
+<https://example.org/generated#DatatypeProperty_%EA%B2%B0%EC%A0%9C%EA%B8%88%EC%95%A1> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#DatatypeProperty_%EA%B2%B0%EC%A0%9C%EA%B8%88%EC%95%A1> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/generated#Class_%EA%B2%B0%EC%A0%9C> .
+<https://example.org/generated#DatatypeProperty_%EA%B2%B0%EC%A0%9C%EA%B8%88%EC%95%A1> <http://www.w3.org/2000/01/rdf-schema#label> "결제금액"@ko .
+<https://example.org/generated#DatatypeProperty_%EA%B2%B0%EC%A0%9C%EA%B8%88%EC%95%A1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://example.org/generated#Class_%EC%9D%8C%EB%A3%8C> <urn:onto-studio:sourceEvidence> "요구사항정의서.txt · 6줄 · Codex 예시 · subclass · 음료 → 메뉴" .
+<https://example.org/generated#Class_%EC%9D%8C%EB%A3%8C> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://example.org/generated#Class_%EB%A9%94%EB%89%B4> .
+<https://example.org/generated#Class_%EC%9D%8C%EB%A3%8C> <urn:onto-studio:sourceEvidence> "용어사전.csv · 6행 · Codex 예시 · class · 음료" .
+<https://example.org/generated#Class_%EC%9D%8C%EB%A3%8C> <http://www.w3.org/2000/01/rdf-schema#comment> "커피나 차처럼 마시는 메뉴"@ko .
+<https://example.org/generated#Class_%EC%9D%8C%EB%A3%8C> <http://www.w3.org/2000/01/rdf-schema#label> "음료"@ko .
+<https://example.org/generated#Class_%EC%9D%8C%EB%A3%8C> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://example.org/generated#Class_%EB%94%94%EC%A0%80%ED%8A%B8> <urn:onto-studio:sourceEvidence> "요구사항정의서.txt · 7줄 · Codex 예시 · subclass · 디저트 → 메뉴" .
+<https://example.org/generated#Class_%EB%94%94%EC%A0%80%ED%8A%B8> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://example.org/generated#Class_%EB%A9%94%EB%89%B4> .
+<https://example.org/generated#Class_%EB%94%94%EC%A0%80%ED%8A%B8> <urn:onto-studio:sourceEvidence> "용어사전.csv · 7행 · Codex 예시 · class · 디저트" .
+<https://example.org/generated#Class_%EB%94%94%EC%A0%80%ED%8A%B8> <http://www.w3.org/2000/01/rdf-schema#comment> "케이크나 쿠키처럼 먹는 메뉴"@ko .
+<https://example.org/generated#Class_%EB%94%94%EC%A0%80%ED%8A%B8> <http://www.w3.org/2000/01/rdf-schema#label> "디저트"@ko .
+<https://example.org/generated#Class_%EB%94%94%EC%A0%80%ED%8A%B8> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://example.org/generated#DatatypeProperty_%EB%A7%A4%EC%9E%A5%EB%AA%85> <urn:onto-studio:sourceEvidence> "속성정의서.csv · 6행 · Codex 예시 · data · 매장 → 매장명 → string" .
+<https://example.org/generated#DatatypeProperty_%EB%A7%A4%EC%9E%A5%EB%AA%85> <http://www.w3.org/2000/01/rdf-schema#comment> "고객에게 표시되는 매장 이름"@ko .
+<https://example.org/generated#DatatypeProperty_%EB%A7%A4%EC%9E%A5%EB%AA%85> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://example.org/generated#DatatypeProperty_%EB%A7%A4%EC%9E%A5%EB%AA%85> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/generated#Class_%EB%A7%A4%EC%9E%A5> .
+<https://example.org/generated#DatatypeProperty_%EB%A7%A4%EC%9E%A5%EB%AA%85> <http://www.w3.org/2000/01/rdf-schema#label> "매장명"@ko .
+<https://example.org/generated#DatatypeProperty_%EB%A7%A4%EC%9E%A5%EB%AA%85> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://example.org/generated#Class_%EB%A7%A4%EC%9E%A5> <urn:onto-studio:sourceEvidence> "용어사전.csv · 8행 · Codex 예시 · class · 매장" .
+<https://example.org/generated#Class_%EB%A7%A4%EC%9E%A5> <http://www.w3.org/2000/01/rdf-schema#comment> "주문한 상품을 준비하고 전달하는 지점"@ko .
+<https://example.org/generated#Class_%EB%A7%A4%EC%9E%A5> <http://www.w3.org/2000/01/rdf-schema#label> "매장"@ko .
+<https://example.org/generated#Class_%EB%A7%A4%EC%9E%A5> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .

@@ -1,0 +1,31 @@
+{
+  "nodes": [
+    {"id":"guest1","type":"회원","label":"김하늘","row":1},
+    {"id":"order1","type":"주문","label":"주문 1042","row":1},
+    {"id":"pay1","type":"결제","label":"카드 결제","row":2},
+    {"id":"store1","type":"매장","label":"성수점","row":3},
+    {"id":"line1","type":"주문항목","label":"항목 1","row":4},
+    {"id":"line2","type":"주문항목","label":"항목 2","row":5},
+    {"id":"drink1","type":"음료","label":"아메리카노","row":4},
+    {"id":"cake1","type":"디저트","label":"치즈케이크","row":5}
+  ],
+  "edges": [
+    {"source":"guest1","property":"생성","target":"order1","row":1},
+    {"source":"pay1","property":"정산","target":"order1","row":2},
+    {"source":"order1","property":"지정","target":"store1","row":3},
+    {"source":"order1","property":"포함","target":"line1","row":4},
+    {"source":"order1","property":"포함","target":"line2","row":5},
+    {"source":"line1","property":"참조","target":"drink1","row":4},
+    {"source":"line2","property":"참조","target":"cake1","row":5}
+  ],
+  "values": [
+    {"source":"order1","property":"주문번호","value":"1042","row":1},
+    {"source":"order1","property":"주문시각","value":"2026-05-01T10:15:00","row":1},
+    {"source":"pay1","property":"결제금액","value":"14000","row":2},
+    {"source":"store1","property":"매장명","value":"성수점","row":3},
+    {"source":"line1","property":"수량","value":"2","row":4},
+    {"source":"line2","property":"수량","value":"1","row":5},
+    {"source":"drink1","property":"판매가격","value":"4000","row":4},
+    {"source":"cake1","property":"판매가격","value":"6000","row":5}
+  ]
+}

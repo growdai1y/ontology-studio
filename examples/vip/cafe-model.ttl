@@ -1,0 +1,947 @@
+<https://example.org/generated#Individual_menu2> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 9행 · 판매가격 → 4800" .
+<https://example.org/generated#Individual_menu2> <https://example.org/generated#DatatypeProperty_%ED%8C%90%EB%A7%A4%EA%B0%80%EA%B2%A9> "4800"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_menu2> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 9행 · 개체 menu2" .
+<https://example.org/generated#Individual_menu2> <http://www.w3.org/2000/01/rdf-schema#label> "카페라테"@ko .
+<https://example.org/generated#Individual_menu2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%9D%8C%EB%A3%8C> .
+<https://example.org/generated#Individual_menu2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#ObjectProperty_%EC%83%9D%EC%84%B1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://example.org/generated#ObjectProperty_%EC%83%9D%EC%84%B1> <http://www.w3.org/2000/01/rdf-schema#label> "생성"@ko .
+<https://example.org/generated#ObjectProperty_%EC%83%9D%EC%84%B1> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/generated#Class_%ED%9A%8C%EC%9B%90> .
+<https://example.org/generated#ObjectProperty_%EC%83%9D%EC%84%B1> <http://www.w3.org/2000/01/rdf-schema#range> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> .
+<https://example.org/generated#ObjectProperty_%EC%83%9D%EC%84%B1> <urn:onto-studio:sourceEvidence> "요구사항정의서.txt · 1줄 · Codex 예시 · relation · 회원 → 생성 → 주문" .
+<https://example.org/generated#Individual_order13> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 67행 · 지정 → store1" .
+<https://example.org/generated#Individual_order13> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_order13> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line30> .
+<https://example.org/generated#Individual_order13> <https://example.org/generated#ObjectProperty_%EC%A7%80%EC%A0%95> <https://example.org/generated#Individual_store1> .
+<https://example.org/generated#Individual_order13> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 65행 · 주문번호 → 1054" .
+<https://example.org/generated#Individual_order13> <http://www.w3.org/2000/01/rdf-schema#label> "주문 1054"@ko .
+<https://example.org/generated#Individual_order13> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 65행 · 개체 order13" .
+<https://example.org/generated#Individual_order13> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line29> .
+<https://example.org/generated#Individual_order13> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EB%B2%88%ED%98%B8> "1054" .
+<https://example.org/generated#Individual_order13> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 69행 · 포함 → line30" .
+<https://example.org/generated#Individual_order13> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 68행 · 포함 → line29" .
+<https://example.org/generated#Individual_order13> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 65행 · 주문시각 → 2026-05-15T10:10:00" .
+<https://example.org/generated#Individual_order13> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> .
+<https://example.org/generated#Individual_order13> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EC%8B%9C%EA%B0%81> "2026-05-15T10:10:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://example.org/generated#Individual_line16> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 40행 · 수량 → 2" .
+<https://example.org/generated#Individual_line16> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line16> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 40행 · 참조 → menu9" .
+<https://example.org/generated#Individual_line16> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_menu9> .
+<https://example.org/generated#Individual_line16> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 40행 · 개체 line16" .
+<https://example.org/generated#Individual_line16> <http://www.w3.org/2000/01/rdf-schema#label> "항목 16"@ko .
+<https://example.org/generated#Individual_line16> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line16> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_line24> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 57행 · 수량 → 1" .
+<https://example.org/generated#Individual_line24> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line24> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 57행 · 참조 → menu12" .
+<https://example.org/generated#Individual_line24> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_menu12> .
+<https://example.org/generated#Individual_line24> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 57행 · 개체 line24" .
+<https://example.org/generated#Individual_line24> <http://www.w3.org/2000/01/rdf-schema#label> "항목 24"@ko .
+<https://example.org/generated#Individual_line24> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line24> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_pay10> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 49행 · 결제금액 → 8900" .
+<https://example.org/generated#Individual_pay10> <https://example.org/generated#DatatypeProperty_%EA%B2%B0%EC%A0%9C%EA%B8%88%EC%95%A1> "8900"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_pay10> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 49행 · 정산 → order10" .
+<https://example.org/generated#Individual_pay10> <https://example.org/generated#ObjectProperty_%EC%A0%95%EC%82%B0> <https://example.org/generated#Individual_order10> .
+<https://example.org/generated#Individual_pay10> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 49행 · 개체 pay10" .
+<https://example.org/generated#Individual_pay10> <http://www.w3.org/2000/01/rdf-schema#label> "현금 결제 1051"@ko .
+<https://example.org/generated#Individual_pay10> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EA%B2%B0%EC%A0%9C> .
+<https://example.org/generated#Individual_pay10> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_line32> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 77행 · 수량 → 9" .
+<https://example.org/generated#Individual_line32> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "9"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line32> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 77행 · 참조 → menu3" .
+<https://example.org/generated#Individual_line32> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_menu3> .
+<https://example.org/generated#Individual_line32> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 77행 · 개체 line32" .
+<https://example.org/generated#Individual_line32> <http://www.w3.org/2000/01/rdf-schema#label> "항목 32"@ko .
+<https://example.org/generated#Individual_line32> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line32> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_guest6> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 26행 · 생성 → order6" .
+<https://example.org/generated#Individual_guest6> <https://example.org/generated#ObjectProperty_%EC%83%9D%EC%84%B1> <https://example.org/generated#Individual_order6> .
+<https://example.org/generated#Individual_guest6> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 26행 · 개체 guest6" .
+<https://example.org/generated#Individual_guest6> <http://www.w3.org/2000/01/rdf-schema#label> "윤지호"@ko .
+<https://example.org/generated#Individual_guest6> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%ED%9A%8C%EC%9B%90> .
+<https://example.org/generated#Individual_guest6> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#ObjectProperty_%EC%A7%80%EC%A0%95> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://example.org/generated#ObjectProperty_%EC%A7%80%EC%A0%95> <http://www.w3.org/2000/01/rdf-schema#label> "지정"@ko .
+<https://example.org/generated#ObjectProperty_%EC%A7%80%EC%A0%95> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> .
+<https://example.org/generated#ObjectProperty_%EC%A7%80%EC%A0%95> <http://www.w3.org/2000/01/rdf-schema#range> <https://example.org/generated#Class_%EB%A7%A4%EC%9E%A5> .
+<https://example.org/generated#ObjectProperty_%EC%A7%80%EC%A0%95> <urn:onto-studio:sourceEvidence> "요구사항정의서.txt · 4줄 · Codex 예시 · relation · 주문 → 지정 → 매장" .
+<https://example.org/generated#Individual_pay9> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 43행 · 결제금액 → 46600" .
+<https://example.org/generated#Individual_pay9> <https://example.org/generated#DatatypeProperty_%EA%B2%B0%EC%A0%9C%EA%B8%88%EC%95%A1> "46600"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_pay9> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 43행 · 정산 → order9" .
+<https://example.org/generated#Individual_pay9> <https://example.org/generated#ObjectProperty_%EC%A0%95%EC%82%B0> <https://example.org/generated#Individual_order9> .
+<https://example.org/generated#Individual_pay9> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 43행 · 개체 pay9" .
+<https://example.org/generated#Individual_pay9> <http://www.w3.org/2000/01/rdf-schema#label> "카드 결제 1050"@ko .
+<https://example.org/generated#Individual_pay9> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EA%B2%B0%EC%A0%9C> .
+<https://example.org/generated#Individual_pay9> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> <http://www.w3.org/2000/01/rdf-schema#label> "주문"@ko .
+<https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> <http://www.w3.org/2000/01/rdf-schema#comment> "매장에서 수령할 메뉴를 신청한 거래"@ko .
+<https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> <urn:onto-studio:sourceEvidence> "용어사전.csv · 3행 · Codex 예시 · class · 주문" .
+<https://example.org/generated#Individual_drink1> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 4행 · 판매가격 → 4000" .
+<https://example.org/generated#Individual_drink1> <https://example.org/generated#DatatypeProperty_%ED%8C%90%EB%A7%A4%EA%B0%80%EA%B2%A9> "4000"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_drink1> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 4행 · 개체 drink1" .
+<https://example.org/generated#Individual_drink1> <http://www.w3.org/2000/01/rdf-schema#label> "아메리카노"@ko .
+<https://example.org/generated#Individual_drink1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%9D%8C%EB%A3%8C> .
+<https://example.org/generated#Individual_drink1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_menu11> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 16행 · 판매가격 → 3900" .
+<https://example.org/generated#Individual_menu11> <https://example.org/generated#DatatypeProperty_%ED%8C%90%EB%A7%A4%EA%B0%80%EA%B2%A9> "3900"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_menu11> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 16행 · 개체 menu11" .
+<https://example.org/generated#Individual_menu11> <http://www.w3.org/2000/01/rdf-schema#label> "버터 크루아상"@ko .
+<https://example.org/generated#Individual_menu11> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EB%94%94%EC%A0%80%ED%8A%B8> .
+<https://example.org/generated#Individual_menu11> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <http://www.w3.org/2000/01/rdf-schema#label> "포함"@ko .
+<https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> .
+<https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <http://www.w3.org/2000/01/rdf-schema#range> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <urn:onto-studio:sourceEvidence> "요구사항정의서.txt · 2줄 · Codex 예시 · relation · 주문 → 포함 → 주문항목" .
+<https://example.org/generated#Individual_line11> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 29행 · 수량 → 2" .
+<https://example.org/generated#Individual_line11> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line11> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 29행 · 참조 → menu3" .
+<https://example.org/generated#Individual_line11> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_menu3> .
+<https://example.org/generated#Individual_line11> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 29행 · 개체 line11" .
+<https://example.org/generated#Individual_line11> <http://www.w3.org/2000/01/rdf-schema#label> "항목 11"@ko .
+<https://example.org/generated#Individual_line11> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line11> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_menu9> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 40행 · 판매가격 → 6200" .
+<https://example.org/generated#Individual_menu9> <https://example.org/generated#DatatypeProperty_%ED%8C%90%EB%A7%A4%EA%B0%80%EA%B2%A9> "6200"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_menu9> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 40행 · 개체 menu9" .
+<https://example.org/generated#Individual_menu9> <http://www.w3.org/2000/01/rdf-schema#label> "딸기 스무디"@ko .
+<https://example.org/generated#Individual_menu9> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%9D%8C%EB%A3%8C> .
+<https://example.org/generated#Individual_menu9> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_order6> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 26행 · 개체 order6" .
+<https://example.org/generated#Individual_order6> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 26행 · 주문번호 → 1047" .
+<https://example.org/generated#Individual_order6> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EC%8B%9C%EA%B0%81> "2026-05-01T13:07:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://example.org/generated#Individual_order6> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line11> .
+<https://example.org/generated#Individual_order6> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line12> .
+<https://example.org/generated#Individual_order6> <https://example.org/generated#ObjectProperty_%EC%A7%80%EC%A0%95> <https://example.org/generated#Individual_store3> .
+<https://example.org/generated#Individual_order6> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> .
+<https://example.org/generated#Individual_order6> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 31행 · 포함 → line13" .
+<https://example.org/generated#Individual_order6> <http://www.w3.org/2000/01/rdf-schema#label> "주문 1047"@ko .
+<https://example.org/generated#Individual_order6> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EB%B2%88%ED%98%B8> "1047" .
+<https://example.org/generated#Individual_order6> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 26행 · 주문시각 → 2026-05-01T13:07:00" .
+<https://example.org/generated#Individual_order6> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_order6> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 28행 · 지정 → store3" .
+<https://example.org/generated#Individual_order6> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 29행 · 포함 → line11" .
+<https://example.org/generated#Individual_order6> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line13> .
+<https://example.org/generated#Individual_order6> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 30행 · 포함 → line12" .
+<https://example.org/generated#Individual_guest1> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 1행 · 개체 guest1" .
+<https://example.org/generated#Individual_guest1> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 83행 · 생성 → order17" .
+<https://example.org/generated#Individual_guest1> <https://example.org/generated#ObjectProperty_%EC%83%9D%EC%84%B1> <https://example.org/generated#Individual_order17> .
+<https://example.org/generated#Individual_guest1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%ED%9A%8C%EC%9B%90> .
+<https://example.org/generated#Individual_guest1> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 32행 · 생성 → order7" .
+<https://example.org/generated#Individual_guest1> <https://example.org/generated#ObjectProperty_%EC%83%9D%EC%84%B1> <https://example.org/generated#Individual_order13> .
+<https://example.org/generated#Individual_guest1> <http://www.w3.org/2000/01/rdf-schema#label> "김하늘"@ko .
+<https://example.org/generated#Individual_guest1> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 1행 · 생성 → order1" .
+<https://example.org/generated#Individual_guest1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_guest1> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 65행 · 생성 → order13" .
+<https://example.org/generated#Individual_guest1> <https://example.org/generated#ObjectProperty_%EC%83%9D%EC%84%B1> <https://example.org/generated#Individual_order7> .
+<https://example.org/generated#Individual_guest1> <https://example.org/generated#ObjectProperty_%EC%83%9D%EC%84%B1> <https://example.org/generated#Individual_order1> .
+<https://example.org/generated#Individual_pay4> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 18행 · 결제금액 → 4000" .
+<https://example.org/generated#Individual_pay4> <https://example.org/generated#DatatypeProperty_%EA%B2%B0%EC%A0%9C%EA%B8%88%EC%95%A1> "4000"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_pay4> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 18행 · 정산 → order4" .
+<https://example.org/generated#Individual_pay4> <https://example.org/generated#ObjectProperty_%EC%A0%95%EC%82%B0> <https://example.org/generated#Individual_order4> .
+<https://example.org/generated#Individual_pay4> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 18행 · 개체 pay4" .
+<https://example.org/generated#Individual_pay4> <http://www.w3.org/2000/01/rdf-schema#label> "현금 결제 1045"@ko .
+<https://example.org/generated#Individual_pay4> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EA%B2%B0%EC%A0%9C> .
+<https://example.org/generated#Individual_pay4> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_pay17> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 84행 · 결제금액 → 4000" .
+<https://example.org/generated#Individual_pay17> <https://example.org/generated#DatatypeProperty_%EA%B2%B0%EC%A0%9C%EA%B8%88%EC%95%A1> "4000"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_pay17> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 84행 · 정산 → order17" .
+<https://example.org/generated#Individual_pay17> <https://example.org/generated#ObjectProperty_%EC%A0%95%EC%82%B0> <https://example.org/generated#Individual_order17> .
+<https://example.org/generated#Individual_pay17> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 84행 · 개체 pay17" .
+<https://example.org/generated#Individual_pay17> <http://www.w3.org/2000/01/rdf-schema#label> "카드 결제 1058"@ko .
+<https://example.org/generated#Individual_pay17> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EA%B2%B0%EC%A0%9C> .
+<https://example.org/generated#Individual_pay17> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_line7> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 16행 · 수량 → 2" .
+<https://example.org/generated#Individual_line7> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line7> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 16행 · 참조 → menu11" .
+<https://example.org/generated#Individual_line7> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_menu11> .
+<https://example.org/generated#Individual_line7> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 16행 · 개체 line7" .
+<https://example.org/generated#Individual_line7> <http://www.w3.org/2000/01/rdf-schema#label> "항목 7"@ko .
+<https://example.org/generated#Individual_line7> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line7> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_menu4> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 30행 · 판매가격 → 5000" .
+<https://example.org/generated#Individual_menu4> <https://example.org/generated#DatatypeProperty_%ED%8C%90%EB%A7%A4%EA%B0%80%EA%B2%A9> "5000"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_menu4> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 30행 · 개체 menu4" .
+<https://example.org/generated#Individual_menu4> <http://www.w3.org/2000/01/rdf-schema#label> "플랫화이트"@ko .
+<https://example.org/generated#Individual_menu4> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%9D%8C%EB%A3%8C> .
+<https://example.org/generated#Individual_menu4> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_order1> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 5행 · 포함 → line2" .
+<https://example.org/generated#Individual_order1> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EC%8B%9C%EA%B0%81> "2026-05-01T10:15:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://example.org/generated#Individual_order1> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 1행 · 주문번호 → 1042" .
+<https://example.org/generated#Individual_order1> <http://www.w3.org/2000/01/rdf-schema#label> "주문 1042"@ko .
+<https://example.org/generated#Individual_order1> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line2> .
+<https://example.org/generated#Individual_order1> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 3행 · 지정 → store1" .
+<https://example.org/generated#Individual_order1> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 4행 · 포함 → line1" .
+<https://example.org/generated#Individual_order1> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line1> .
+<https://example.org/generated#Individual_order1> <https://example.org/generated#ObjectProperty_%EC%A7%80%EC%A0%95> <https://example.org/generated#Individual_store1> .
+<https://example.org/generated#Individual_order1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_order1> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 1행 · 주문시각 → 2026-05-01T10:15:00" .
+<https://example.org/generated#Individual_order1> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 1행 · 개체 order1" .
+<https://example.org/generated#Individual_order1> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EB%B2%88%ED%98%B8> "1042" .
+<https://example.org/generated#Individual_order1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> .
+<https://example.org/generated#Individual_order15> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line32> .
+<https://example.org/generated#Individual_order15> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 74행 · 주문시각 → 2026-05-31T23:55:00" .
+<https://example.org/generated#Individual_order15> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EC%8B%9C%EA%B0%81> "2026-05-31T23:55:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://example.org/generated#Individual_order15> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 74행 · 주문번호 → 1056" .
+<https://example.org/generated#Individual_order15> <http://www.w3.org/2000/01/rdf-schema#label> "주문 1056"@ko .
+<https://example.org/generated#Individual_order15> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 74행 · 개체 order15" .
+<https://example.org/generated#Individual_order15> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EB%B2%88%ED%98%B8> "1056" .
+<https://example.org/generated#Individual_order15> <https://example.org/generated#ObjectProperty_%EC%A7%80%EC%A0%95> <https://example.org/generated#Individual_store3> .
+<https://example.org/generated#Individual_order15> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 76행 · 지정 → store3" .
+<https://example.org/generated#Individual_order15> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_order15> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 77행 · 포함 → line32" .
+<https://example.org/generated#Individual_order15> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> .
+<https://example.org/generated#Individual_order15> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 78행 · 포함 → line33" .
+<https://example.org/generated#Individual_order15> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line33> .
+<https://example.org/generated#Individual_line18> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 45행 · 수량 → 4" .
+<https://example.org/generated#Individual_line18> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "4"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line18> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 45행 · 참조 → drink1" .
+<https://example.org/generated#Individual_line18> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_drink1> .
+<https://example.org/generated#Individual_line18> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 45행 · 개체 line18" .
+<https://example.org/generated#Individual_line18> <http://www.w3.org/2000/01/rdf-schema#label> "항목 18"@ko .
+<https://example.org/generated#Individual_line18> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line18> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_line26> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 62행 · 수량 → 2" .
+<https://example.org/generated#Individual_line26> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line26> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 62행 · 참조 → menu5" .
+<https://example.org/generated#Individual_line26> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_menu5> .
+<https://example.org/generated#Individual_line26> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 62행 · 개체 line26" .
+<https://example.org/generated#Individual_line26> <http://www.w3.org/2000/01/rdf-schema#label> "항목 26"@ko .
+<https://example.org/generated#Individual_line26> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line26> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> <http://www.w3.org/2000/01/rdf-schema#label> "수량"@ko .
+<https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> <http://www.w3.org/2000/01/rdf-schema#comment> "같은 메뉴를 주문한 개수"@ko .
+<https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> <urn:onto-studio:sourceEvidence> "속성정의서.csv · 4행 · Codex 예시 · data · 주문항목 → 수량 → integer" .
+<https://example.org/generated#Individual_pay12> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 60행 · 결제금액 → 27400" .
+<https://example.org/generated#Individual_pay12> <https://example.org/generated#DatatypeProperty_%EA%B2%B0%EC%A0%9C%EA%B8%88%EC%95%A1> "27400"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_pay12> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 60행 · 정산 → order12" .
+<https://example.org/generated#Individual_pay12> <https://example.org/generated#ObjectProperty_%EC%A0%95%EC%82%B0> <https://example.org/generated#Individual_order12> .
+<https://example.org/generated#Individual_pay12> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 60행 · 개체 pay12" .
+<https://example.org/generated#Individual_pay12> <http://www.w3.org/2000/01/rdf-schema#label> "간편결제 결제 1053"@ko .
+<https://example.org/generated#Individual_pay12> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EA%B2%B0%EC%A0%9C> .
+<https://example.org/generated#Individual_pay12> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_line34> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 82행 · 수량 → 1" .
+<https://example.org/generated#Individual_line34> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line34> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 82행 · 참조 → drink1" .
+<https://example.org/generated#Individual_line34> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_drink1> .
+<https://example.org/generated#Individual_line34> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 82행 · 개체 line34" .
+<https://example.org/generated#Individual_line34> <http://www.w3.org/2000/01/rdf-schema#label> "항목 34"@ko .
+<https://example.org/generated#Individual_line34> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line34> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_line2> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 5행 · 수량 → 1" .
+<https://example.org/generated#Individual_line2> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line2> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 5행 · 참조 → cake1" .
+<https://example.org/generated#Individual_line2> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_cake1> .
+<https://example.org/generated#Individual_line2> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 5행 · 개체 line2" .
+<https://example.org/generated#Individual_line2> <http://www.w3.org/2000/01/rdf-schema#label> "항목 2"@ko .
+<https://example.org/generated#Individual_line2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EC%8B%9C%EA%B0%81> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EC%8B%9C%EA%B0%81> <http://www.w3.org/2000/01/rdf-schema#label> "주문시각"@ko .
+<https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EC%8B%9C%EA%B0%81> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> .
+<https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EC%8B%9C%EA%B0%81> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EC%8B%9C%EA%B0%81> <http://www.w3.org/2000/01/rdf-schema#comment> "주문이 접수된 시각"@ko .
+<https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EC%8B%9C%EA%B0%81> <urn:onto-studio:sourceEvidence> "속성정의서.csv · 3행 · Codex 예시 · data · 주문 → 주문시각 → dateTime" .
+<https://example.org/generated#Individual_guest8> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 74행 · 생성 → order15" .
+<https://example.org/generated#Individual_guest8> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_guest8> <https://example.org/generated#ObjectProperty_%EC%83%9D%EC%84%B1> <https://example.org/generated#Individual_order15> .
+<https://example.org/generated#Individual_guest8> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 42행 · 생성 → order9" .
+<https://example.org/generated#Individual_guest8> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%ED%9A%8C%EC%9B%90> .
+<https://example.org/generated#Individual_guest8> <https://example.org/generated#ObjectProperty_%EC%83%9D%EC%84%B1> <https://example.org/generated#Individual_order16> .
+<https://example.org/generated#Individual_guest8> <https://example.org/generated#ObjectProperty_%EC%83%9D%EC%84%B1> <https://example.org/generated#Individual_order9> .
+<https://example.org/generated#Individual_guest8> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 42행 · 개체 guest8" .
+<https://example.org/generated#Individual_guest8> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 79행 · 생성 → order16" .
+<https://example.org/generated#Individual_guest8> <http://www.w3.org/2000/01/rdf-schema#label> "김세진"@ko .
+<https://example.org/generated#Individual_menu13> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 36행 · 판매가격 → 3800" .
+<https://example.org/generated#Individual_menu13> <https://example.org/generated#DatatypeProperty_%ED%8C%90%EB%A7%A4%EA%B0%80%EA%B2%A9> "3800"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_menu13> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 36행 · 개체 menu13" .
+<https://example.org/generated#Individual_menu13> <http://www.w3.org/2000/01/rdf-schema#label> "블루베리 스콘"@ko .
+<https://example.org/generated#Individual_menu13> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EB%94%94%EC%A0%80%ED%8A%B8> .
+<https://example.org/generated#Individual_menu13> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_order10> <http://www.w3.org/2000/01/rdf-schema#label> "주문 1051"@ko .
+<https://example.org/generated#Individual_order10> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EB%B2%88%ED%98%B8> "1051" .
+<https://example.org/generated#Individual_order10> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_order10> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 50행 · 지정 → store1" .
+<https://example.org/generated#Individual_order10> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 48행 · 주문시각 → 2026-05-02T09:10:00" .
+<https://example.org/generated#Individual_order10> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 51행 · 포함 → line21" .
+<https://example.org/generated#Individual_order10> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line22> .
+<https://example.org/generated#Individual_order10> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> .
+<https://example.org/generated#Individual_order10> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 52행 · 포함 → line22" .
+<https://example.org/generated#Individual_order10> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 48행 · 주문번호 → 1051" .
+<https://example.org/generated#Individual_order10> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EC%8B%9C%EA%B0%81> "2026-05-02T09:10:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://example.org/generated#Individual_order10> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line21> .
+<https://example.org/generated#Individual_order10> <https://example.org/generated#ObjectProperty_%EC%A7%80%EC%A0%95> <https://example.org/generated#Individual_store1> .
+<https://example.org/generated#Individual_order10> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 48행 · 개체 order10" .
+<https://example.org/generated#Class_%EB%A7%A4%EC%9E%A5> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://example.org/generated#Class_%EB%A7%A4%EC%9E%A5> <http://www.w3.org/2000/01/rdf-schema#label> "매장"@ko .
+<https://example.org/generated#Class_%EB%A7%A4%EC%9E%A5> <http://www.w3.org/2000/01/rdf-schema#comment> "주문한 상품을 준비하고 전달하는 지점"@ko .
+<https://example.org/generated#Class_%EB%A7%A4%EC%9E%A5> <urn:onto-studio:sourceEvidence> "용어사전.csv · 8행 · Codex 예시 · class · 매장" .
+<https://example.org/generated#Individual_line13> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 31행 · 수량 → 2" .
+<https://example.org/generated#Individual_line13> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line13> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 31행 · 참조 → menu12" .
+<https://example.org/generated#Individual_line13> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_menu12> .
+<https://example.org/generated#Individual_line13> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 31행 · 개체 line13" .
+<https://example.org/generated#Individual_line13> <http://www.w3.org/2000/01/rdf-schema#label> "항목 13"@ko .
+<https://example.org/generated#Individual_line13> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line13> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#DatatypeProperty_%EC%9B%94%EA%B5%AC%EB%A7%A4%EC%95%A1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://example.org/generated#DatatypeProperty_%EC%9B%94%EA%B5%AC%EB%A7%A4%EC%95%A1> <http://www.w3.org/2000/01/rdf-schema#label> "월구매액"@ko .
+<https://example.org/generated#DatatypeProperty_%EC%9B%94%EA%B5%AC%EB%A7%A4%EC%95%A1> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/generated#Class_%ED%9A%8C%EC%9B%90> .
+<https://example.org/generated#DatatypeProperty_%EC%9B%94%EA%B5%AC%EB%A7%A4%EC%95%A1> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#DatatypeProperty_%EC%9B%94%EA%B5%AC%EB%A7%A4%EC%95%A1> <http://www.w3.org/2000/01/rdf-schema#comment> "선택한 달의 결제금액 합계(원)"@ko .
+<https://example.org/generated#DatatypeProperty_%EC%9B%94%EA%B5%AC%EB%A7%A4%EC%95%A1> <urn:onto-studio:sourceEvidence> "속성정의서.csv · 8행 · Codex 예시 · data · 회원 → 월구매액 → integer" .
+<https://example.org/generated#Individual_line21> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 51행 · 수량 → 1" .
+<https://example.org/generated#Individual_line21> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line21> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 51행 · 참조 → menu4" .
+<https://example.org/generated#Individual_line21> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_menu4> .
+<https://example.org/generated#Individual_line21> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 51행 · 개체 line21" .
+<https://example.org/generated#Individual_line21> <http://www.w3.org/2000/01/rdf-schema#label> "항목 21"@ko .
+<https://example.org/generated#Individual_line21> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line21> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_order8> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line16> .
+<https://example.org/generated#Individual_order8> <http://www.w3.org/2000/01/rdf-schema#label> "주문 1049"@ko .
+<https://example.org/generated#Individual_order8> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EB%B2%88%ED%98%B8> "1049" .
+<https://example.org/generated#Individual_order8> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_order8> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 37행 · 주문번호 → 1049" .
+<https://example.org/generated#Individual_order8> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 41행 · 포함 → line17" .
+<https://example.org/generated#Individual_order8> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 37행 · 개체 order8" .
+<https://example.org/generated#Individual_order8> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> .
+<https://example.org/generated#Individual_order8> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 37행 · 주문시각 → 2026-05-01T16:20:00" .
+<https://example.org/generated#Individual_order8> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EC%8B%9C%EA%B0%81> "2026-05-01T16:20:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://example.org/generated#Individual_order8> <https://example.org/generated#ObjectProperty_%EC%A7%80%EC%A0%95> <https://example.org/generated#Individual_store2> .
+<https://example.org/generated#Individual_order8> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 40행 · 포함 → line16" .
+<https://example.org/generated#Individual_order8> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line17> .
+<https://example.org/generated#Individual_order8> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 39행 · 지정 → store2" .
+<https://example.org/generated#Individual_guest3> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 11행 · 생성 → order3" .
+<https://example.org/generated#Individual_guest3> <https://example.org/generated#ObjectProperty_%EC%83%9D%EC%84%B1> <https://example.org/generated#Individual_order3> .
+<https://example.org/generated#Individual_guest3> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 11행 · 개체 guest3" .
+<https://example.org/generated#Individual_guest3> <http://www.w3.org/2000/01/rdf-schema#label> "최유진"@ko .
+<https://example.org/generated#Individual_guest3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%ED%9A%8C%EC%9B%90> .
+<https://example.org/generated#Individual_guest3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> <http://www.w3.org/2000/01/rdf-schema#label> "주문항목"@ko .
+<https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> <http://www.w3.org/2000/01/rdf-schema#comment> "주문에 담긴 메뉴 한 종류와 수량"@ko .
+<https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> <urn:onto-studio:sourceEvidence> "용어사전.csv · 4행 · Codex 예시 · class · 주문항목" .
+<https://example.org/generated#Individual_pay6> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 27행 · 결제금액 → 24000" .
+<https://example.org/generated#Individual_pay6> <https://example.org/generated#DatatypeProperty_%EA%B2%B0%EC%A0%9C%EA%B8%88%EC%95%A1> "24000"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_pay6> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 27행 · 정산 → order6" .
+<https://example.org/generated#Individual_pay6> <https://example.org/generated#ObjectProperty_%EC%A0%95%EC%82%B0> <https://example.org/generated#Individual_order6> .
+<https://example.org/generated#Individual_pay6> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 27행 · 개체 pay6" .
+<https://example.org/generated#Individual_pay6> <http://www.w3.org/2000/01/rdf-schema#label> "간편결제 결제 1047"@ko .
+<https://example.org/generated#Individual_pay6> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EA%B2%B0%EC%A0%9C> .
+<https://example.org/generated#Individual_pay6> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_line9> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 24행 · 수량 → 1" .
+<https://example.org/generated#Individual_line9> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line9> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 24행 · 참조 → menu6" .
+<https://example.org/generated#Individual_line9> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_menu6> .
+<https://example.org/generated#Individual_line9> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 24행 · 개체 line9" .
+<https://example.org/generated#Individual_line9> <http://www.w3.org/2000/01/rdf-schema#label> "항목 9"@ko .
+<https://example.org/generated#Individual_line9> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line9> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_store1> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 3행 · 매장명 → 성수점" .
+<https://example.org/generated#Individual_store1> <https://example.org/generated#DatatypeProperty_%EB%A7%A4%EC%9E%A5%EB%AA%85> "성수점" .
+<https://example.org/generated#Individual_store1> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 3행 · 개체 store1" .
+<https://example.org/generated#Individual_store1> <http://www.w3.org/2000/01/rdf-schema#label> "성수점"@ko .
+<https://example.org/generated#Individual_store1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EB%A7%A4%EC%9E%A5> .
+<https://example.org/generated#Individual_store1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_menu6> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 24행 · 판매가격 → 5600" .
+<https://example.org/generated#Individual_menu6> <https://example.org/generated#DatatypeProperty_%ED%8C%90%EB%A7%A4%EA%B0%80%EA%B2%A9> "5600"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_menu6> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 24행 · 개체 menu6" .
+<https://example.org/generated#Individual_menu6> <http://www.w3.org/2000/01/rdf-schema#label> "말차라테"@ko .
+<https://example.org/generated#Individual_menu6> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%9D%8C%EB%A3%8C> .
+<https://example.org/generated#Individual_menu6> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <http://www.w3.org/2000/01/rdf-schema#label> "참조"@ko .
+<https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <http://www.w3.org/2000/01/rdf-schema#range> <https://example.org/generated#Class_%EB%A9%94%EB%89%B4> .
+<https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <urn:onto-studio:sourceEvidence> "요구사항정의서.txt · 3줄 · Codex 예시 · relation · 주문항목 → 참조 → 메뉴" .
+<https://example.org/generated#Individual_order3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_order3> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 13행 · 지정 → store2" .
+<https://example.org/generated#Individual_order3> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 14행 · 포함 → line5" .
+<https://example.org/generated#Individual_order3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> .
+<https://example.org/generated#Individual_order3> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 16행 · 포함 → line7" .
+<https://example.org/generated#Individual_order3> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 11행 · 개체 order3" .
+<https://example.org/generated#Individual_order3> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 11행 · 주문시각 → 2026-05-01T11:12:00" .
+<https://example.org/generated#Individual_order3> <http://www.w3.org/2000/01/rdf-schema#label> "주문 1044"@ko .
+<https://example.org/generated#Individual_order3> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 15행 · 포함 → line6" .
+<https://example.org/generated#Individual_order3> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line7> .
+<https://example.org/generated#Individual_order3> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EC%8B%9C%EA%B0%81> "2026-05-01T11:12:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://example.org/generated#Individual_order3> <https://example.org/generated#ObjectProperty_%EC%A7%80%EC%A0%95> <https://example.org/generated#Individual_store2> .
+<https://example.org/generated#Individual_order3> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EB%B2%88%ED%98%B8> "1044" .
+<https://example.org/generated#Individual_order3> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 11행 · 주문번호 → 1044" .
+<https://example.org/generated#Individual_order3> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line6> .
+<https://example.org/generated#Individual_order3> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line5> .
+<https://example.org/generated#Class_%EB%A9%94%EB%89%B4> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://example.org/generated#Class_%EB%A9%94%EB%89%B4> <http://www.w3.org/2000/01/rdf-schema#label> "메뉴"@ko .
+<https://example.org/generated#Class_%EB%A9%94%EB%89%B4> <http://www.w3.org/2000/01/rdf-schema#comment> "카페에서 판매하는 상품"@ko .
+<https://example.org/generated#Class_%EB%A9%94%EB%89%B4> <urn:onto-studio:sourceEvidence> "용어사전.csv · 5행 · Codex 예시 · class · 메뉴" .
+<https://example.org/generated#Individual_order17> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 86행 · 포함 → line35" .
+<https://example.org/generated#Individual_order17> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> .
+<https://example.org/generated#Individual_order17> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EB%B2%88%ED%98%B8> "1058" .
+<https://example.org/generated#Individual_order17> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 83행 · 주문시각 → 2026-06-02T15:30:00" .
+<https://example.org/generated#Individual_order17> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line35> .
+<https://example.org/generated#Individual_order17> <http://www.w3.org/2000/01/rdf-schema#label> "주문 1058"@ko .
+<https://example.org/generated#Individual_order17> <https://example.org/generated#ObjectProperty_%EC%A7%80%EC%A0%95> <https://example.org/generated#Individual_store1> .
+<https://example.org/generated#Individual_order17> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 85행 · 지정 → store1" .
+<https://example.org/generated#Individual_order17> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 83행 · 주문번호 → 1058" .
+<https://example.org/generated#Individual_order17> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EC%8B%9C%EA%B0%81> "2026-06-02T15:30:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://example.org/generated#Individual_order17> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 83행 · 개체 order17" .
+<https://example.org/generated#Individual_order17> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_pay1> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 2행 · 결제금액 → 14000" .
+<https://example.org/generated#Individual_pay1> <https://example.org/generated#DatatypeProperty_%EA%B2%B0%EC%A0%9C%EA%B8%88%EC%95%A1> "14000"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_pay1> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 2행 · 정산 → order1" .
+<https://example.org/generated#Individual_pay1> <https://example.org/generated#ObjectProperty_%EC%A0%95%EC%82%B0> <https://example.org/generated#Individual_order1> .
+<https://example.org/generated#Individual_pay1> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 2행 · 개체 pay1" .
+<https://example.org/generated#Individual_pay1> <http://www.w3.org/2000/01/rdf-schema#label> "카드 결제"@ko .
+<https://example.org/generated#Individual_pay1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EA%B2%B0%EC%A0%9C> .
+<https://example.org/generated#Individual_pay1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_line28> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 64행 · 수량 → 2" .
+<https://example.org/generated#Individual_line28> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line28> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 64행 · 참조 → cake1" .
+<https://example.org/generated#Individual_line28> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_cake1> .
+<https://example.org/generated#Individual_line28> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 64행 · 개체 line28" .
+<https://example.org/generated#Individual_line28> <http://www.w3.org/2000/01/rdf-schema#label> "항목 28"@ko .
+<https://example.org/generated#Individual_line28> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line28> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_pay14> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 71행 · 결제금액 → 50000" .
+<https://example.org/generated#Individual_pay14> <https://example.org/generated#DatatypeProperty_%EA%B2%B0%EC%A0%9C%EA%B8%88%EC%95%A1> "50000"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_pay14> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 71행 · 정산 → order14" .
+<https://example.org/generated#Individual_pay14> <https://example.org/generated#ObjectProperty_%EC%A0%95%EC%82%B0> <https://example.org/generated#Individual_order14> .
+<https://example.org/generated#Individual_pay14> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 71행 · 개체 pay14" .
+<https://example.org/generated#Individual_pay14> <http://www.w3.org/2000/01/rdf-schema#label> "간편결제 결제 1055"@ko .
+<https://example.org/generated#Individual_pay14> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EA%B2%B0%EC%A0%9C> .
+<https://example.org/generated#Individual_pay14> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_line4> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 10행 · 수량 → 2" .
+<https://example.org/generated#Individual_line4> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line4> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 10행 · 참조 → menu10" .
+<https://example.org/generated#Individual_line4> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_menu10> .
+<https://example.org/generated#Individual_line4> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 10행 · 개체 line4" .
+<https://example.org/generated#Individual_line4> <http://www.w3.org/2000/01/rdf-schema#label> "항목 4"@ko .
+<https://example.org/generated#Individual_line4> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line4> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Class_%ED%9A%8C%EC%9B%90> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://example.org/generated#Class_%ED%9A%8C%EC%9B%90> <http://www.w3.org/2000/01/rdf-schema#label> "회원"@ko .
+<https://example.org/generated#Class_%ED%9A%8C%EC%9B%90> <http://www.w3.org/2000/01/rdf-schema#comment> "카페 앱에서 주문하는 고객"@ko .
+<https://example.org/generated#Class_%ED%9A%8C%EC%9B%90> <urn:onto-studio:sourceEvidence> "용어사전.csv · 2행 · Codex 예시 · class · 회원" .
+<https://example.org/generated#Individual_menu15> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 41행 · 판매가격 → 2900" .
+<https://example.org/generated#Individual_menu15> <https://example.org/generated#DatatypeProperty_%ED%8C%90%EB%A7%A4%EA%B0%80%EA%B2%A9> "2900"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_menu15> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 41행 · 개체 menu15" .
+<https://example.org/generated#Individual_menu15> <http://www.w3.org/2000/01/rdf-schema#label> "휘낭시에"@ko .
+<https://example.org/generated#Individual_menu15> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EB%94%94%EC%A0%80%ED%8A%B8> .
+<https://example.org/generated#Individual_menu15> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_order12> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 62행 · 포함 → line26" .
+<https://example.org/generated#Individual_order12> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line26> .
+<https://example.org/generated#Individual_order12> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 59행 · 주문번호 → 1053" .
+<https://example.org/generated#Individual_order12> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 61행 · 지정 → store2" .
+<https://example.org/generated#Individual_order12> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 64행 · 포함 → line28" .
+<https://example.org/generated#Individual_order12> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EC%8B%9C%EA%B0%81> "2026-05-02T15:10:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://example.org/generated#Individual_order12> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line27> .
+<https://example.org/generated#Individual_order12> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 63행 · 포함 → line27" .
+<https://example.org/generated#Individual_order12> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> .
+<https://example.org/generated#Individual_order12> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 59행 · 주문시각 → 2026-05-02T15:10:00" .
+<https://example.org/generated#Individual_order12> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_order12> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line28> .
+<https://example.org/generated#Individual_order12> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EB%B2%88%ED%98%B8> "1053" .
+<https://example.org/generated#Individual_order12> <http://www.w3.org/2000/01/rdf-schema#label> "주문 1053"@ko .
+<https://example.org/generated#Individual_order12> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 59행 · 개체 order12" .
+<https://example.org/generated#Individual_order12> <https://example.org/generated#ObjectProperty_%EC%A7%80%EC%A0%95> <https://example.org/generated#Individual_store2> .
+<https://example.org/generated#Individual_line15> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 36행 · 수량 → 1" .
+<https://example.org/generated#Individual_line15> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line15> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 36행 · 참조 → menu13" .
+<https://example.org/generated#Individual_line15> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_menu13> .
+<https://example.org/generated#Individual_line15> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 36행 · 개체 line15" .
+<https://example.org/generated#Individual_line15> <http://www.w3.org/2000/01/rdf-schema#label> "항목 15"@ko .
+<https://example.org/generated#Individual_line15> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line15> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<urn:onto-studio:sourceEvidence> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<urn:onto-studio:sourceEvidence> <http://www.w3.org/2000/01/rdf-schema#label> "산출물 근거"@ko .
+<https://example.org/generated#Individual_line23> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 56행 · 수량 → 1" .
+<https://example.org/generated#Individual_line23> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line23> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 56행 · 참조 → menu2" .
+<https://example.org/generated#Individual_line23> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_menu2> .
+<https://example.org/generated#Individual_line23> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 56행 · 개체 line23" .
+<https://example.org/generated#Individual_line23> <http://www.w3.org/2000/01/rdf-schema#label> "항목 23"@ko .
+<https://example.org/generated#Individual_line23> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line23> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_line31> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 73행 · 수량 → 10" .
+<https://example.org/generated#Individual_line31> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "10"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line31> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 73행 · 참조 → menu4" .
+<https://example.org/generated#Individual_line31> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_menu4> .
+<https://example.org/generated#Individual_line31> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 73행 · 개체 line31" .
+<https://example.org/generated#Individual_line31> <http://www.w3.org/2000/01/rdf-schema#label> "항목 31"@ko .
+<https://example.org/generated#Individual_line31> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line31> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_guest5> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 21행 · 생성 → order5" .
+<https://example.org/generated#Individual_guest5> <https://example.org/generated#ObjectProperty_%EC%83%9D%EC%84%B1> <https://example.org/generated#Individual_order5> .
+<https://example.org/generated#Individual_guest5> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 21행 · 개체 guest5" .
+<https://example.org/generated#Individual_guest5> <http://www.w3.org/2000/01/rdf-schema#label> "이봄"@ko .
+<https://example.org/generated#Individual_guest5> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%ED%9A%8C%EC%9B%90> .
+<https://example.org/generated#Individual_guest5> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_pay8> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 38행 · 결제금액 → 24000" .
+<https://example.org/generated#Individual_pay8> <https://example.org/generated#DatatypeProperty_%EA%B2%B0%EC%A0%9C%EA%B8%88%EC%95%A1> "24000"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_pay8> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 38행 · 정산 → order8" .
+<https://example.org/generated#Individual_pay8> <https://example.org/generated#ObjectProperty_%EC%A0%95%EC%82%B0> <https://example.org/generated#Individual_order8> .
+<https://example.org/generated#Individual_pay8> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 38행 · 개체 pay8" .
+<https://example.org/generated#Individual_pay8> <http://www.w3.org/2000/01/rdf-schema#label> "간편결제 결제 1049"@ko .
+<https://example.org/generated#Individual_pay8> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EA%B2%B0%EC%A0%9C> .
+<https://example.org/generated#Individual_pay8> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#DatatypeProperty_%EB%A7%A4%EC%9E%A5%EB%AA%85> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://example.org/generated#DatatypeProperty_%EB%A7%A4%EC%9E%A5%EB%AA%85> <http://www.w3.org/2000/01/rdf-schema#label> "매장명"@ko .
+<https://example.org/generated#DatatypeProperty_%EB%A7%A4%EC%9E%A5%EB%AA%85> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/generated#Class_%EB%A7%A4%EC%9E%A5> .
+<https://example.org/generated#DatatypeProperty_%EB%A7%A4%EC%9E%A5%EB%AA%85> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://example.org/generated#DatatypeProperty_%EB%A7%A4%EC%9E%A5%EB%AA%85> <http://www.w3.org/2000/01/rdf-schema#comment> "고객에게 표시되는 매장 이름"@ko .
+<https://example.org/generated#DatatypeProperty_%EB%A7%A4%EC%9E%A5%EB%AA%85> <urn:onto-studio:sourceEvidence> "속성정의서.csv · 6행 · Codex 예시 · data · 매장 → 매장명 → string" .
+<https://example.org/generated#Individual_menu10> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 10행 · 판매가격 → 3500" .
+<https://example.org/generated#Individual_menu10> <https://example.org/generated#DatatypeProperty_%ED%8C%90%EB%A7%A4%EA%B0%80%EA%B2%A9> "3500"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_menu10> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 10행 · 개체 menu10" .
+<https://example.org/generated#Individual_menu10> <http://www.w3.org/2000/01/rdf-schema#label> "소금빵"@ko .
+<https://example.org/generated#Individual_menu10> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EB%94%94%EC%A0%80%ED%8A%B8> .
+<https://example.org/generated#Individual_menu10> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_store3> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 19행 · 매장명 → 광화문점" .
+<https://example.org/generated#Individual_store3> <https://example.org/generated#DatatypeProperty_%EB%A7%A4%EC%9E%A5%EB%AA%85> "광화문점" .
+<https://example.org/generated#Individual_store3> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 19행 · 개체 store3" .
+<https://example.org/generated#Individual_store3> <http://www.w3.org/2000/01/rdf-schema#label> "광화문점"@ko .
+<https://example.org/generated#Individual_store3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EB%A7%A4%EC%9E%A5> .
+<https://example.org/generated#Individual_store3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_line10> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 25행 · 수량 → 1" .
+<https://example.org/generated#Individual_line10> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line10> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 25행 · 참조 → menu14" .
+<https://example.org/generated#Individual_line10> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_menu14> .
+<https://example.org/generated#Individual_line10> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 25행 · 개체 line10" .
+<https://example.org/generated#Individual_line10> <http://www.w3.org/2000/01/rdf-schema#label> "항목 10"@ko .
+<https://example.org/generated#Individual_line10> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line10> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_menu8> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 35행 · 판매가격 → 4500" .
+<https://example.org/generated#Individual_menu8> <https://example.org/generated#DatatypeProperty_%ED%8C%90%EB%A7%A4%EA%B0%80%EA%B2%A9> "4500"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_menu8> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 35행 · 개체 menu8" .
+<https://example.org/generated#Individual_menu8> <http://www.w3.org/2000/01/rdf-schema#label> "얼그레이"@ko .
+<https://example.org/generated#Individual_menu8> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%9D%8C%EB%A3%8C> .
+<https://example.org/generated#Individual_menu8> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_order5> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 24행 · 포함 → line9" .
+<https://example.org/generated#Individual_order5> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> .
+<https://example.org/generated#Individual_order5> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 25행 · 포함 → line10" .
+<https://example.org/generated#Individual_order5> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 21행 · 주문시각 → 2026-05-01T12:15:00" .
+<https://example.org/generated#Individual_order5> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line9> .
+<https://example.org/generated#Individual_order5> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_order5> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 23행 · 지정 → store2" .
+<https://example.org/generated#Individual_order5> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line10> .
+<https://example.org/generated#Individual_order5> <http://www.w3.org/2000/01/rdf-schema#label> "주문 1046"@ko .
+<https://example.org/generated#Individual_order5> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 21행 · 주문번호 → 1046" .
+<https://example.org/generated#Individual_order5> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 21행 · 개체 order5" .
+<https://example.org/generated#Individual_order5> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EC%8B%9C%EA%B0%81> "2026-05-01T12:15:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://example.org/generated#Individual_order5> <https://example.org/generated#ObjectProperty_%EC%A7%80%EC%A0%95> <https://example.org/generated#Individual_store2> .
+<https://example.org/generated#Individual_order5> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EB%B2%88%ED%98%B8> "1046" .
+<https://example.org/generated#Individual_pay3> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 12행 · 결제금액 → 23400" .
+<https://example.org/generated#Individual_pay3> <https://example.org/generated#DatatypeProperty_%EA%B2%B0%EC%A0%9C%EA%B8%88%EC%95%A1> "23400"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_pay3> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 12행 · 정산 → order3" .
+<https://example.org/generated#Individual_pay3> <https://example.org/generated#ObjectProperty_%EC%A0%95%EC%82%B0> <https://example.org/generated#Individual_order3> .
+<https://example.org/generated#Individual_pay3> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 12행 · 개체 pay3" .
+<https://example.org/generated#Individual_pay3> <http://www.w3.org/2000/01/rdf-schema#label> "카드 결제 1044"@ko .
+<https://example.org/generated#Individual_pay3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EA%B2%B0%EC%A0%9C> .
+<https://example.org/generated#Individual_pay3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_pay16> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 80행 · 결제금액 → 4000" .
+<https://example.org/generated#Individual_pay16> <https://example.org/generated#DatatypeProperty_%EA%B2%B0%EC%A0%9C%EA%B8%88%EC%95%A1> "4000"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_pay16> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 80행 · 정산 → order16" .
+<https://example.org/generated#Individual_pay16> <https://example.org/generated#ObjectProperty_%EC%A0%95%EC%82%B0> <https://example.org/generated#Individual_order16> .
+<https://example.org/generated#Individual_pay16> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 80행 · 개체 pay16" .
+<https://example.org/generated#Individual_pay16> <http://www.w3.org/2000/01/rdf-schema#label> "카드 결제 1057"@ko .
+<https://example.org/generated#Individual_pay16> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EA%B2%B0%EC%A0%9C> .
+<https://example.org/generated#Individual_pay16> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_line6> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 15행 · 수량 → 1" .
+<https://example.org/generated#Individual_line6> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line6> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 15행 · 참조 → menu7" .
+<https://example.org/generated#Individual_line6> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_menu7> .
+<https://example.org/generated#Individual_line6> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 15행 · 개체 line6" .
+<https://example.org/generated#Individual_line6> <http://www.w3.org/2000/01/rdf-schema#label> "항목 6"@ko .
+<https://example.org/generated#Individual_line6> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line6> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_menu3> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 29행 · 판매가격 → 5300" .
+<https://example.org/generated#Individual_menu3> <https://example.org/generated#DatatypeProperty_%ED%8C%90%EB%A7%A4%EA%B0%80%EA%B2%A9> "5300"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_menu3> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 29행 · 개체 menu3" .
+<https://example.org/generated#Individual_menu3> <http://www.w3.org/2000/01/rdf-schema#label> "바닐라라테"@ko .
+<https://example.org/generated#Individual_menu3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%9D%8C%EB%A3%8C> .
+<https://example.org/generated#Individual_menu3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_order14> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EB%B2%88%ED%98%B8> "1055" .
+<https://example.org/generated#Individual_order14> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_order14> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 70행 · 개체 order14" .
+<https://example.org/generated#Individual_order14> <https://example.org/generated#ObjectProperty_%EC%A7%80%EC%A0%95> <https://example.org/generated#Individual_store2> .
+<https://example.org/generated#Individual_order14> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EC%8B%9C%EA%B0%81> "2026-05-22T09:20:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://example.org/generated#Individual_order14> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line31> .
+<https://example.org/generated#Individual_order14> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 70행 · 주문번호 → 1055" .
+<https://example.org/generated#Individual_order14> <http://www.w3.org/2000/01/rdf-schema#label> "주문 1055"@ko .
+<https://example.org/generated#Individual_order14> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 70행 · 주문시각 → 2026-05-22T09:20:00" .
+<https://example.org/generated#Individual_order14> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 73행 · 포함 → line31" .
+<https://example.org/generated#Individual_order14> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> .
+<https://example.org/generated#Individual_order14> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 72행 · 지정 → store2" .
+<https://example.org/generated#Individual_line17> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 41행 · 수량 → 4" .
+<https://example.org/generated#Individual_line17> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "4"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line17> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 41행 · 참조 → menu15" .
+<https://example.org/generated#Individual_line17> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_menu15> .
+<https://example.org/generated#Individual_line17> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 41행 · 개체 line17" .
+<https://example.org/generated#Individual_line17> <http://www.w3.org/2000/01/rdf-schema#label> "항목 17"@ko .
+<https://example.org/generated#Individual_line17> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line17> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_line25> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 58행 · 수량 → 1" .
+<https://example.org/generated#Individual_line25> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line25> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 58행 · 참조 → menu15" .
+<https://example.org/generated#Individual_line25> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_menu15> .
+<https://example.org/generated#Individual_line25> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 58행 · 개체 line25" .
+<https://example.org/generated#Individual_line25> <http://www.w3.org/2000/01/rdf-schema#label> "항목 25"@ko .
+<https://example.org/generated#Individual_line25> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line25> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_pay11> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 54행 · 결제금액 → 11900" .
+<https://example.org/generated#Individual_pay11> <https://example.org/generated#DatatypeProperty_%EA%B2%B0%EC%A0%9C%EA%B8%88%EC%95%A1> "11900"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_pay11> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 54행 · 정산 → order11" .
+<https://example.org/generated#Individual_pay11> <https://example.org/generated#ObjectProperty_%EC%A0%95%EC%82%B0> <https://example.org/generated#Individual_order11> .
+<https://example.org/generated#Individual_pay11> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 54행 · 개체 pay11" .
+<https://example.org/generated#Individual_pay11> <http://www.w3.org/2000/01/rdf-schema#label> "카드 결제 1052"@ko .
+<https://example.org/generated#Individual_pay11> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EA%B2%B0%EC%A0%9C> .
+<https://example.org/generated#Individual_pay11> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_line33> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 78행 · 수량 → 1" .
+<https://example.org/generated#Individual_line33> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line33> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 78행 · 참조 → menu6" .
+<https://example.org/generated#Individual_line33> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_menu6> .
+<https://example.org/generated#Individual_line33> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 78행 · 개체 line33" .
+<https://example.org/generated#Individual_line33> <http://www.w3.org/2000/01/rdf-schema#label> "항목 33"@ko .
+<https://example.org/generated#Individual_line33> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line33> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_line1> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 4행 · 수량 → 2" .
+<https://example.org/generated#Individual_line1> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line1> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 4행 · 참조 → drink1" .
+<https://example.org/generated#Individual_line1> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_drink1> .
+<https://example.org/generated#Individual_line1> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 4행 · 개체 line1" .
+<https://example.org/generated#Individual_line1> <http://www.w3.org/2000/01/rdf-schema#label> "항목 1"@ko .
+<https://example.org/generated#Individual_line1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_guest7> <https://example.org/generated#ObjectProperty_%EC%83%9D%EC%84%B1> <https://example.org/generated#Individual_order12> .
+<https://example.org/generated#Individual_guest7> <http://www.w3.org/2000/01/rdf-schema#label> "한나래"@ko .
+<https://example.org/generated#Individual_guest7> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 59행 · 생성 → order12" .
+<https://example.org/generated#Individual_guest7> <https://example.org/generated#ObjectProperty_%EC%83%9D%EC%84%B1> <https://example.org/generated#Individual_order8> .
+<https://example.org/generated#Individual_guest7> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%ED%9A%8C%EC%9B%90> .
+<https://example.org/generated#Individual_guest7> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 70행 · 생성 → order14" .
+<https://example.org/generated#Individual_guest7> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 37행 · 개체 guest7" .
+<https://example.org/generated#Individual_guest7> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 37행 · 생성 → order8" .
+<https://example.org/generated#Individual_guest7> <https://example.org/generated#ObjectProperty_%EC%83%9D%EC%84%B1> <https://example.org/generated#Individual_order14> .
+<https://example.org/generated#Individual_guest7> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_menu12> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 31행 · 판매가격 → 4200" .
+<https://example.org/generated#Individual_menu12> <https://example.org/generated#DatatypeProperty_%ED%8C%90%EB%A7%A4%EA%B0%80%EA%B2%A9> "4200"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_menu12> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 31행 · 개체 menu12" .
+<https://example.org/generated#Individual_menu12> <http://www.w3.org/2000/01/rdf-schema#label> "초코 브라우니"@ko .
+<https://example.org/generated#Individual_menu12> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EB%94%94%EC%A0%80%ED%8A%B8> .
+<https://example.org/generated#Individual_menu12> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_line12> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 30행 · 수량 → 1" .
+<https://example.org/generated#Individual_line12> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line12> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 30행 · 참조 → menu4" .
+<https://example.org/generated#Individual_line12> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_menu4> .
+<https://example.org/generated#Individual_line12> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 30행 · 개체 line12" .
+<https://example.org/generated#Individual_line12> <http://www.w3.org/2000/01/rdf-schema#label> "항목 12"@ko .
+<https://example.org/generated#Individual_line12> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line12> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_line20> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 47행 · 수량 → 6" .
+<https://example.org/generated#Individual_line20> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "6"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line20> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 47행 · 참조 → menu10" .
+<https://example.org/generated#Individual_line20> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_menu10> .
+<https://example.org/generated#Individual_line20> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 47행 · 개체 line20" .
+<https://example.org/generated#Individual_line20> <http://www.w3.org/2000/01/rdf-schema#label> "항목 20"@ko .
+<https://example.org/generated#Individual_line20> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line20> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EB%B2%88%ED%98%B8> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EB%B2%88%ED%98%B8> <http://www.w3.org/2000/01/rdf-schema#label> "주문번호"@ko .
+<https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EB%B2%88%ED%98%B8> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> .
+<https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EB%B2%88%ED%98%B8> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EB%B2%88%ED%98%B8> <http://www.w3.org/2000/01/rdf-schema#comment> "주문을 식별하는 번호"@ko .
+<https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EB%B2%88%ED%98%B8> <urn:onto-studio:sourceEvidence> "속성정의서.csv · 2행 · Codex 예시 · data · 주문 → 주문번호 → string" .
+<https://example.org/generated#Individual_order7> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line14> .
+<https://example.org/generated#Individual_order7> <https://example.org/generated#ObjectProperty_%EC%A7%80%EC%A0%95> <https://example.org/generated#Individual_store1> .
+<https://example.org/generated#Individual_order7> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 32행 · 주문시각 → 2026-05-01T14:25:00" .
+<https://example.org/generated#Individual_order7> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 36행 · 포함 → line15" .
+<https://example.org/generated#Individual_order7> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 35행 · 포함 → line14" .
+<https://example.org/generated#Individual_order7> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EB%B2%88%ED%98%B8> "1048" .
+<https://example.org/generated#Individual_order7> <http://www.w3.org/2000/01/rdf-schema#label> "주문 1048"@ko .
+<https://example.org/generated#Individual_order7> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 32행 · 주문번호 → 1048" .
+<https://example.org/generated#Individual_order7> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 34행 · 지정 → store1" .
+<https://example.org/generated#Individual_order7> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 32행 · 개체 order7" .
+<https://example.org/generated#Individual_order7> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line15> .
+<https://example.org/generated#Individual_order7> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> .
+<https://example.org/generated#Individual_order7> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_order7> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EC%8B%9C%EA%B0%81> "2026-05-01T14:25:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://example.org/generated#Individual_guest2> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 48행 · 생성 → order10" .
+<https://example.org/generated#Individual_guest2> <https://example.org/generated#ObjectProperty_%EC%83%9D%EC%84%B1> <https://example.org/generated#Individual_order10> .
+<https://example.org/generated#Individual_guest2> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 6행 · 생성 → order2" .
+<https://example.org/generated#Individual_guest2> <https://example.org/generated#ObjectProperty_%EC%83%9D%EC%84%B1> <https://example.org/generated#Individual_order2> .
+<https://example.org/generated#Individual_guest2> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 6행 · 개체 guest2" .
+<https://example.org/generated#Individual_guest2> <http://www.w3.org/2000/01/rdf-schema#label> "박서윤"@ko .
+<https://example.org/generated#Individual_guest2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%ED%9A%8C%EC%9B%90> .
+<https://example.org/generated#Individual_guest2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#DatatypeProperty_%EA%B2%B0%EC%A0%9C%EA%B8%88%EC%95%A1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://example.org/generated#DatatypeProperty_%EA%B2%B0%EC%A0%9C%EA%B8%88%EC%95%A1> <http://www.w3.org/2000/01/rdf-schema#label> "결제금액"@ko .
+<https://example.org/generated#DatatypeProperty_%EA%B2%B0%EC%A0%9C%EA%B8%88%EC%95%A1> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/generated#Class_%EA%B2%B0%EC%A0%9C> .
+<https://example.org/generated#DatatypeProperty_%EA%B2%B0%EC%A0%9C%EA%B8%88%EC%95%A1> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#DatatypeProperty_%EA%B2%B0%EC%A0%9C%EA%B8%88%EC%95%A1> <http://www.w3.org/2000/01/rdf-schema#comment> "실제로 지불한 원 단위 금액"@ko .
+<https://example.org/generated#DatatypeProperty_%EA%B2%B0%EC%A0%9C%EA%B8%88%EC%95%A1> <urn:onto-studio:sourceEvidence> "속성정의서.csv · 7행 · Codex 예시 · data · 결제 → 결제금액 → integer" .
+<https://example.org/generated#Individual_pay5> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 22행 · 결제금액 → 12100" .
+<https://example.org/generated#Individual_pay5> <https://example.org/generated#DatatypeProperty_%EA%B2%B0%EC%A0%9C%EA%B8%88%EC%95%A1> "12100"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_pay5> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 22행 · 정산 → order5" .
+<https://example.org/generated#Individual_pay5> <https://example.org/generated#ObjectProperty_%EC%A0%95%EC%82%B0> <https://example.org/generated#Individual_order5> .
+<https://example.org/generated#Individual_pay5> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 22행 · 개체 pay5" .
+<https://example.org/generated#Individual_pay5> <http://www.w3.org/2000/01/rdf-schema#label> "카드 결제 1046"@ko .
+<https://example.org/generated#Individual_pay5> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EA%B2%B0%EC%A0%9C> .
+<https://example.org/generated#Individual_pay5> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_line8> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 20행 · 수량 → 1" .
+<https://example.org/generated#Individual_line8> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line8> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 20행 · 참조 → drink1" .
+<https://example.org/generated#Individual_line8> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_drink1> .
+<https://example.org/generated#Individual_line8> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 20행 · 개체 line8" .
+<https://example.org/generated#Individual_line8> <http://www.w3.org/2000/01/rdf-schema#label> "항목 8"@ko .
+<https://example.org/generated#Individual_line8> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line8> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#DatatypeProperty_%ED%8C%90%EB%A7%A4%EA%B0%80%EA%B2%A9> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://example.org/generated#DatatypeProperty_%ED%8C%90%EB%A7%A4%EA%B0%80%EA%B2%A9> <http://www.w3.org/2000/01/rdf-schema#label> "판매가격"@ko .
+<https://example.org/generated#DatatypeProperty_%ED%8C%90%EB%A7%A4%EA%B0%80%EA%B2%A9> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/generated#Class_%EB%A9%94%EB%89%B4> .
+<https://example.org/generated#DatatypeProperty_%ED%8C%90%EB%A7%A4%EA%B0%80%EA%B2%A9> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#DatatypeProperty_%ED%8C%90%EB%A7%A4%EA%B0%80%EA%B2%A9> <http://www.w3.org/2000/01/rdf-schema#comment> "원 단위 가격"@ko .
+<https://example.org/generated#DatatypeProperty_%ED%8C%90%EB%A7%A4%EA%B0%80%EA%B2%A9> <urn:onto-studio:sourceEvidence> "속성정의서.csv · 5행 · Codex 예시 · data · 메뉴 → 판매가격 → integer" .
+<https://example.org/generated#Individual_menu5> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 14행 · 판매가격 → 4900" .
+<https://example.org/generated#Individual_menu5> <https://example.org/generated#DatatypeProperty_%ED%8C%90%EB%A7%A4%EA%B0%80%EA%B2%A9> "4900"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_menu5> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 14행 · 개체 menu5" .
+<https://example.org/generated#Individual_menu5> <http://www.w3.org/2000/01/rdf-schema#label> "콜드브루"@ko .
+<https://example.org/generated#Individual_menu5> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%9D%8C%EB%A3%8C> .
+<https://example.org/generated#Individual_menu5> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_order2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_order2> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line4> .
+<https://example.org/generated#Individual_order2> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 8행 · 지정 → store1" .
+<https://example.org/generated#Individual_order2> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EB%B2%88%ED%98%B8> "1043" .
+<https://example.org/generated#Individual_order2> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EC%8B%9C%EA%B0%81> "2026-05-01T10:28:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://example.org/generated#Individual_order2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> .
+<https://example.org/generated#Individual_order2> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 6행 · 주문번호 → 1043" .
+<https://example.org/generated#Individual_order2> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line3> .
+<https://example.org/generated#Individual_order2> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 9행 · 포함 → line3" .
+<https://example.org/generated#Individual_order2> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 6행 · 주문시각 → 2026-05-01T10:28:00" .
+<https://example.org/generated#Individual_order2> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 6행 · 개체 order2" .
+<https://example.org/generated#Individual_order2> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 10행 · 포함 → line4" .
+<https://example.org/generated#Individual_order2> <http://www.w3.org/2000/01/rdf-schema#label> "주문 1043"@ko .
+<https://example.org/generated#Individual_order2> <https://example.org/generated#ObjectProperty_%EC%A7%80%EC%A0%95> <https://example.org/generated#Individual_store1> .
+<https://example.org/generated#Individual_order16> <http://www.w3.org/2000/01/rdf-schema#label> "주문 1057"@ko .
+<https://example.org/generated#Individual_order16> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 81행 · 지정 → store3" .
+<https://example.org/generated#Individual_order16> <https://example.org/generated#ObjectProperty_%EC%A7%80%EC%A0%95> <https://example.org/generated#Individual_store3> .
+<https://example.org/generated#Individual_order16> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_order16> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EB%B2%88%ED%98%B8> "1057" .
+<https://example.org/generated#Individual_order16> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EC%8B%9C%EA%B0%81> "2026-06-01T00:05:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://example.org/generated#Individual_order16> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 79행 · 주문시각 → 2026-06-01T00:05:00" .
+<https://example.org/generated#Individual_order16> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line34> .
+<https://example.org/generated#Individual_order16> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> .
+<https://example.org/generated#Individual_order16> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 82행 · 포함 → line34" .
+<https://example.org/generated#Individual_order16> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 79행 · 주문번호 → 1057" .
+<https://example.org/generated#Individual_order16> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 79행 · 개체 order16" .
+<https://example.org/generated#Individual_line19> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 46행 · 수량 → 2" .
+<https://example.org/generated#Individual_line19> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line19> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 46행 · 참조 → menu2" .
+<https://example.org/generated#Individual_line19> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_menu2> .
+<https://example.org/generated#Individual_line19> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 46행 · 개체 line19" .
+<https://example.org/generated#Individual_line19> <http://www.w3.org/2000/01/rdf-schema#label> "항목 19"@ko .
+<https://example.org/generated#Individual_line19> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line19> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_line27> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 63행 · 수량 → 1" .
+<https://example.org/generated#Individual_line27> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line27> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 63행 · 참조 → menu6" .
+<https://example.org/generated#Individual_line27> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_menu6> .
+<https://example.org/generated#Individual_line27> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 63행 · 개체 line27" .
+<https://example.org/generated#Individual_line27> <http://www.w3.org/2000/01/rdf-schema#label> "항목 27"@ko .
+<https://example.org/generated#Individual_line27> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line27> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_pay13> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 66행 · 결제금액 → 77700" .
+<https://example.org/generated#Individual_pay13> <https://example.org/generated#DatatypeProperty_%EA%B2%B0%EC%A0%9C%EA%B8%88%EC%95%A1> "77700"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_pay13> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 66행 · 정산 → order13" .
+<https://example.org/generated#Individual_pay13> <https://example.org/generated#ObjectProperty_%EC%A0%95%EC%82%B0> <https://example.org/generated#Individual_order13> .
+<https://example.org/generated#Individual_pay13> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 66행 · 개체 pay13" .
+<https://example.org/generated#Individual_pay13> <http://www.w3.org/2000/01/rdf-schema#label> "카드 결제 1054"@ko .
+<https://example.org/generated#Individual_pay13> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EA%B2%B0%EC%A0%9C> .
+<https://example.org/generated#Individual_pay13> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Class_%EC%9D%8C%EB%A3%8C> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://example.org/generated#Class_%EC%9D%8C%EB%A3%8C> <http://www.w3.org/2000/01/rdf-schema#label> "음료"@ko .
+<https://example.org/generated#Class_%EC%9D%8C%EB%A3%8C> <http://www.w3.org/2000/01/rdf-schema#comment> "커피나 차처럼 마시는 메뉴"@ko .
+<https://example.org/generated#Class_%EC%9D%8C%EB%A3%8C> <urn:onto-studio:sourceEvidence> "용어사전.csv · 6행 · Codex 예시 · class · 음료" .
+<https://example.org/generated#Class_%EC%9D%8C%EB%A3%8C> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://example.org/generated#Class_%EB%A9%94%EB%89%B4> .
+<https://example.org/generated#Class_%EC%9D%8C%EB%A3%8C> <urn:onto-studio:sourceEvidence> "요구사항정의서.txt · 6줄 · Codex 예시 · subclass · 음료 → 메뉴" .
+<https://example.org/generated#Individual_line35> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 86행 · 수량 → 1" .
+<https://example.org/generated#Individual_line35> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line35> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 86행 · 참조 → drink1" .
+<https://example.org/generated#Individual_line35> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_drink1> .
+<https://example.org/generated#Individual_line35> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 86행 · 개체 line35" .
+<https://example.org/generated#Individual_line35> <http://www.w3.org/2000/01/rdf-schema#label> "항목 35"@ko .
+<https://example.org/generated#Individual_line35> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line35> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_line3> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 9행 · 수량 → 1" .
+<https://example.org/generated#Individual_line3> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line3> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 9행 · 참조 → menu2" .
+<https://example.org/generated#Individual_line3> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_menu2> .
+<https://example.org/generated#Individual_line3> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 9행 · 개체 line3" .
+<https://example.org/generated#Individual_line3> <http://www.w3.org/2000/01/rdf-schema#label> "항목 3"@ko .
+<https://example.org/generated#Individual_line3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#ObjectProperty_%EC%A0%95%EC%82%B0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://example.org/generated#ObjectProperty_%EC%A0%95%EC%82%B0> <http://www.w3.org/2000/01/rdf-schema#label> "정산"@ko .
+<https://example.org/generated#ObjectProperty_%EC%A0%95%EC%82%B0> <http://www.w3.org/2000/01/rdf-schema#domain> <https://example.org/generated#Class_%EA%B2%B0%EC%A0%9C> .
+<https://example.org/generated#ObjectProperty_%EC%A0%95%EC%82%B0> <http://www.w3.org/2000/01/rdf-schema#range> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> .
+<https://example.org/generated#ObjectProperty_%EC%A0%95%EC%82%B0> <urn:onto-studio:sourceEvidence> "요구사항정의서.txt · 5줄 · Codex 예시 · relation · 결제 → 정산 → 주문" .
+<https://example.org/generated#Individual_menu14> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 25행 · 판매가격 → 6500" .
+<https://example.org/generated#Individual_menu14> <https://example.org/generated#DatatypeProperty_%ED%8C%90%EB%A7%A4%EA%B0%80%EA%B2%A9> "6500"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_menu14> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 25행 · 개체 menu14" .
+<https://example.org/generated#Individual_menu14> <http://www.w3.org/2000/01/rdf-schema#label> "티라미수"@ko .
+<https://example.org/generated#Individual_menu14> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EB%94%94%EC%A0%80%ED%8A%B8> .
+<https://example.org/generated#Individual_menu14> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_order11> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EB%B2%88%ED%98%B8> "1052" .
+<https://example.org/generated#Individual_order11> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 53행 · 주문시각 → 2026-05-02T12:43:00" .
+<https://example.org/generated#Individual_order11> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 58행 · 포함 → line25" .
+<https://example.org/generated#Individual_order11> <https://example.org/generated#ObjectProperty_%EC%A7%80%EC%A0%95> <https://example.org/generated#Individual_store3> .
+<https://example.org/generated#Individual_order11> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 56행 · 포함 → line23" .
+<https://example.org/generated#Individual_order11> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 53행 · 개체 order11" .
+<https://example.org/generated#Individual_order11> <http://www.w3.org/2000/01/rdf-schema#label> "주문 1052"@ko .
+<https://example.org/generated#Individual_order11> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> .
+<https://example.org/generated#Individual_order11> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line24> .
+<https://example.org/generated#Individual_order11> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 53행 · 주문번호 → 1052" .
+<https://example.org/generated#Individual_order11> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_order11> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 55행 · 지정 → store3" .
+<https://example.org/generated#Individual_order11> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line23> .
+<https://example.org/generated#Individual_order11> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line25> .
+<https://example.org/generated#Individual_order11> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 57행 · 포함 → line24" .
+<https://example.org/generated#Individual_order11> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EC%8B%9C%EA%B0%81> "2026-05-02T12:43:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://example.org/generated#Individual_line14> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 35행 · 수량 → 1" .
+<https://example.org/generated#Individual_line14> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line14> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 35행 · 참조 → menu8" .
+<https://example.org/generated#Individual_line14> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_menu8> .
+<https://example.org/generated#Individual_line14> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 35행 · 개체 line14" .
+<https://example.org/generated#Individual_line14> <http://www.w3.org/2000/01/rdf-schema#label> "항목 14"@ko .
+<https://example.org/generated#Individual_line14> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line14> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_line22> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 52행 · 수량 → 1" .
+<https://example.org/generated#Individual_line22> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line22> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 52행 · 참조 → menu11" .
+<https://example.org/generated#Individual_line22> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_menu11> .
+<https://example.org/generated#Individual_line22> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 52행 · 개체 line22" .
+<https://example.org/generated#Individual_line22> <http://www.w3.org/2000/01/rdf-schema#label> "항목 22"@ko .
+<https://example.org/generated#Individual_line22> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line22> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_line30> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 69행 · 수량 → 1" .
+<https://example.org/generated#Individual_line30> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line30> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 69행 · 참조 → menu12" .
+<https://example.org/generated#Individual_line30> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_menu12> .
+<https://example.org/generated#Individual_line30> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 69행 · 개체 line30" .
+<https://example.org/generated#Individual_line30> <http://www.w3.org/2000/01/rdf-schema#label> "항목 30"@ko .
+<https://example.org/generated#Individual_line30> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line30> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Class_%EB%94%94%EC%A0%80%ED%8A%B8> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://example.org/generated#Class_%EB%94%94%EC%A0%80%ED%8A%B8> <http://www.w3.org/2000/01/rdf-schema#label> "디저트"@ko .
+<https://example.org/generated#Class_%EB%94%94%EC%A0%80%ED%8A%B8> <http://www.w3.org/2000/01/rdf-schema#comment> "케이크나 쿠키처럼 먹는 메뉴"@ko .
+<https://example.org/generated#Class_%EB%94%94%EC%A0%80%ED%8A%B8> <urn:onto-studio:sourceEvidence> "용어사전.csv · 7행 · Codex 예시 · class · 디저트" .
+<https://example.org/generated#Class_%EB%94%94%EC%A0%80%ED%8A%B8> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://example.org/generated#Class_%EB%A9%94%EB%89%B4> .
+<https://example.org/generated#Class_%EB%94%94%EC%A0%80%ED%8A%B8> <urn:onto-studio:sourceEvidence> "요구사항정의서.txt · 7줄 · Codex 예시 · subclass · 디저트 → 메뉴" .
+<https://example.org/generated#Individual_order9> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 46행 · 포함 → line19" .
+<https://example.org/generated#Individual_order9> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 44행 · 지정 → store3" .
+<https://example.org/generated#Individual_order9> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 42행 · 개체 order9" .
+<https://example.org/generated#Individual_order9> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 47행 · 포함 → line20" .
+<https://example.org/generated#Individual_order9> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_order9> <http://www.w3.org/2000/01/rdf-schema#label> "주문 1050"@ko .
+<https://example.org/generated#Individual_order9> <https://example.org/generated#ObjectProperty_%EC%A7%80%EC%A0%95> <https://example.org/generated#Individual_store3> .
+<https://example.org/generated#Individual_order9> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> .
+<https://example.org/generated#Individual_order9> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line19> .
+<https://example.org/generated#Individual_order9> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line18> .
+<https://example.org/generated#Individual_order9> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line20> .
+<https://example.org/generated#Individual_order9> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 42행 · 주문번호 → 1050" .
+<https://example.org/generated#Individual_order9> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EC%8B%9C%EA%B0%81> "2026-05-02T08:32:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://example.org/generated#Individual_order9> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EB%B2%88%ED%98%B8> "1050" .
+<https://example.org/generated#Individual_order9> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 45행 · 포함 → line18" .
+<https://example.org/generated#Individual_order9> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 42행 · 주문시각 → 2026-05-02T08:32:00" .
+<https://example.org/generated#Individual_guest4> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 53행 · 생성 → order11" .
+<https://example.org/generated#Individual_guest4> <https://example.org/generated#ObjectProperty_%EC%83%9D%EC%84%B1> <https://example.org/generated#Individual_order11> .
+<https://example.org/generated#Individual_guest4> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 17행 · 생성 → order4" .
+<https://example.org/generated#Individual_guest4> <https://example.org/generated#ObjectProperty_%EC%83%9D%EC%84%B1> <https://example.org/generated#Individual_order4> .
+<https://example.org/generated#Individual_guest4> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 17행 · 개체 guest4" .
+<https://example.org/generated#Individual_guest4> <http://www.w3.org/2000/01/rdf-schema#label> "정도현"@ko .
+<https://example.org/generated#Individual_guest4> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%ED%9A%8C%EC%9B%90> .
+<https://example.org/generated#Individual_guest4> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_pay7> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 33행 · 결제금액 → 8300" .
+<https://example.org/generated#Individual_pay7> <https://example.org/generated#DatatypeProperty_%EA%B2%B0%EC%A0%9C%EA%B8%88%EC%95%A1> "8300"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_pay7> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 33행 · 정산 → order7" .
+<https://example.org/generated#Individual_pay7> <https://example.org/generated#ObjectProperty_%EC%A0%95%EC%82%B0> <https://example.org/generated#Individual_order7> .
+<https://example.org/generated#Individual_pay7> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 33행 · 개체 pay7" .
+<https://example.org/generated#Individual_pay7> <http://www.w3.org/2000/01/rdf-schema#label> "카드 결제 1048"@ko .
+<https://example.org/generated#Individual_pay7> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EA%B2%B0%EC%A0%9C> .
+<https://example.org/generated#Individual_pay7> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_store2> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 13행 · 매장명 → 연남점" .
+<https://example.org/generated#Individual_store2> <https://example.org/generated#DatatypeProperty_%EB%A7%A4%EC%9E%A5%EB%AA%85> "연남점" .
+<https://example.org/generated#Individual_store2> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 13행 · 개체 store2" .
+<https://example.org/generated#Individual_store2> <http://www.w3.org/2000/01/rdf-schema#label> "연남점"@ko .
+<https://example.org/generated#Individual_store2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EB%A7%A4%EC%9E%A5> .
+<https://example.org/generated#Individual_store2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_menu7> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 15행 · 판매가격 → 5800" .
+<https://example.org/generated#Individual_menu7> <https://example.org/generated#DatatypeProperty_%ED%8C%90%EB%A7%A4%EA%B0%80%EA%B2%A9> "5800"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_menu7> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 15행 · 개체 menu7" .
+<https://example.org/generated#Individual_menu7> <http://www.w3.org/2000/01/rdf-schema#label> "자몽 에이드"@ko .
+<https://example.org/generated#Individual_menu7> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%9D%8C%EB%A3%8C> .
+<https://example.org/generated#Individual_menu7> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_order4> <http://www.w3.org/2000/01/rdf-schema#label> "주문 1045"@ko .
+<https://example.org/generated#Individual_order4> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8> .
+<https://example.org/generated#Individual_order4> <https://example.org/generated#ObjectProperty_%EC%A7%80%EC%A0%95> <https://example.org/generated#Individual_store3> .
+<https://example.org/generated#Individual_order4> <https://example.org/generated#ObjectProperty_%ED%8F%AC%ED%95%A8> <https://example.org/generated#Individual_line8> .
+<https://example.org/generated#Individual_order4> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 17행 · 주문번호 → 1045" .
+<https://example.org/generated#Individual_order4> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_order4> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 17행 · 개체 order4" .
+<https://example.org/generated#Individual_order4> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EC%8B%9C%EA%B0%81> "2026-05-01T11:44:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://example.org/generated#Individual_order4> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 19행 · 지정 → store3" .
+<https://example.org/generated#Individual_order4> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 20행 · 포함 → line8" .
+<https://example.org/generated#Individual_order4> <https://example.org/generated#DatatypeProperty_%EC%A3%BC%EB%AC%B8%EB%B2%88%ED%98%B8> "1045" .
+<https://example.org/generated#Individual_order4> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 17행 · 주문시각 → 2026-05-01T11:44:00" .
+<https://example.org/generated#Class_%EA%B2%B0%EC%A0%9C> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://example.org/generated#Class_%EA%B2%B0%EC%A0%9C> <http://www.w3.org/2000/01/rdf-schema#label> "결제"@ko .
+<https://example.org/generated#Class_%EA%B2%B0%EC%A0%9C> <http://www.w3.org/2000/01/rdf-schema#comment> "주문 대금을 지불한 기록"@ko .
+<https://example.org/generated#Class_%EA%B2%B0%EC%A0%9C> <urn:onto-studio:sourceEvidence> "용어사전.csv · 9행 · Codex 예시 · class · 결제" .
+<https://example.org/generated#Individual_pay2> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 7행 · 결제금액 → 11800" .
+<https://example.org/generated#Individual_pay2> <https://example.org/generated#DatatypeProperty_%EA%B2%B0%EC%A0%9C%EA%B8%88%EC%95%A1> "11800"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_pay2> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 7행 · 정산 → order2" .
+<https://example.org/generated#Individual_pay2> <https://example.org/generated#ObjectProperty_%EC%A0%95%EC%82%B0> <https://example.org/generated#Individual_order2> .
+<https://example.org/generated#Individual_pay2> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 7행 · 개체 pay2" .
+<https://example.org/generated#Individual_pay2> <http://www.w3.org/2000/01/rdf-schema#label> "간편결제 결제 1043"@ko .
+<https://example.org/generated#Individual_pay2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EA%B2%B0%EC%A0%9C> .
+<https://example.org/generated#Individual_pay2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_line29> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 68행 · 수량 → 15" .
+<https://example.org/generated#Individual_line29> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "15"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line29> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 68행 · 참조 → menu5" .
+<https://example.org/generated#Individual_line29> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_menu5> .
+<https://example.org/generated#Individual_line29> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 68행 · 개체 line29" .
+<https://example.org/generated#Individual_line29> <http://www.w3.org/2000/01/rdf-schema#label> "항목 29"@ko .
+<https://example.org/generated#Individual_line29> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line29> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_pay15> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 75행 · 결제금액 → 53300" .
+<https://example.org/generated#Individual_pay15> <https://example.org/generated#DatatypeProperty_%EA%B2%B0%EC%A0%9C%EA%B8%88%EC%95%A1> "53300"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_pay15> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 75행 · 정산 → order15" .
+<https://example.org/generated#Individual_pay15> <https://example.org/generated#ObjectProperty_%EC%A0%95%EC%82%B0> <https://example.org/generated#Individual_order15> .
+<https://example.org/generated#Individual_pay15> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 75행 · 개체 pay15" .
+<https://example.org/generated#Individual_pay15> <http://www.w3.org/2000/01/rdf-schema#label> "카드 결제 1056"@ko .
+<https://example.org/generated#Individual_pay15> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EA%B2%B0%EC%A0%9C> .
+<https://example.org/generated#Individual_pay15> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_line5> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 14행 · 수량 → 2" .
+<https://example.org/generated#Individual_line5> <https://example.org/generated#DatatypeProperty_%EC%88%98%EB%9F%89> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_line5> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 14행 · 참조 → menu5" .
+<https://example.org/generated#Individual_line5> <https://example.org/generated#ObjectProperty_%EC%B0%B8%EC%A1%B0> <https://example.org/generated#Individual_menu5> .
+<https://example.org/generated#Individual_line5> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 14행 · 개체 line5" .
+<https://example.org/generated#Individual_line5> <http://www.w3.org/2000/01/rdf-schema#label> "항목 5"@ko .
+<https://example.org/generated#Individual_line5> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EC%A3%BC%EB%AC%B8%ED%95%AD%EB%AA%A9> .
+<https://example.org/generated#Individual_line5> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Individual_cake1> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 5행 · 판매가격 → 6000" .
+<https://example.org/generated#Individual_cake1> <https://example.org/generated#DatatypeProperty_%ED%8C%90%EB%A7%A4%EA%B0%80%EA%B2%A9> "6000"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/generated#Individual_cake1> <urn:onto-studio:sourceEvidence> "연습용 가상 데이터 · 가상주문.txt · 5행 · 개체 cake1" .
+<https://example.org/generated#Individual_cake1> <http://www.w3.org/2000/01/rdf-schema#label> "치즈케이크"@ko .
+<https://example.org/generated#Individual_cake1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/generated#Class_%EB%94%94%EC%A0%80%ED%8A%B8> .
+<https://example.org/generated#Individual_cake1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://example.org/generated#Class_VIP%EA%B3%A0%EA%B0%9D> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://example.org/generated#Class_VIP%EA%B3%A0%EA%B0%9D> <http://www.w3.org/2000/01/rdf-schema#label> "VIP고객"@ko .
+<https://example.org/generated#Class_VIP%EA%B3%A0%EA%B0%9D> <http://www.w3.org/2000/01/rdf-schema#comment> "해당 월의 구매액이 100000원 이상인 회원"@ko .
+<https://example.org/generated#Class_VIP%EA%B3%A0%EA%B0%9D> <urn:onto-studio:sourceEvidence> "용어사전.csv · 10행 · Codex 예시 · class · VIP고객" .
+<https://example.org/generated#Class_VIP%EA%B3%A0%EA%B0%9D> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://example.org/generated#Class_%ED%9A%8C%EC%9B%90> .
+<https://example.org/generated#Class_VIP%EA%B3%A0%EA%B0%9D> <urn:onto-studio:sourceEvidence> "요구사항정의서.txt · 9줄 · Codex 예시 · subclass · VIP고객 → 회원" .

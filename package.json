@@ -16,6 +16,7 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@dagrejs/dagre": "^1.1.5",
     "esbuild": "^0.28.2",
     "lucide-react": "^1.96.0",
     "n3": "^2.13.12",

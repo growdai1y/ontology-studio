@@ -1,0 +1,151 @@
+{
+  "facts": [
+    {
+      "row": 11,
+      "kind": "class",
+      "name": "회원"
+    },
+    {
+      "row": 12,
+      "kind": "class",
+      "name": "주문"
+    },
+    {
+      "row": 13,
+      "kind": "class",
+      "name": "주문항목"
+    },
+    {
+      "row": 14,
+      "kind": "class",
+      "name": "메뉴"
+    },
+    {
+      "row": 15,
+      "kind": "class",
+      "name": "음료"
+    },
+    {
+      "row": 16,
+      "kind": "class",
+      "name": "디저트"
+    },
+    {
+      "row": 17,
+      "kind": "class",
+      "name": "매장"
+    },
+    {
+      "row": 18,
+      "kind": "class",
+      "name": "결제"
+    },
+    {
+      "row": 19,
+      "kind": "class",
+      "name": "VIP고객"
+    },
+    {
+      "row": 8,
+      "kind": "subclass",
+      "subject": "VIP고객",
+      "object": "회원"
+    },
+    {
+      "row": 5,
+      "kind": "subclass",
+      "subject": "음료",
+      "object": "메뉴"
+    },
+    {
+      "row": 6,
+      "kind": "subclass",
+      "subject": "디저트",
+      "object": "메뉴"
+    },
+    {
+      "row": 0,
+      "kind": "relation",
+      "subject": "회원",
+      "name": "생성",
+      "object": "주문"
+    },
+    {
+      "row": 1,
+      "kind": "relation",
+      "subject": "주문",
+      "name": "포함",
+      "object": "주문항목"
+    },
+    {
+      "row": 2,
+      "kind": "relation",
+      "subject": "주문항목",
+      "name": "참조",
+      "object": "메뉴"
+    },
+    {
+      "row": 3,
+      "kind": "relation",
+      "subject": "주문",
+      "name": "지정",
+      "object": "매장"
+    },
+    {
+      "row": 4,
+      "kind": "relation",
+      "subject": "결제",
+      "name": "정산",
+      "object": "주문"
+    },
+    {
+      "row": 20,
+      "kind": "data",
+      "subject": "주문",
+      "name": "주문번호",
+      "object": "string"
+    },
+    {
+      "row": 21,
+      "kind": "data",
+      "subject": "주문",
+      "name": "주문시각",
+      "object": "dateTime"
+    },
+    {
+      "row": 22,
+      "kind": "data",
+      "subject": "주문항목",
+      "name": "수량",
+      "object": "integer"
+    },
+    {
+      "row": 23,
+      "kind": "data",
+      "subject": "메뉴",
+      "name": "판매가격",
+      "object": "integer"
+    },
+    {
+      "row": 24,
+      "kind": "data",
+      "subject": "매장",
+      "name": "매장명",
+      "object": "string"
+    },
+    {
+      "row": 25,
+      "kind": "data",
+      "subject": "결제",
+      "name": "결제금액",
+      "object": "integer"
+    },
+    {
+      "row": 26,
+      "kind": "data",
+      "subject": "회원",
+      "name": "월구매액",
+      "object": "integer"
+    }
+  ]
+}

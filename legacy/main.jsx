@@ -390,7 +390,7 @@ function App() {
       <header>
         <strong>
           <Boxes size={29} />
-          Onto Studio
+          Ontology Studio
         </strong>
         <span className="project">{m.title}</span>
         {m.title === sample.title && <small>예시</small>}

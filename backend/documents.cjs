@@ -39,7 +39,7 @@ module.exports = async function (req, res) {
         200,
         await ai(
           input.toString("utf8"),
-          AbortSignal.any([abort.signal, AbortSignal.timeout(120000)]),
+          AbortSignal.any([abort.signal, AbortSignal.timeout(185000)]),
         ),
       );
     const data = await new Promise((ok, fail) => {

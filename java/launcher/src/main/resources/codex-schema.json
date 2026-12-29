@@ -1,0 +1,139 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "facts",
+    "kg"
+  ],
+  "properties": {
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "row",
+          "kind",
+          "subject",
+          "name",
+          "object"
+        ],
+        "properties": {
+          "row": {
+            "type": "integer"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "class",
+              "subclass",
+              "relation",
+              "data"
+            ]
+          },
+          "subject": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "object": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "kg": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nodes",
+        "edges",
+        "values"
+      ],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "label",
+              "type",
+              "row"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "row": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source",
+              "property",
+              "target",
+              "row"
+            ],
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "property": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "row": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source",
+              "property",
+              "value",
+              "row"
+            ],
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "property": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "row": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,666 +1,771 @@
+import { Database } from "lucide-react";
+import ProjectKG from "./ProjectKG.jsx";
+import { CafeLab } from "./CafeLab.jsx";
 import React, { useMemo, useState, useRef, useEffect } from "react";
 import {
-  FileText,
-  FileUp,
+  ShieldCheck,
   Check,
-  Download,
-  WandSparkles,
-  ArrowRight,
-  BookOpen,
-  Plus,
-  ChevronDown,
+  Network,
+  Workflow,
+  Table2,
+  Undo2,
+  Redo2,
+  Save,
+  Info,
 } from "lucide-react";
-import {
-  kinds,
-  datatypes,
-  csv,
-  extract,
-  generate,
-  combine,
-} from "./extract.mjs";
-import { Parser, Writer } from "n3";
-async function send(kind, body, signal) {
-  if (
-    location.protocol !== "http:" ||
-    !["localhost", "127.0.0.1"].includes(location.hostname)
-  )
-    throw Error("npm start로 실행한 로컬 편집기를 사용하세요.");
-  const response = await fetch("/api/files/" + kind, {
+import { generate, datatypes } from "./extract.mjs";
+import { Parser } from "n3";
+import { Graph, diagram } from "./Graph.jsx";
+import { withKG } from "./kg.mjs";
+const label = (v) => [v.subject, v.name, v.object].filter(Boolean).join(" → ");
+const changed = (v, initial) =>
+  ["subject", "name", "object", "description"].some((k) => v[k] !== initial[k]);
+const kinds = {
+  class: "개념",
+  relation: "관계",
+  subclass: "상위 개념",
+  data: "속성",
+};
+const groups = { nodes: "개체", edges: "개체 간 관계", values: "속성값" };
+const example = (s) => s === "reference" || s === "practice";
+const kgTitle = (item, kg) =>
+  [
+    item.type,
+    item.label,
+    kg.nodes.find((n) => n.id === item.source)?.label,
+    item.property,
+    kg.nodes.find((n) => n.id === item.target)?.label,
+    item.value,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+const selectedFacts = (d) => d.facts.filter((v) => v.selected);
+const fields = (facts, kind) => [
+  ...new Set(facts.filter((v) => v.kind === kind).map((v) => v.name)),
+];
+function KGInspector({
+  kg,
+  original,
+  focus,
+  change,
+  types,
+  facts,
+  sources,
+  practice,
+}) {
+  const [part, i] = focus.split(":");
+  const v = kg[part][i],
+    old = original[part][i];
+  const cite = practice
+    ? {
+        file: "가상주문.txt",
+        location: v.row + "행",
+        text: SAMPLE_ROWS[v.row - 1],
+      }
+    : sources?.[v.row];
+  const options = kg.nodes.map((n) => [n.id, n.label + " · " + n.type]);
+  const select = (k, title, items) => (
+    <label>
+      {title}
+      <select
+        value={v[k]}
+        onChange={(e) => change(part, +i, k, e.target.value)}
+      >
+        {items.map((a) => {
+          const [id, text] = Array.isArray(a) ? a : [a, a];
+          return (
+            <option key={id} value={id}>
+              {text}
+            </option>
+          );
+        })}
+      </select>
+    </label>
+  );
+  const input = (k, title) => (
+    <label>
+      {title}
+      <input
+        value={v[k]}
+        onChange={(e) => change(part, +i, k, e.target.value)}
+      />
+    </label>
+  );
+  return (
+    <div className="proof">
+      <div className="proofHeading">
+        <b>{groups[part]} 수정</b>
+        <small>{practice ? "가상 주문" : "문서 근거"}</small>
+      </div>
+      <div className="editFields">
+        {part === "nodes" ? (
+          <>
+            {input("label", "개체 이름")}
+            {select("type", "해당 개념", types)}
+          </>
+        ) : (
+          <>
+            {select("source", "시작 개체", options)}
+            {select(
+              "property",
+              part === "edges" ? "관계" : "속성",
+              fields(facts, part === "edges" ? "relation" : "data"),
+            )}
+            {part === "edges"
+              ? select("target", "대상 개체", options)
+              : input("value", "값")}
+          </>
+        )}
+      </div>
+      {JSON.stringify(old) !== JSON.stringify(v) && (
+        <div className="quote">수정 전 · {kgTitle(old, original)}</div>
+      )}
+      {cite && (
+        <div className="quote">
+          <small>
+            {cite.file} · {cite.location}
+          </small>
+          <p>{cite.text}</p>
+        </div>
+      )}
+    </div>
+  );
+}
+export function MapTabs({ tab, setTab, kg, count, lab, table = true }) {
+  return (
+    <div className="mapTabs">
+      <button aria-pressed={tab === "schema"} onClick={() => setTab("schema")}>
+        <Workflow />
+        온톨로지 <small>개념 {count}</small>
+      </button>
+      <button aria-pressed={tab === "kg"} onClick={() => setTab("kg")}>
+        <Network />
+        지식 그래프 (KG) <small>개체 {kg?.nodes.length || 0}</small>
+      </button>
+      {window.javaEngine && (
+        <button
+          aria-pressed={tab === "project"}
+          onClick={() => setTab("project")}
+        >
+          <Database />
+          프로젝트 KG
+        </button>
+      )}
+      {lab && (
+        <button aria-pressed={tab === "rules"} onClick={() => setTab("rules")}>
+          <ShieldCheck />
+          검증·추론
+        </button>
+      )}
+      {table && (
+        <button aria-pressed={tab === "table"} onClick={() => setTab("table")}>
+          <Table2 />
+          검토표
+        </button>
+      )}
+    </div>
+  );
+}
+export function ModelGraph({ indexed, model, source, revise, focus }) {
+  const [tab, pick] = useState(
+    indexed
+      ? "project"
+      : typeof focus === "string" && model.kg
+        ? "kg"
+        : "schema",
+  );
+  const kg = tab === "kg";
+  const graph = useMemo(
+    () => diagram(kg ? [] : model.facts, kg ? model.kg : null, true),
+    [model, kg],
+  );
+  return (
+    <div className="studioGraph modelGraph">
+      <MapTabs
+        {...{
+          tab,
+          kg: model.kg,
+          setTab: pick,
+          lab: window.javaEngine && example(source) && model.kg,
+          table: false,
+          count: diagram(model.facts, null, true).nodes.length,
+        }}
+      />
+      {tab === "project" ? (
+        <ProjectKG />
+      ) : (
+        <>
+          <div className="mapGuide">
+            {tab === "rules"
+              ? "저장 대상 KG에서 실행합니다. 추론 결과는 별도로 내려받을 수 있습니다."
+              : model.file
+                ? "검토 폴더에 저장됨 · " + model.file
+                : "반영된 모델입니다."}{" "}
+            {tab !== "rules" && "항목을 누르면 수정할 수 있습니다."}
+          </div>
+          {tab === "rules" ? (
+            <CafeLab
+              kg={model.kg}
+              facts={model.facts.filter((v) => v.selected)}
+              run={engine}
+              visit={revise}
+            />
+          ) : kg && !model.kg ? (
+            <div className="mapEmpty">
+              <b>이 모델에는 개별 데이터가 포함되지 않았습니다.</b>
+              <button className="outline" onClick={() => revise()}>
+                초안 확인
+              </button>
+            </div>
+          ) : (
+            <Graph
+              key={tab}
+              {...{
+                graph,
+                choose: revise,
+                kg,
+                practice: example(source),
+                applied: true,
+              }}
+            />
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+async function engine(action, input, signal) {
+  const response = await fetch("/api/" + action, {
     method: "POST",
-    headers: { "Content-Type": "application/octet-stream" },
-    body,
     signal,
-    redirect: "error",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
   });
-  if (!response.headers.get("content-type")?.includes("application/json"))
-    throw Error("v5 로컬 서버를 확인하세요.");
   const data = await response.json();
-  if (!response.ok) throw Error(data.error);
+  if (!response.ok) throw Error(data.error || "저장할 수 없습니다.");
   return data;
 }
-async function parse(f, signal) {
-  const kind = f.name.split(".").pop().toLowerCase();
-  if (!["txt", "md", "csv", "tsv", "pdf", "xlsx", "docx"].includes(kind))
-    throw Error("지원하지 않는 형식입니다.");
-  if (f.size > 10485760) throw Error("파일당 최대 10 MiB입니다.");
-  let rows;
-  if (!window.javaEngine && ["txt", "md", "csv", "tsv"].includes(kind)) {
-    const text = new TextDecoder("utf8", { fatal: true }).decode(
-      await f.arrayBuffer(),
-    );
-    if (text.length > 500000) throw Error("최대 50만 자입니다.");
-    rows = ["csv", "tsv"].includes(kind)
-      ? csv(text, kind === "csv" ? "," : "\t")
-      : text
-          .split(/\r?\n/)
-          .map((s, i) => [i + 1 + "줄", [s]])
-          .filter((r) => r[1][0].trim());
-  } else rows = (await send(kind, f, signal)).records;
-  if (!rows.length) throw Error("내용이 없습니다.");
-  return rows.map(([location, cells]) => ({ file: f.name, location, cells }));
-}
-const example = () => [
-  new File([REQ_TEXT], "requirements.txt"),
-  new File([DICT_TEXT], "dictionary.csv"),
-];
 export default function Artifacts({
-  q,
   base,
-  name,
   commit,
-  go,
   draft,
   setDraft,
+  session,
+  focus,
+  focusRow: F,
+  model,
 }) {
-  const [busy, B] = useState(""),
-    [error, E] = useState(""),
-    [provider, P] = useState("codex"),
-    [chosen, C] = useState([]),
-    [focus, F] = useState(0),
-    [trace, T] = useState(false);
-  const abort = useRef(),
-    input = useRef();
-  useEffect(() => () => abort.current?.abort(), []);
-  const { facts, missed, files } = draft;
-  const [serverResult, showResult] = useState(null);
-  const pending = { changes: [], impact: [], linked: [], errors: [] };
-  const request = useMemo(
-    () => ({ facts, q, base, trace }),
-    [facts, q, base, trace],
+  const [tab, pick] = useState(
+    session.indexed && !focus
+      ? "project"
+      : typeof focus === "string"
+        ? "kg"
+        : "schema",
   );
-  const result = useMemo(
-    () =>
-      window.javaEngine
-        ? serverResult?.request === request
-          ? serverResult
-          : pending
-        : generate(facts, q, base, trace),
-    [request, serverResult],
+  const [trace, T] = useState(false),
+    [busy, setBusy] = useState(false),
+    [error, fail] = useState(""),
+    [history, remember] = useState([[], []]);
+  const renameStart = useRef();
+  useEffect(() => {
+    if (!history[0].length) return;
+    const warn = (e) => {
+      e.preventDefault();
+      e.returnValue = true;
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [history]);
+  const { facts, original, kg, originalKG, includeKG } = draft;
+  const practice = example(session.source || draft.source),
+    isKG = tab === "kg";
+  const cur = facts[focus];
+  const selected = selectedFacts(draft).length,
+    all = selected === facts.length;
+  const graph = useMemo(
+    () => diagram(isKG ? [] : facts, isKG ? kg : null, false),
+    [isKG, kg, facts],
   );
-  async function engine(action, input, signal) {
-    const res = await fetch("/api/" + action, {
-      method: "POST",
-      signal,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(input),
+  const types = [
+    ...new Set(
+      facts.flatMap((v) =>
+        v.kind === "class"
+          ? [v.name]
+          : v.kind === "data"
+            ? [v.subject]
+            : [v.subject, v.object],
+      ),
+    ),
+  ];
+  const sources = session.kgSources || draft.kgSources;
+  function choose(i) {
+    F(i);
+    if (tab === "table")
+      document
+        .getElementById("candidate-" + i)
+        ?.scrollIntoView({ block: "nearest" });
+  }
+  function setTab(t) {
+    if (t === "kg" && typeof focus !== "string")
+      F(kg?.nodes.length ? "nodes:0" : null);
+    if (t !== "kg" && !cur) F(0);
+    pick(t);
+  }
+  function revise(patch) {
+    fail("");
+    remember(([undo]) => [[...undo.slice(-39), draft], []]);
+    setDraft({ ...draft, ...patch });
+  }
+  function undo(i) {
+    const stacks = history.map((a) => a.slice());
+    const prev = stacks[i].pop();
+    stacks[1 - i].push(draft);
+    setDraft(prev);
+    remember(stacks);
+    fail("");
+    renameStart.current = null;
+  }
+  function change(i, attrs) {
+    const before = (attrs.name !== undefined && renameStart.current) || draft;
+    const previous = before.facts[i];
+    const rename = attrs.name !== undefined;
+    let next = kg;
+    if (kg && rename) {
+      const [part, key] =
+        previous.kind === "class"
+          ? ["nodes", "type"]
+          : previous.kind === "relation"
+            ? ["edges", "property"]
+            : ["values", "property"];
+      next = {
+        ...kg,
+        [part]: kg[part].map((v, j) =>
+          before.kg[part][j][key] === previous.name
+            ? { ...v, [key]: attrs.name }
+            : v,
+        ),
+      };
+    }
+    revise({
+      kg: next,
+      facts: facts.map((v, j) => {
+        if (i === j) return { ...v, selected: true, ...attrs };
+        if (!rename || previous.kind !== "class" || v.kind === "class")
+          return v;
+        const orig = before.facts[j];
+        return {
+          ...v,
+          subject: orig.subject === previous.name ? attrs.name : v.subject,
+          object:
+            v.kind !== "data" && orig.object === previous.name
+              ? attrs.name
+              : v.object,
+        };
+      }),
     });
-    const data = await res.json();
-    if (!res.ok) throw Error(data.error);
-    return data;
+  }
+  function changeKG(part, i, k, value) {
+    revise({
+      kg: {
+        ...kg,
+        [part]: kg[part].map((v, j) => (i === j ? { ...v, [k]: value } : v)),
+      },
+      includeKG: true,
+    });
+  }
+  function endpoint(field, title) {
+    return (
+      <label>
+        {title}
+        <select
+          value={cur[field]}
+          onChange={(e) => change(focus, { [field]: e.target.value })}
+        >
+          {types.map((name) => (
+            <option key={name}>{name}</option>
+          ))}
+        </select>
+      </label>
+    );
+  }
+  const [computed, update] = useState(null);
+  const request = useMemo(
+    () => ({ facts, base, kg: includeKG ? kg : null }),
+    [facts, base, kg, includeKG, trace],
+  );
+  async function evaluate(input, signal) {
+    const names = input.facts
+      .filter((v) => v.kind === "class" && v.selected)
+      .map((v) => v.name.trim());
+    if (new Set(names).size !== names.length)
+      throw Error("같은 이름의 개념이 있습니다. 서로 다른 이름을 입력하세요.");
+    if (window.javaEngine) {
+      const data = await engine("merge", input, signal);
+      return { ...data, q: new Parser().parse(data.ttl) };
+    }
+    const rows = input.facts.map((v, i) =>
+      changed(v, original[i])
+        ? {
+            ...v,
+            evidence: v.evidence.map((e) => ({
+              ...e,
+              origin:
+                e.origin + " 제안 (" + label(original[i]) + ") · 사용자 수정",
+            })),
+          }
+        : v,
+    );
+    const result = withKG(
+      generate(rows, [], base, trace),
+      input.kg,
+      base,
+      originalKG,
+      sources,
+    );
+    if (result.errors.length) throw Error(result.errors.join(" · "));
+    return result;
   }
   useEffect(() => {
-    if (!window.javaEngine || !facts.some((v) => v.selected)) return;
+    if (!selected) return;
     const c = new AbortController();
     const timer = setTimeout(async () => {
       try {
-        const data = await engine(
-          "merge",
-          {
-            facts,
-            base,
-            trace,
-            ttl: new Writer({ format: "N-Triples" }).quadsToString(q),
-          },
-          c.signal,
-        );
-        if (!c.signal.aborted)
-          showResult({
-            ...data,
-            q: new Parser().parse(data.ttl),
-            request,
-            changes: { length: data.added },
-            errors: [],
-          });
+        const data = await evaluate(request, c.signal);
+        if (!c.signal.aborted) update({ request, ...data });
       } catch (e) {
-        if (!c.signal.aborted)
-          showResult({ ...pending, request, errors: [e.message] });
+        if (!c.signal.aborted) update({ request, error: e.message });
       }
-    }, 160);
+    }, 180);
     return () => {
       clearTimeout(timer);
       c.abort();
     };
   }, [request]);
-  const selected = facts.filter((v) => v.selected).length,
-    cur = facts[focus];
-  const local = (v) => v.evidence.some((e) => !e.origin.includes("AI"));
-  const all = facts.filter(local).every((v) => v.selected);
-  function revise(facts) {
-    setDraft({ ...draft, facts });
-  }
-  function change(i, attrs) {
-    revise(facts.map((v, j) => (i === j ? { ...v, ...attrs } : v)));
-  }
-  async function analyze(list) {
-    if (!list.length || busy) return;
-    if (
-      list.length > 10 ||
-      new Set(list.map((v) => v.name)).size !== list.length
-    )
-      return E("서로 다른 파일명으로 최대 10개를 선택하세요.");
-    if (facts.length && !confirm("현재 검토 목록을 새 분석으로 교체할까요?"))
-      return;
-    const c = (abort.current = new AbortController());
-    E("");
-    let records = [],
-      suggestions = [],
-      warning = "";
-    try {
-      for (const file of list) {
-        B(file.name + " 읽는 중");
-        try {
-          records.push(...(await parse(file, c.signal)));
-        } catch (e) {
-          throw Error(file.name + " · " + e.message);
-        }
-        if (c.signal.aborted) return;
-        if (
-          records.length > 5000 ||
-          records.reduce((s, r) => s + r.cells.join("").length, 0) > 500000
-        )
-          throw Error("합계 5,000행, 50만 자까지 지원합니다.");
-      }
-      C([]);
-      T(false);
-      if (c.signal.aborted) return;
-      const out = window.javaEngine
-        ? await engine("extract", { records }, c.signal)
-        : extract(records, suggestions);
-      setDraft({
-        ...out,
-        records,
-        files: list.map((v) => v.name),
-        count: records.length,
-        warning,
-      });
-      F(0);
-    } catch (e) {
-      if (!c.signal.aborted) E(e.message);
-    } finally {
-      B("");
-    }
-  }
-  function impactOK() {
-    return (
-      !result.impact.length ||
-      confirm(
-        "기존 속성의 정의역 또는 범위를 추가합니다. 이 속성을 사용한 기존 개체에도 영향을 줍니다. 계속할까요?\n" +
-          result.impact.join("\n"),
-      )
-    );
-  }
-  async function cli() {
-    const records = chosen.map((i) => draft.snippets[i]);
-    if (records.length > 60 || JSON.stringify(records).length > 8000)
-      return E("한 번에 최대 60행, 8,000자를 선택하세요.");
+  const result = computed?.request === request ? computed : null;
+  async function apply(save) {
+    if (busy || !selected) return;
+    const rows = facts;
+    const input = { ...request, facts: rows };
+    const action = save ? "검토 폴더에 새 파일로 저장" : "모델에 반영";
     if (
       !confirm(
-        provider +
-          " CLI가 선택한 " +
-          chosen.length +
-          "행을 로그인된 AI 서비스로 전송합니다. 사용량이 차감될 수 있습니다. 계속할까요?",
-      )
-    )
-      return;
-    const c = (abort.current = new AbortController());
-    B(provider + " 분석 중");
-    E("");
-    try {
-      const res = await send(
-        "ai",
-        JSON.stringify({ provider, records }),
-        c.signal,
-      );
-      const aiRows = res.facts.map((v) => ({ ...v, row: chosen[v.row] }));
-      const extra = extract(draft.records, aiRows)
-        .facts.filter((v) => v.evidence.some((e) => e.origin === "AI"))
-        .map((v) => ({
-          ...v,
-          evidence: v.evidence
-            .filter((e) => e.origin === "AI")
-            .map((e) => ({ ...e, origin: provider + " AI" })),
-        }));
-      const merged = combine([...facts, ...extra]);
-      if (!extra.length) E("원문 대조를 통과한 AI 후보가 없습니다.");
-      setDraft({ ...draft, facts: merged });
-      C([]);
-    } catch (e) {
-      if (!c.signal.aborted) E(e.message);
-    } finally {
-      B("");
-    }
-  }
-  const disabled =
-    !!busy || !selected || result.errors.length > 0 || !result.changes.length;
-  function apply() {
-    if (
-      !confirm(
-        "선택한 후보 " +
+        "온톨로지 " +
           selected +
-          "건을 현재 온톨로지에 반영할까요?" +
-          (trace
-            ? " 파일명과 원문도 포함됩니다."
-            : " 파일명과 위치가 기록됩니다."),
+          "/" +
+          rows.length +
+          "건" +
+          (includeKG ? (practice ? "과 가상 주문 KG" : "과 KG") : "") +
+          "을 " +
+          action +
+          "할까요?" +
+          (trace ? " 원문이 포함됩니다." : ""),
       )
     )
       return;
-
-    if (!impactOK()) return;
-    commit(result.q);
-    revise(facts.map((v) => ({ ...v, selected: false })));
-  }
-  function download() {
-    if (!impactOK()) return;
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(
-      new Blob([new Writer({ format: "N-Triples" }).quadsToString(result.q)], {
-        type: "text/turtle",
-      }),
-    );
-    a.download = "reviewed-model.ttl";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    setBusy(true);
+    fail("");
+    try {
+      const data = result?.q ? result : await evaluate(input);
+      const file = save ? (await engine("save", input)).file : null;
+      commit(data.q, rows, file);
+    } catch (e) {
+      fail(e.message);
+    } finally {
+      setBusy(false);
+    }
   }
   return (
-    <div className="workspace artifacts">
-      <div className="panel">
-        <div className="bar">
-          <h2>
-            <BookOpen />
-            {draft.review ? "스킬 후보 검토" : "산출물에서 온톨로지 생성"}
-            {window.javaEngine && <small>Java 21</small>}
-          </h2>
-          <div className="grow" />
-          <button disabled={!!busy} onClick={() => analyze(example())}>
-            <FileText />
-            예제 분석
-          </button>
-          <button
-            className="primary"
-            disabled={!!busy}
-            onClick={() => input.current.click()}
-          >
-            <FileUp />
-            산출물 선택
-          </button>
-        </div>
-        <input
-          type="file"
-          aria-label="산출물 파일"
-          ref={input}
-          multiple
-          hidden
-          accept=".pdf,.docx,.xlsx,.csv,.txt,.md,.tsv"
-          onChange={(e) => {
-            analyze([...e.target.files]);
-            e.target.value = "";
+    <div className="studioGraph reviewScreen" inert={busy ? true : undefined}>
+      <div className="mapMenu">
+        <MapTabs
+          {...{
+            tab,
+            setTab,
+            kg,
+            count: types.length,
+            lab: window.javaEngine && practice && kg,
           }}
         />
-        {draft.review ? (
-          <p className="sessionNotice">
-            {files[0]} · 행을 눌러 수정한 뒤 선택하고 ‘현재 모델에 반영’을
-            누르세요. 확정본은 상단에서 검토 폴더에 따로 저장할 수 있습니다.
-          </p>
-        ) : (
-          <div
-            className="drop"
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={(e) => {
-              e.preventDefault();
-              analyze([...e.dataTransfer.files]);
-            }}
-          >
-            {busy ? (
-              <button onClick={() => abort.current.abort()}>
-                {busy} · 중단
-              </button>
-            ) : (
-              <button onClick={() => input.current.click()}>
-                <FileUp />
-                {files.length
-                  ? files.join(" · ")
-                  : "요구사항정의서나 용어사전을 여기에 놓으세요"}
-              </button>
-            )}
-            <small>
-              텍스트 PDF · DOCX · XLSX · CSV · TSV · TXT · MD / 파일당 10 MiB,
-              최대 10개
-            </small>
-          </div>
-        )}
-        <div className="bar">
-          <small>
-            {window.javaEngine
-              ? "AI 보완 분석은 Codex 또는 Claude 대화에서 $ontology 스킬로 요청하세요."
-              : "기본 분석은 로컬 문장 규칙과 표 머리글을 사용합니다."}
-          </small>
-          <div className="grow" />
-          {files.length > 0 && (
+        {tab !== "project" && (
+          <>
+            <div className="grow" />
             <button
-              disabled={!!busy}
-              onClick={() => {
-                setDraft({ facts: [], files: [], missed: [] });
-                F(0);
-                E("");
-                C([]);
-              }}
+              disabled={!history[0].length}
+              onClick={() => undo(0)}
+              title="실행 취소"
             >
-              검토 목록 지우기
+              <Undo2 />
             </button>
-          )}
-        </div>
-        {!window.javaEngine && draft.records && (
-          <details className="ai">
-            <summary>AI 추가 분석 · Codex CLI / Claude CLI</summary>
-            <p>
-              전송할 행만 선택하세요. 문서 이름과 위치는 제외합니다. 선택한
-              텍스트는 해당 CLI가 사용하는 AI 서비스에서 처리됩니다.
-            </p>
-            <div className="missed">
-              {draft.snippets.map(
-                (s, i) =>
-                  s && (
-                    <label key={i}>
-                      <input
-                        disabled={!!busy}
-                        type="checkbox"
-                        checked={chosen.includes(i)}
-                        onChange={(e) =>
-                          C(
-                            e.target.checked
-                              ? [...chosen, i]
-                              : chosen.filter((v) => v !== i),
-                          )
-                        }
-                      />{" "}
-                      {s}
-                    </label>
-                  ),
-              )}
-            </div>
-            <div className="bar">
-              <select
-                disabled={!!busy}
-                aria-label="AI 서비스"
-                value={provider}
-                onChange={(e) => P(e.target.value)}
-              >
-                <option value="codex">Codex CLI</option>
-                <option value="claude">Claude CLI</option>
-              </select>
-              <button
-                className="primary"
-                disabled={!!busy || !chosen.length}
-                onClick={cli}
-              >
-                선택한 {chosen.length}행 분석
-              </button>
-            </div>
-          </details>
-        )}
-        <details>
-          <summary>지원하는 문서 예시와 추출 범위</summary>
-          <p>
-            표 머리글은 ‘유형, 이름, 시작, 대상, 설명’ 또는 ‘테이블명, 컬럼명,
-            데이터타입, 설명’을 사용하세요. 텍스트 예시로는 ‘회원은 주문을
-            생성한다.’, ‘주문의 금액은 정수이다.’가 있습니다. 관계는 정의역과
-            범위로 제안합니다. 수량과 의무 조건은 자동 적용되지 않습니다.
-            스캔본은 OCR이 필요합니다.
-          </p>
-        </details>
-        {(error || draft.warning) && (
-          <p role="alert">{error || draft.warning}</p>
+            <button
+              disabled={!history[1].length}
+              onClick={() => undo(1)}
+              title="다시 실행"
+            >
+              <Redo2 />
+            </button>
+            <button
+              className="restore"
+              onClick={() =>
+                revise({
+                  kg: originalKG,
+                  facts: original.map((v, i) => ({
+                    ...v,
+                    selected: facts[i].selected,
+                  })),
+                })
+              }
+            >
+              AI 원안 복원
+            </button>
+          </>
         )}
       </div>
-      {files.length > 0 && (
+      {tab === "project" ? (
+        <ProjectKG />
+      ) : (
         <>
-          <div className="panel">
-            <div className="bar">
-              <h2>
-                후보 검토 <small>{facts.length}건</small>
-              </h2>
-              <div className="grow" />
-              <small>
-                {draft.review ? (
-                  "프로젝트 검토표"
-                ) : (
-                  <>
-                    본문 {draft.count}행 · 미추출 {missed.length}행
-                  </>
-                )}
-              </small>
-              <button
-                onClick={() =>
-                  revise(
-                    facts.map((v) => ({
-                      ...v,
-                      selected: local(v) ? !all : v.selected,
-                    })),
+          <div className="mapGuide">
+            <Info />
+            {tab === "rules"
+              ? "현재 초안 전체와 연습용 KG를 검사합니다. 시험과 추론 결과는 저장본에 추가되지 않습니다."
+              : isKG && !kg
+                ? "개별 사례가 있어야 지식 그래프를 그릴 수 있습니다."
+                : isKG
+                  ? practice
+                    ? "주문을 바꿔 메뉴와 수량을 비교하거나 회원의 ＋를 눌러 다른 주문을 펼쳐 보세요."
+                    : "문서에 등장한 개별 대상과 그 사이의 관계입니다."
+                  : tab === "table"
+                    ? "각 항목의 원문을 확인하고 반영할 항목을 선택하세요."
+                    : "＋로 하위 개념을 펼치세요. 상자나 화살표를 누르면 근거를 보고 수정할 수 있습니다."}
+          </div>
+          {tab === "rules" ? (
+            <CafeLab
+              kg={kg}
+              facts={facts}
+              run={engine}
+              visit={(i) => {
+                F(i);
+                pick("kg");
+              }}
+            />
+          ) : (
+            <div className={"graphSplit" + (isKG && !kg ? " noData" : "")}>
+              {tab === "table" ? (
+                <div className="tablePane reviewBody">
+                  <table>
+                    <thead>
+                      <tr>
+                        {["선택", "유형", "시작", "이름", "대상"].map((s) => (
+                          <th key={s}>{s}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {facts.map((v, i) => (
+                        <tr
+                          key={i}
+                          id={"candidate-" + i}
+                          className={focus === i ? "picked" : ""}
+                          onClick={() => choose(i)}
+                        >
+                          <td>
+                            <input
+                              aria-label={i + 1 + "행 선택"}
+                              type="checkbox"
+                              checked={v.selected}
+                              onChange={() =>
+                                change(i, { selected: !v.selected })
+                              }
+                            />
+                          </td>
+                          <td>{kinds[v.kind]}</td>
+                          <td>{v.subject || "—"}</td>
+                          <td>
+                            <button onClick={() => choose(i)}>
+                              {v.name || "상위 개념"}
+                            </button>
+                          </td>
+                          <td>{v.object || "—"}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <Graph
+                  key={tab}
+                  {...{ graph, choose, focus, kg: isKG, practice, facts }}
+                />
+              )}
+              {isKG
+                ? kg && (
+                    <KGInspector
+                      key={focus}
+                      {...{
+                        kg,
+                        focus,
+                        types,
+                        facts,
+                        sources,
+                        practice,
+                        original: originalKG,
+                        change: changeKG,
+                      }}
+                    />
                   )
-                }
-              >
-                {all ? "규칙 후보 해제" : "규칙 후보 선택"}
-              </button>
-            </div>
-            <div className="reviewBody">
-              <div className="grid">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>선택</th>
-                      <th>유형</th>
-                      <th>시작</th>
-                      <th>이름</th>
-                      <th>대상</th>
-                      <th>근거</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {facts.map((v, i) => (
-                      <tr
-                        key={i}
-                        className={i === focus ? "picked" : ""}
-                        onClick={() => F(i)}
-                      >
-                        <td>
+                : cur && (
+                    <div className="proof" key={focus}>
+                      <div className="proofHeading">
+                        <b>{kinds[cur.kind]} 수정</b>
+                        <label>
                           <input
-                            aria-label={i + 1 + "행 선택"}
                             type="checkbox"
-                            checked={v.selected}
+                            checked={cur.selected}
                             onChange={() =>
-                              change(i, { selected: !v.selected })
+                              change(focus, { selected: !cur.selected })
                             }
                           />
-                        </td>
-                        <td>{kinds[v.kind]}</td>
-                        <td>{v.subject || "—"}</td>
-                        <td>
-                          <button onClick={() => F(i)}>
-                            {v.name || "상위 클래스"}
-                          </button>
-                        </td>
-                        <td>
-                          {v.kind === "data" && v.object === "date"
-                            ? "date → string"
-                            : v.object || "—"}
-                        </td>
-                        <td>
-                          {!local(v) ? "AI · " : ""}
-                          {v.evidence.length}건
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-                {!facts.length && (
-                  <p>자동 추출할 후보가 없습니다. 미추출 행을 확인하세요.</p>
-                )}
-              </div>
-              {cur && (
-                <div className="proof">
-                  <b>
-                    {focus + 1}행 · {kinds[cur.kind]} 수정
-                  </b>
-                  {cur.kind !== "class" && (
-                    <label>
-                      시작 클래스
-                      <input
-                        value={cur.subject}
-                        onChange={(e) =>
-                          change(focus, { subject: e.target.value })
-                        }
-                      />
-                    </label>
-                  )}
-                  {cur.kind !== "subclass" && (
-                    <label>
-                      이름
-                      <input
-                        value={cur.name}
-                        onChange={(e) =>
-                          change(focus, { name: e.target.value })
-                        }
-                      />
-                    </label>
-                  )}
-                  {cur.kind === "data" ? (
-                    <label>
-                      자료형
-                      <select
-                        value={cur.object}
-                        onChange={(e) =>
-                          change(focus, { object: e.target.value })
-                        }
-                      >
-                        {datatypes.map((v) => (
-                          <option key={v}>{v}</option>
-                        ))}
-                      </select>
-                    </label>
-                  ) : (
-                    cur.kind !== "class" && (
-                      <label>
-                        대상 클래스
-                        <input
-                          value={cur.object}
-                          onChange={(e) =>
-                            change(focus, { object: e.target.value })
-                          }
-                        />
-                      </label>
-                    )
-                  )}
-                  {cur.kind !== "subclass" && (
-                    <label>
-                      설명
-                      <input
-                        value={cur.description}
-                        onChange={(e) =>
-                          change(focus, { description: e.target.value })
-                        }
-                      />
-                    </label>
-                  )}
-                  {cur.evidence.map((e, i) => (
-                    <div className="quote" key={i}>
-                      <small>
-                        {e.origin} · {e.file} · {e.location}
-                      </small>
-                      <p>{e.line}</p>
+                          모델에 포함
+                        </label>
+                      </div>
+                      <div className="editFields">
+                        {cur.kind !== "class" &&
+                          endpoint(
+                            "subject",
+                            cur.kind === "subclass"
+                              ? "하위 개념"
+                              : cur.kind === "data"
+                                ? "소속 개념"
+                                : "시작 개념",
+                          )}
+                        {cur.kind !== "subclass" && (
+                          <label>
+                            {kinds[cur.kind]} 이름
+                            <input
+                              value={cur.name}
+                              onFocus={() => (renameStart.current = draft)}
+                              onBlur={() => (renameStart.current = null)}
+                              onChange={(e) =>
+                                change(focus, { name: e.target.value })
+                              }
+                            />
+                          </label>
+                        )}
+                        {cur.kind === "data" ? (
+                          <label>
+                            자료형
+                            <select
+                              value={cur.object}
+                              onChange={(e) =>
+                                change(focus, { object: e.target.value })
+                              }
+                            >
+                              {datatypes.map((v) => (
+                                <option key={v}>{v}</option>
+                              ))}
+                            </select>
+                          </label>
+                        ) : (
+                          cur.kind !== "class" &&
+                          endpoint(
+                            "object",
+                            cur.kind === "subclass" ? "상위 개념" : "대상 개념",
+                          )
+                        )}
+                        {cur.kind !== "subclass" && (
+                          <label className="descField">
+                            설명
+                            <input
+                              value={cur.description || ""}
+                              placeholder="설명을 입력하세요"
+                              onChange={(e) =>
+                                change(focus, { description: e.target.value })
+                              }
+                            />
+                          </label>
+                        )}
+                      </div>
+                      {changed(cur, original[focus]) && (
+                        <div className="quote">
+                          AI 원안 · {label(original[focus])}{" "}
+                          {original[focus].description}
+                        </div>
+                      )}
+                      {cur.evidence.map((e, i) => (
+                        <div className="quote" key={i}>
+                          <small>
+                            {e.origin} · {e.file} · {e.location}
+                          </small>
+                          <p>{e.line || session.quotes?.[focus]?.[i]}</p>
+                        </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
-              )}
+                  )}
             </div>
-            {missed.length > 0 && (
-              <details>
-                <summary>미추출 원문 확인 · {missed.length}행</summary>
-                <div className="missed">
-                  {missed.map((v, i) => (
-                    <p key={i}>
-                      <small>
-                        {v.file} · {v.location}
-                      </small>{" "}
-                      {v.cells.join(" | ")}
-                    </p>
-                  ))}
-                </div>
-              </details>
+          )}
+          <div className="mapBottom">
+            {(error || result?.error) && (
+              <div role="alert">{error || result.error}</div>
             )}
-          </div>
-          <div className="panel apply">
-            <div className="bar">
-              <b>
-                선택 {selected}건 · 새 RDF 문장 {result.changes.length}개
-              </b>
-              <div className="grow" />
-              <label>
-                <input
-                  type="checkbox"
-                  disabled={draft.review}
-                  checked={trace}
-                  onChange={(e) => T(e.target.checked)}
-                />{" "}
-                {draft.review ? "근거 위치만 저장" : "파일명·위치 외 원문 포함"}
-              </label>
-              <button
-                className="outline"
-                disabled={disabled}
-                onClick={download}
-              >
-                <Download />
-                병합본 TTL
-              </button>
-              <button disabled={disabled} className="primary" onClick={apply}>
-                <Check />
-                현재 모델에 반영
-              </button>
-            </div>
-            {result.linked.length > 0 && (
+            {result?.linked?.length > 0 && (
               <small>
-                관계에 필요한 클래스도 생성하거나 재사용합니다 ·{" "}
-                {result.linked.join(", ")}
+                관계에 필요한 개념 자동 포함 · {result.linked.join(", ")}
               </small>
             )}
-            {result.impact.map((a) => (
-              <p role="alert" key={a}>
-                기존 속성 전역 제약 추가 · {a}
-              </p>
-            ))}
-            {result.errors.map((e) => (
-              <p key={e} role="alert">
-                {e}
-              </p>
-            ))}
-            {window.javaEngine &&
-            selected > 0 &&
-            serverResult?.request !== request ? (
-              <p>Java 엔진에서 변경 사항 계산 중…</p>
-            ) : null}
-            {(!window.javaEngine || serverResult?.request === request) &&
-              selected > 0 &&
-              !result.errors.length &&
-              !result.changes.length && <p>이미 반영된 내용입니다.</p>}
+            <div className="mapActions">
+              <button
+                className="outline"
+                onClick={() =>
+                  revise({
+                    facts: facts.map((v) => ({ ...v, selected: !all })),
+                  })
+                }
+              >
+                {all ? "선택 해제" : "전체 선택"}
+              </button>
+              <b>
+                온톨로지 {selected}/{facts.length}건
+              </b>
+              {kg && (
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={!!includeKG}
+                    onChange={() => revise({ includeKG: !includeKG })}
+                  />
+                  {practice ? "가상 주문 KG" : "KG"} 포함
+                </label>
+              )}
+              {!window.javaEngine && (
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={trace}
+                    onChange={() => T(!trace)}
+                  />
+                  원문 포함
+                </label>
+              )}
+              <div className="grow" />
+              <button
+                disabled={busy || !!result?.error || !selected}
+                className={window.javaEngine ? "outline" : "primary"}
+                onClick={() => apply(false)}
+              >
+                <Check />
+                {model ? "수정 반영" : "모델 확인"}
+              </button>
+              {window.javaEngine && (
+                <button
+                  className="primary"
+                  disabled={busy || !selected || !!result?.error}
+                  onClick={() => apply(true)}
+                >
+                  <Save />
+                  {busy ? "저장 중…" : all ? "전체 저장" : "선택 저장"}
+                </button>
+              )}
+            </div>
           </div>
         </>
       )}

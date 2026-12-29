@@ -21,7 +21,7 @@ final class Extraction {
   private static final Pattern REL =
       Pattern.compile(
           "^(.{1,45}?)[은는이가] (?:(?:(?:하나|한 개|\\d+개) 이상의?|최소 \\d+개의?) )?(.{1,45}?)[을를]"
-              + " (생성|포함|작성|관리|요청|등록|소유|처리|발급|구매|승인|조회|보유|사용|담당|참조)(?:한다|합니다|할 수 있다|해야 한다|하여야"
+              + " (생성|포함|작성|관리|요청|등록|소유|처리|발급|구매|승인|조회|보유|사용|담당|참조|지정|정산)(?:한다|합니다|할 수 있다|해야 한다|하여야"
               + " 한다)$");
   private static final Pattern DATA =
       Pattern.compile("^(.{1,45}?)의 (.{1,45}?)[은는이가] ([\\w가-힣]+?)(?:이다|입니다)$");
@@ -31,6 +31,10 @@ final class Extraction {
   private final Set<Integer> used = new HashSet<>();
   private final List<String> snippets = new ArrayList<>();
   private final List<Row> rows;
+  private final Map<List<String>, String> descriptions = new HashMap<>();
+  private boolean aiOnly;
+  // Explicit columns and recognized grammar constrain proposals, never create them.
+  private final Map<List<String>, List<String>> anchors = new HashMap<>();
 
   Extraction(List<Row> rows) {
     this.rows = rows;
@@ -110,7 +114,31 @@ final class Extraction {
     if (!kind.equals("class") && (s.isEmpty() || o.isEmpty())
         || !kind.equals("subclass") && p.isEmpty()) return;
     if (s.length() > 96 || p.length() > 96 || o.length() > 96 || desc.length() > 1500) return;
+    var key = List.of(Integer.toString(i), kind, s, p, o);
+    var anchorKey = List.of(Integer.toString(i), clean(line));
+    if (aiOnly && !origin.equals("AI")) {
+      if (origin.equals("표") || !kind.equals("class"))
+        anchors.put(anchorKey, List.of(kind, s, p, o, origin));
+      if (!desc.isBlank()) descriptions.put(key, clean(desc));
+      return;
+    }
     if (origin.equals("AI")) {
+      var explicit = anchors.get(anchorKey);
+      if (explicit != null && (explicit.get(4).equals("표") || !kind.equals("class"))) {
+        if (!kind.equals(explicit.get(0))
+            || !s.equals(explicit.get(1))
+            || !o.equals(explicit.get(3))) return;
+        if (kind.equals("relation") && explicit.get(4).equals("규칙")) {
+          if (!explicit.get(2).equals(o + " " + p)) return;
+        } else if (!p.equals(explicit.get(2))) return;
+      }
+      if (kind.equals("data") && explicit == null) {
+        String type = o;
+        if (Arrays.stream(line.split("[^가-힣a-zA-Z0-9:]+"))
+            .map(t -> datatype(t.replaceFirst("(이다|입니다)$", "")))
+            .noneMatch(type::equals)) return;
+      }
+      desc = descriptions.getOrDefault(key, "");
       if (!line.contains(s)
           || !line.contains(p)
           || !kind.equals("data") && !line.contains(o)
@@ -119,7 +147,7 @@ final class Extraction {
     }
     Row row = rows.get(i);
     grouped
-        .computeIfAbsent(List.of(kind, s, p, o, clean(desc)), key -> new ArrayList<>())
+        .computeIfAbsent(List.of(kind, s, p, o, clean(desc)), ignored -> new ArrayList<>())
         .add(new Evidence(row.file(), row.location(), origin, line));
     used.add(i);
     if (grouped.size() > 500) throw new IllegalArgumentException("후보 500개 초과");
@@ -154,8 +182,10 @@ final class Extraction {
     }
   }
 
-  Review run(List<Suggestion> ai) {
+  Review run(List<Suggestion> ai, boolean aiOnly) {
+    this.aiOnly = aiOnly;
     Header header = null;
+    List<String> headings = List.of();
     String section = "";
     for (int i = 0; i < rows.size(); i++) {
       var row = rows.get(i);
@@ -174,6 +204,7 @@ final class Extraction {
       Header detected = Header.detect(cells);
       if (detected != null) {
         header = detected;
+        headings = cells;
         used.add(i);
         continue;
       }
@@ -182,15 +213,16 @@ final class Extraction {
         prose(i, cell(cells, header.body));
         continue;
       }
+      var labels = headings;
       String line =
           IntStream.of(header.kind, header.name, header.a, header.b, header.description)
               .filter(j -> j >= 0)
               .sorted()
-              .mapToObj(j -> cell(cells, j))
+              .mapToObj(j -> (aiOnly ? cell(labels, j) + "=" : "") + cell(cells, j))
               .collect(Collectors.joining(" | "));
       snippets.set(i, line);
       String subject = cell(cells, header.a), name = cell(cells, header.name);
-      if (header.scope && !name.isBlank()) name = subject + "." + name;
+      if (!aiOnly && header.scope && !name.isBlank()) name = subject + "." + name;
       add(
           i,
           header.mode.isEmpty() ? cell(cells, header.kind) : header.mode,
@@ -204,7 +236,11 @@ final class Extraction {
     for (var fact : ai) {
       int i = fact.row();
       if (i < 0 || i >= rows.size()) throw new IllegalArgumentException("AI 후보 행 ID 오류");
-      for (String line : sentences(snippets.get(i)))
+      var snippet = snippets.get(i);
+      boolean table =
+          anchors.containsKey(List.of(Integer.toString(i), clean(snippet)))
+              && rows.get(i).cells().size() > 1;
+      for (String line : table ? new String[] {snippet} : sentences(snippet))
         if (!line.isBlank())
           add(i, fact.kind(), fact.subject(), fact.name(), fact.object(), "", "AI", line);
     }

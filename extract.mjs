@@ -104,7 +104,7 @@ const sentences = (line) =>
     .split(/(?<!\d)\.|\.(?!\d)|[!?。]|\n/)
     .map(clean)
     .filter(Boolean);
-export function extract(records, ai = []) {
+export function extract(records, ai = [], aiOnly = false) {
   const contact =
     /(?:담당자|전화번호|휴대폰|연락처|이메일|전자우편|e-mail|email)\s*[:：]|[\w.+-]+@[\w.-]+\.\w+|0\d{1,2}[- .]?\d{3,4}[- .]?\d{4}/i;
   const original = records;
@@ -112,6 +112,8 @@ export function extract(records, ai = []) {
     contact.test(v.cells.join(" ")) ? { ...v, cells: [""] } : v,
   );
   const snippets = records.map((v) => (v.cells.length === 1 ? v.cells[0] : ""));
+  const descriptions = new Map(),
+    anchors = new Map();
   let fragment = "";
   const facts = [],
     missed = [];
@@ -148,14 +150,50 @@ export function extract(records, ai = []) {
           : [subject, name, object];
     if (terms.some((v) => !v || v.length > 96) || description.length > 1500)
       return;
+    const key = JSON.stringify([i, kind, name, subject, object]);
+    if (aiOnly && origin !== "AI") {
+      if (origin === "표" || kind !== "class")
+        anchors.set(JSON.stringify([i, clean(line)]), {
+          kind,
+          subject,
+          name,
+          object,
+          origin,
+        });
+      if (description) descriptions.set(key, description);
+      return;
+    }
     if (origin === "AI") {
-      line = sentences(snippets[i]).find(
+      description = descriptions.get(key) || "";
+      const table =
+        anchors.get(JSON.stringify([i, clean(snippets[i])]))?.origin === "표";
+      line = (table ? [snippets[i]] : sentences(snippets[i])).find(
         (s) =>
           !negative.test(s) &&
           [subject, kind === "data" ? "" : object, name]
             .filter(Boolean)
             .every((v) => s.includes(v)),
       );
+      const explicit = anchors.get(JSON.stringify([i, clean(line)]));
+      if (explicit && (table || kind !== "class")) {
+        const property =
+          kind === "relation" && !table ? object + " " + name : name;
+        if (
+          kind !== explicit.kind ||
+          subject !== explicit.subject ||
+          object !== explicit.object ||
+          property !== explicit.name
+        )
+          return;
+      }
+      if (
+        kind === "data" &&
+        !explicit &&
+        !line
+          ?.split(/[^가-힣a-zA-Z0-9:]+/)
+          .some((t) => datatype(t.replace(/(이다|입니다)$/, "")) === object)
+      )
+        return;
       if (
         !line ||
         (kind === "subclass" &&
@@ -255,6 +293,7 @@ export function extract(records, ai = []) {
           d.scope =
             d.mode === "data" &&
             ["테이블명", "테이블", "엔티티", "엔티티명"].includes(h[d.a]);
+          d.labels = cells;
           headers = d;
           used.add(i);
           return;
@@ -273,11 +312,15 @@ export function extract(records, ai = []) {
                 데이터속성: "data",
               }[clean(cells[k]).replace(/\s/g, "")] ||
               cells[k];
-          snippets[i] = headers.fields.map((j) => cells[j] || "").join(" | ");
+          snippets[i] = headers.fields
+            .map(
+              (j) => (aiOnly ? headers.labels[j] + "=" : "") + (cells[j] || ""),
+            )
+            .join(" | ");
           add(
             i,
             kind,
-            headers.scope && cells[name]
+            !aiOnly && headers.scope && cells[name]
               ? cells[a] + "." + cells[name]
               : cells[name],
             cells[a],
@@ -302,7 +345,7 @@ export function extract(records, ai = []) {
         continue;
       }
       m = line.match(
-        /^(.{1,45}?)(?:은|는|이|가) (?:(?:(?:하나|한 개|\d+개) 이상의?|최소 \d+개의?) )?(.{1,45}?)(?:을|를) (생성|포함|작성|관리|요청|등록|소유|처리|발급|구매|승인|조회|보유|사용|담당|참조)(?:한다|합니다|할 수 있다|해야 한다|하여야 한다)$/,
+        /^(.{1,45}?)(?:은|는|이|가) (?:(?:(?:하나|한 개|\d+개) 이상의?|최소 \d+개의?) )?(.{1,45}?)(?:을|를) (생성|포함|작성|관리|요청|등록|소유|처리|발급|구매|승인|조회|보유|사용|담당|참조|지정|정산)(?:한다|합니다|할 수 있다|해야 한다|하여야 한다)$/,
       );
       if (m) {
         add(i, "relation", m[2] + " " + m[3], m[1], m[2]);

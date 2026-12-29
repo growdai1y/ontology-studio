@@ -63,11 +63,20 @@ public final class OntologyEngine {
   }
 
   public Review extract(List<Row> rows, List<Suggestion> suggestions) {
+    return extract(rows, suggestions, false);
+  }
+
+  /** Only grounded AI proposals enter the draft. Rules can supply matching descriptions. */
+  public Review design(List<Row> rows, List<Suggestion> suggestions) {
+    return extract(rows, suggestions, true);
+  }
+
+  private Review extract(List<Row> rows, List<Suggestion> suggestions, boolean aiOnly) {
     if (rows.size() > 5000
         || suggestions.size() > 500
         || rows.stream().flatMap(r -> r.cells().stream()).mapToLong(String::length).sum() > 500000)
       throw new IllegalArgumentException("문서 또는 후보 한도 초과");
-    return new Extraction(rows).run(suggestions);
+    return new Extraction(rows).run(suggestions, aiOnly);
   }
 
   public Merge merge(String ttl, String base, List<Candidate> candidates, boolean includeEvidence) {

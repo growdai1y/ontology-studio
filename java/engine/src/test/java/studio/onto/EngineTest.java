@@ -32,6 +32,47 @@ class EngineTest {
   }
 
   @Test
+  void designOnlyIncludesGroundedAiRows() throws Exception {
+    var rows = api.read(samples.resolve("requirements.txt"));
+    assertTrue(api.design(rows, List.of()).facts().isEmpty());
+    var draft =
+        api.design(
+            rows,
+            List.of(
+                new Suggestion(0, "class", "", "회원", ""),
+                new Suggestion(3, "relation", "회원", "작성", "구매 신청"),
+                new Suggestion(3, "relation", "회원", "삭제", "구매 신청"),
+                new Suggestion(7, "relation", "관리자", "삭제", "재고")));
+    assertEquals(2, draft.facts().size());
+    assertTrue(draft.facts().getFirst().description().contains("온라인 서점"));
+    assertTrue(
+        draft.facts().stream()
+            .flatMap(v -> v.evidence().stream())
+            .allMatch(e -> e.origin().equals("AI")));
+    assertTrue(draft.missed().contains(1));
+  }
+
+  @Test
+  void mustRespectDirectionAndDatatype() throws Exception {
+    var rows =
+        List.of(
+            new Row("req", "1", List.of("REQ-001 회원은 주문을 생성한다.")),
+            new Row("req", "2", List.of("음료는 메뉴의 하위 유형이다.")),
+            new Row("data.csv", "1행", List.of("클래스명", "속성명", "자료형")),
+            new Row("data.csv", "2행", List.of("주문", "주문시각", "dateTime")));
+    var review =
+        api.design(
+            rows,
+            List.of(
+                new Suggestion(0, "relation", "주문", "생성", "회원"),
+                new Suggestion(1, "subclass", "메뉴", "", "음료"),
+                new Suggestion(3, "data", "주문", "주문시각", "integer"),
+                new Suggestion(3, "data", "주문", "주문시각", "dateTime")));
+    assertEquals(1, review.facts().size());
+    assertEquals("dateTime", review.facts().getFirst().object());
+  }
+
+  @Test
   void inference() throws Exception {
     String ttl = Files.readString(samples.resolve("hermit.ttl"));
     var r = api.reason(ttl);

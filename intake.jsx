@@ -1,0 +1,798 @@
+import React, { useRef, useState } from "react";
+import {
+  FileText,
+  FileSpreadsheet,
+  ArrowRight,
+  ArrowLeft,
+  CloudUpload,
+  Coffee,
+  Sparkles,
+  Check,
+  LoaderCircle,
+  Download,
+  ChevronDown,
+  X,
+  Plus,
+  BookOpen,
+} from "lucide-react";
+import { csv, extract, generate } from "./extract.mjs";
+import { citations, practiceData } from "./kg.mjs";
+import reference from "./examples/practice/cafe-reference.json";
+
+export const examples = PRACTICE_FILES;
+const java = !!window.javaEngine;
+async function request(url, data, binary = false) {
+  const res = await fetch("/api/" + url, {
+    method: "POST",
+    redirect: "error",
+    headers: {
+      "Content-Type": binary ? "application/octet-stream" : "application/json",
+    },
+    body: binary ? data : JSON.stringify(data),
+  });
+  if (!res.headers.get("content-type")?.includes("application/json"))
+    throw Error(
+      "로컬 서버가 응답하지 않습니다. Ontology Studio를 다시 열어 주세요.",
+    );
+  const result = await res.json();
+  if (!res.ok) throw Error(result.error || "요청을 처리하지 못했습니다.");
+  return result;
+}
+
+async function parse(f) {
+  const kind = f.name.split(".").pop().toLowerCase();
+  if (!["txt", "md", "csv", "tsv", "pdf", "xlsx", "docx"].includes(kind))
+    throw Error("지원하지 않는 형식입니다.");
+  if (f.size > 10485760) throw Error("파일당 최대 10 MiB입니다.");
+  let rows;
+  if (!window.javaEngine && ["txt", "md", "csv", "tsv"].includes(kind)) {
+    const text = new TextDecoder("utf8", { fatal: true }).decode(
+      await f.arrayBuffer(),
+    );
+    if (text.length > 500000) throw Error("최대 50만 자입니다.");
+    rows = ["csv", "tsv"].includes(kind)
+      ? csv(text, kind === "csv" ? "," : "\t")
+      : text
+          .split(/\r?\n/)
+          .map((s, i) => [i + 1 + "줄", [s]])
+          .filter((r) => r[1][0].trim());
+  } else rows = (await request("files/" + kind, f, true)).records;
+  if (!rows.length) throw Error("내용이 없습니다.");
+  return rows.map(([location, cells]) => ({ file: f.name, location, cells }));
+}
+
+function Cafe() {
+  return (
+    <svg className="cafe" viewBox="0 0 320 218" fill="none" aria-hidden="true">
+      <ellipse cx="161" cy="184" rx="127" ry="15" fill="#d6dfce" />
+      <circle cx="163" cy="111" r="95" fill="#d6e9dc" />
+      <g stroke="#33665f" strokeWidth="1.7" strokeDasharray="4 5">
+        <path d="M59 92V54H107M218 41H266V108M251 65H177V113" />
+      </g>
+      <g
+        stroke="#173f38"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <g transform="translate(185 61) rotate(11)">
+          <path
+            d="M0 0H83V113L76 107L69 113L62 107L55 113L48 107L41 113L34 107L27 113L20 107L13 113L6 107L0 113Z"
+            fill="#fffdf3"
+          />
+          <path
+            d="M17 18H48M17 31H67M17 50H40M59 50H67M17 61H34M59 61H67M17 81H67M53 93H67"
+            strokeWidth="3"
+          />
+          <path
+            d="M17 40H67M17 72H67"
+            strokeWidth="1.2"
+            strokeDasharray="2 4"
+          />
+        </g>
+        <path d="M83 51L96 182Q147 197 195 182L207 51" fill="#fffdf3" />
+        <path d="M89 87H202L196 155H95Z" fill="#137463" />
+        <path
+          d="M102 157L103 177M93 59L95 80"
+          stroke="#abc9b7"
+          strokeWidth="5"
+        />
+        <path d="M82 44L87 26Q145 18 204 26L210 44Z" fill="#316259" />
+        <rect x="75" y="40" width="140" height="15" rx="5" fill="#173f38" />
+        <path d="M92 33L99 32H123" stroke="#8db6a6" />
+        <ellipse
+          cx="146"
+          cy="121"
+          rx="16"
+          ry="22"
+          fill="#f8d896"
+          transform="rotate(38 146 121)"
+        />
+        <path d="M159 104C141 111 153 132 132 138" />
+        <circle cx="58" cy="52" r="10" fill="#ffba6b" />
+        <circle cx="266" cy="41" r="9" fill="#fffdf3" />
+        <path d="M42 158Q42 120 78 128Q109 126 110 157" fill="#ffbe75" />
+        <path
+          d="M35 148L49 178Q73 187 101 178L114 148Q79 157 35 148Z"
+          fill="#e78649"
+        />
+        <path d="M53 154L59 174M71 157L73 177M94 155L89 175M62 136L65 138M83 137L87 135" />
+        <circle cx="264" cy="151" r="28" fill="#ffcc72" />
+        <path d="M252 151L261 160L277 142" strokeWidth="5" />
+        <path d="M34 94H49M41 87V102M286 76H298M292 70V82" />
+      </g>
+    </svg>
+  );
+}
+
+export function Steps({ stage }) {
+  return (
+    <ol className="journey">
+      {["산출물 준비", "Codex로 생성", "그래프 검토", "모델 저장"].map(
+        (t, i) => (
+          <li
+            key={t}
+            aria-current={stage === i ? "step" : undefined}
+            className={i < stage ? "done" : ""}
+          >
+            <b>{i < stage ? <Check /> : i + 1}</b>
+            {t}
+          </li>
+        ),
+      )}
+    </ol>
+  );
+}
+
+function Start({ load, pick, busy, hosted, start }) {
+  return (
+    <>
+      <h1>어떤 산출물로 시작할까요?</h1>
+      <p>문서에서 개념과 관계를 찾아 온톨로지로 연결합니다.</p>
+      <div className="lesson">
+        <div>
+          <b className="eyebrow">
+            <Coffee /> Practice
+          </b>
+          <h2>카페 주문으로 배우기</h2>
+          <p>
+            이번 달에 누가 VIP고객이 될까요?
+            <br />
+            카페 문서로 온톨로지를 만들고, 월 10만 원 기준으로 VIP를 찾아보세요.
+          </p>
+          <div className="practiceActions">
+            <button className="primary" disabled={busy} onClick={start}>
+              <Sparkles /> Codex로 연습 시작
+            </button>
+            <button
+              className="peek"
+              disabled={busy}
+              onClick={() =>
+                load(
+                  examples.map((v) => new File([v.text], v.name)),
+                  true,
+                )
+              }
+            >
+              파일 먼저 보기 <ArrowRight />
+            </button>
+          </div>
+          <small className="practiceHint">
+            연습 파일 3개를 분석합니다. 현재 대화가 응답하지 않으면 로컬 Codex를
+            사용하며 사용량이 차감될 수 있습니다.
+          </small>
+        </div>
+        <Cafe />
+      </div>
+      <div className="divider">또는</div>
+      <button
+        disabled={busy}
+        className="uploadZone"
+        onClick={pick}
+        onDragOver={(e) => e.preventDefault()}
+        onDrop={(e) => {
+          e.preventDefault();
+          load([...e.dataTransfer.files]);
+        }}
+      >
+        <CloudUpload />
+        <b>내 산출물 업로드</b>
+        <span>문서를 끌어 놓거나 클릭해 파일을 선택하세요.</span>
+        <small>
+          PDF · DOCX · XLSX · CSV · TSV · TXT · MD　/　최대 10개, 파일당 10 MiB
+        </small>
+      </button>
+      <p className="privacy">
+        {hosted
+          ? "파일은 비공개 Cloud 작업 공간에서 읽습니다."
+          : "업로드한 파일은 로컬에서 읽습니다."}{" "}
+        다음 단계에서 Codex에 보낼 내용을 확인할 수 있습니다.
+      </p>
+    </>
+  );
+}
+
+function PracticeJob({ job, error, onAction, busy }) {
+  const [seconds, tick] = useState(0);
+  React.useEffect(() => {
+    const update = () =>
+      tick(Math.max(0, Math.floor((Date.now() - job.started) / 1000)));
+    update();
+    const timer = setInterval(update, 1000);
+    return () => clearInterval(timer);
+  }, [job.started]);
+  const failed = job.phase === "failed";
+  const slow = seconds >= 90;
+  const title = failed
+    ? "카페 주문 분석을 마치지 못했습니다"
+    : job.phase === "connecting"
+      ? "Codex에 연결하고 있습니다"
+      : "카페 주문의 개념과 관계를 찾고 있습니다";
+  return (
+    <div className="intake">
+      <div className="intakeBody">
+        <Steps stage={1} />
+        <section className="practiceJob">
+          <b className="eyebrow">
+            <Coffee /> Practice · 카페 주문
+          </b>
+          <h1>{title}</h1>
+          <p>
+            {failed
+              ? "다시 시도하거나 미리 만든 예시로 연습을 계속하세요."
+              : "분석과 원문 대조가 끝나면 이 패널에 그래프가 열립니다."}
+          </p>
+          <div className="practiceStatus" role="status">
+            {failed ? <X /> : <LoaderCircle className="turn" />}
+            <b>
+              {failed
+                ? "생성 중단"
+                : job.phase === "conversation"
+                  ? "현재 대화에서 분석 중"
+                  : job.phase === "cli"
+                    ? "로컬 Codex에서 분석 중"
+                    : "현재 대화 연결 확인 중"}
+            </b>
+            <span>{job.selected.length}행 선택</span>
+            {!failed && <span aria-live="off">{seconds}초 경과</span>}
+          </div>
+          {failed && (
+            <details>
+              <summary>오류 내용 보기</summary>
+              <p>{error}</p>
+            </details>
+          )}
+          {!failed && (
+            <p className="tip">
+              {slow
+                ? "예상보다 오래 걸리고 있습니다. 다시 시도하면 이전 요청의 결과는 이 패널에 반영되지 않습니다."
+                : "그래프에서 회원과 VIP고객을 확인하고 ‘검증·추론’에서 월별 구매액을 살펴보세요."}
+            </p>
+          )}
+          <div className="practiceActions">
+            {(failed || slow) && (
+              <button
+                className="primary"
+                disabled={busy}
+                onClick={() => onAction("retry")}
+              >
+                <Sparkles />
+                다시 시도
+              </button>
+            )}
+            <button
+              className="peek"
+              disabled={busy}
+              onClick={() => onAction("example")}
+            >
+              <BookOpen />
+              미리 만든 예시 답안 보기
+            </button>
+            <button disabled={busy} onClick={() => onAction("cancel")}>
+              {failed ? "시작 화면" : "연습 중단"}
+            </button>
+          </div>
+          <small className="practiceHint">
+            예시 답안은 연습 자료 전체로 미리 만든 모델입니다.
+          </small>
+        </section>
+        <small id="waiting" role="status" />
+      </div>
+    </div>
+  );
+}
+
+export default function Intake({ setDraft, base, session }) {
+  const input = useRef();
+  const [docs, setDocs] = useState([]),
+    [practice, setPractice] = useState(false),
+    [snippets, setSnippets] = useState([]),
+    [selected, select] = useState([]),
+    [busy, setBusy] = useState(""),
+    [error, setError] = useState(""),
+    [handoff, setHandoff] = useState(session.pending),
+    [failed, setFailed] = useState(false);
+  const [copyStatus, setCopyStatus] = useState("");
+  const records = docs.flatMap((d) => d.records);
+  const available = snippets.flatMap((s, i) => (s ? [i] : []));
+  const texts = selected.map((i) => snippets[i]);
+  const tooLarge = texts.length > 300 || texts.join("").length > 50000;
+  const pick = () => input.current.click();
+
+  const [starting, setStarting] = useState(null);
+  const job =
+    starting &&
+    (!session.practiceJob || starting.started > session.practiceJob.started)
+      ? starting
+      : session.practiceJob;
+  async function startPractice(selection, action = "start") {
+    if (busy) return;
+    if (!java) {
+      return load(
+        examples.map((v) => new File([v.text], v.name)),
+        true,
+        [],
+        true,
+      );
+    }
+    if (
+      action === "example" &&
+      job.phase !== "failed" &&
+      !confirm("진행 중인 분석을 닫고 미리 만든 예시 답안을 열까요?")
+    )
+      return;
+    setError("");
+    setBusy("연습을 준비하고 있습니다");
+    try {
+      if (action !== "start") await request("new", {});
+      if (action === "cancel") return location.reload();
+      const result = await request(
+        "practice",
+        action === "example" ? { reference: true } : { selected: selection },
+      );
+      if (result.facts) return location.reload();
+      setStarting(result);
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy("");
+    }
+  }
+  async function load(list, sample = false, retain = docs, auto = false) {
+    if (busy) return;
+    setError("");
+    setFailed(false);
+    setHandoff("");
+    try {
+      const names = [...retain, ...list].map((d) => d.name);
+      if (names.length > 10 || new Set(names).size !== names.length)
+        throw Error("파일 이름이 겹치지 않도록 최대 10개를 선택하세요.");
+      setBusy("문서를 읽고 있습니다");
+      const next = [...retain];
+      for (const file of list) {
+        try {
+          next.push({ name: file.name, records: await parse(file) });
+        } catch (e) {
+          throw Error(file.name + " · " + e.message);
+        }
+      }
+      const rows = next.flatMap((v) => v.records);
+      if (
+        rows.length > 5000 ||
+        rows.reduce((n, v) => n + v.cells.join("").length, 0) > 500000
+      )
+        throw Error("문서를 합쳐 5,000행, 50만 자까지 읽을 수 있습니다.");
+      const out =
+        next.length && java
+          ? await request("preview", { records: rows })
+          : extract(rows, [], true);
+      setDocs(next);
+      setPractice(sample);
+      setSnippets(out.snippets);
+      const ids = out.snippets.flatMap((s, i) => (s ? [i] : []));
+      const retained = new Set(retain.flatMap((d) => d.records));
+      const checked = new Set(selected.map((i) => records[i]));
+      if (auto && ids.length)
+        await design("codex", {
+          docs: next,
+          records: rows,
+          selected: ids,
+          available: ids,
+          texts: ids.map((i) => out.snippets[i]),
+          practice: true,
+        });
+      select(ids.filter((i) => !retained.has(rows[i]) || checked.has(rows[i])));
+      if (next.length && !ids.length)
+        throw Error(
+          "분석할 본문이 없습니다. 표 머리글이나 스캔 문서의 OCR 처리를 확인하세요.",
+        );
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy("");
+    }
+  }
+  const draftInput = { docs, records, selected, available, texts, practice };
+  async function design(
+    mode,
+    { docs, records, selected, available, texts, practice } = draftInput,
+  ) {
+    if (busy || !selected.length) return;
+    setError("");
+    setFailed(false);
+    setHandoff("");
+    const example = mode === "reference";
+    setBusy(
+      mode === "assistant"
+        ? "대화에서 사용할 문서를 준비하고 있습니다"
+        : example
+          ? "예시 답안의 근거를 확인하고 있습니다"
+          : "Codex가 개념과 관계를 설계하고 있습니다",
+    );
+    try {
+      if (java) {
+        const data = await request(
+          mode === "assistant" ? "assistant" : "generate",
+          { records, selected, practice, reference: example },
+        );
+        if (mode === "assistant") {
+          setHandoff(data);
+          return;
+        }
+        if (!data.facts)
+          throw Error(data.error || "검토 폴더를 열지 못했습니다.");
+        location.reload();
+        return;
+      }
+      const output = example
+        ? reference
+        : await request(
+            "files/ai",
+            JSON.stringify({ records: texts, provider: "codex" }),
+            true,
+          );
+      const ai = output.facts.map((v) => ({ ...v, row: selected[v.row] }));
+      const facts = extract(records, ai, true).facts.map((v) => ({
+        ...v,
+        evidence: v.evidence.map((e) => ({
+          ...e,
+          origin: example ? "Codex 예시" : "Codex AI",
+        })),
+      }));
+      if (!facts.length)
+        throw Error(
+          "원문 대조를 통과한 AI 후보가 없습니다. 분석할 근거를 확인하세요.",
+        );
+      const check = generate(
+        facts.map((v) => ({ ...v, selected: true })),
+        [],
+        base,
+      );
+      if (check.errors.length) throw Error(check.errors.join(" · "));
+      const demo = practice && selected.length === available.length;
+      const kg = demo ? practiceData(facts) : citations(output.kg, texts);
+      setDraft({
+        kg,
+        originalKG: kg,
+        includeKG: false,
+        kgSources: demo
+          ? null
+          : selected.map((i, j) => ({
+              file: records[i].file,
+              location: records[i].location,
+              text: texts[j],
+            })),
+        facts: facts.map((v) => ({ ...v, selected: true })),
+        original: facts,
+        files: docs.map((d) => d.name),
+        source: example ? "reference" : demo ? "practice" : "codex",
+      });
+    } catch (e) {
+      setError(e.message);
+      setFailed(true);
+    } finally {
+      setBusy("");
+    }
+  }
+  if (job)
+    return (
+      <>
+        <PracticeJob
+          job={job}
+          error={session.practiceError}
+          onAction={(action) => startPractice(job.selected, action)}
+          busy={!!busy}
+        />
+        {error && <p role="alert">{error}</p>}
+      </>
+    );
+  if (handoff) {
+    const instruction =
+      "$ontology-studio " +
+      JSON.stringify(handoff.input) +
+      " 폴더의 snippets.json으로 전체 모델을 설계하고 complete 명령으로 " +
+      JSON.stringify(handoff.review) +
+      " 검토 패널에 반영해 줘.";
+    return (
+      <div className="intake">
+        <div className="intakeBody">
+          <Steps stage={1} />
+          <h1>Codex에 보낼 산출물을 준비했습니다</h1>
+          <section className="handoff">
+            <b>선택한 본문으로 초안을 기다리고 있습니다.</b>
+            <p>
+              현재 Codex 대화에서 작업 중이면 이 패널을 그대로 두세요. 초안
+              검증이 끝나면 온톨로지 그래프가 자동으로 열립니다.
+            </p>
+            <b>
+              대화가 끝났거나 생성이 시작되지 않으면 아래 요청을 같은 Codex
+              대화에 보내세요.
+            </b>
+            <p className="instruction">{instruction}</p>
+            <div className="bar">
+              <button
+                className="primary"
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(instruction);
+                    setCopyStatus("복사했습니다");
+                  } catch {
+                    setCopyStatus("위 요청을 선택해 복사하세요.");
+                  }
+                }}
+              >
+                {copyStatus || "요청 복사"}
+              </button>
+              <button
+                onClick={async () => {
+                  if (
+                    !confirm(
+                      "새 산출물로 시작할까요? 진행 중인 결과는 이전 검토 폴더에 남습니다.",
+                    )
+                  )
+                    return;
+                  try {
+                    await request("new", {});
+                    location.reload();
+                  } catch (e) {
+                    setError(e.message);
+                  }
+                }}
+              >
+                다른 산출물로 시작
+              </button>
+            </div>
+          </section>
+          {error && <p role="alert">{error}</p>}
+          <small id="waiting" role="status" />
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className="intake">
+      <div className="intakeBody">
+        <Steps stage={docs.length ? 1 : 0} />
+        <input
+          hidden
+          multiple
+          type="file"
+          ref={input}
+          aria-label="산출물 파일"
+          accept=".txt,.csv,.tsv,.md,.docx,.pdf,.xlsx"
+          onChange={(e) => {
+            if (e.target.files.length) load([...e.target.files]);
+            e.target.value = "";
+          }}
+        />
+        {!docs.length ? (
+          <Start
+            start={() => startPractice()}
+            hosted={session.hosted}
+            load={load}
+            busy={!!busy}
+            pick={pick}
+          />
+        ) : (
+          <>
+            <button
+              className="backLink"
+              disabled={!!busy}
+              onClick={() => load([], false, [])}
+            >
+              <ArrowLeft />
+              시작 화면
+            </button>
+            <h1>{practice ? "카페 주문 산출물" : "업로드한 산출물"}</h1>
+            <p>
+              {practice
+                ? "Practice · 문서를 펼쳐 ‘회원은 주문을 생성한다’가 어느 파일에 있는지 찾아보세요."
+                : "문서를 펼쳐 Codex에 보낼 행을 선택하세요."}
+            </p>
+            <div className="fileList">
+              {docs.map((d, index) => {
+                const rows = available.filter(
+                  (i) => records[i].file === d.name,
+                );
+                const Icon = d.name.endsWith(".txt")
+                  ? FileText
+                  : FileSpreadsheet;
+                return (
+                  <div key={d.name} className="docItem">
+                    <details>
+                      <summary>
+                        <Icon />
+                        <b>{d.name}</b>
+                        <small>
+                          {rows.filter((i) => selected.includes(i)).length} /{" "}
+                          {rows.length}행
+                        </small>
+                        <ChevronDown />
+                      </summary>
+                      <div className="sources">
+                        {rows.length === 0 && (
+                          <p>
+                            읽을 수 있는 본문이 없습니다. 표 머리글 또는 OCR을
+                            확인하세요.
+                          </p>
+                        )}
+                        {rows.map((i) => (
+                          <label key={i}>
+                            <input
+                              type="checkbox"
+                              disabled={!!busy || !!handoff}
+                              checked={selected.includes(i)}
+                              onChange={(e) =>
+                                select(
+                                  e.target.checked
+                                    ? [...selected, i].sort((a, b) => a - b)
+                                    : selected.filter((n) => n !== i),
+                                )
+                              }
+                            />
+                            <small>{records[i].location}</small>
+                            {snippets[i]}
+                          </label>
+                        ))}
+                      </div>
+                    </details>
+                    {practice ? (
+                      <a
+                        className="docAction"
+                        title={d.name + " 다운로드"}
+                        download={d.name}
+                        href={
+                          "data:text/plain;charset=utf-8," +
+                          encodeURIComponent(examples[index].text)
+                        }
+                      >
+                        <Download />
+                      </a>
+                    ) : (
+                      <button
+                        className="docAction"
+                        disabled={!!busy || !!handoff}
+                        title={d.name + " 삭제"}
+                        onClick={() =>
+                          load(
+                            [],
+                            false,
+                            docs.filter((v) => v !== d),
+                          )
+                        }
+                      >
+                        <X />
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+              <div className="fileTools">
+                <button
+                  disabled={!!busy || !!handoff}
+                  onClick={() => select(selected.length ? [] : available)}
+                >
+                  {selected.length ? "선택 해제" : "전체 선택"}
+                </button>
+                {!practice && (
+                  <button disabled={!!busy || !!handoff} onClick={pick}>
+                    <Plus />
+                    파일 추가
+                  </button>
+                )}
+                <span className="grow" />
+                <b>
+                  {docs.length}개 파일 · {selected.length}행 선택
+                </b>
+              </div>
+            </div>
+            {tooLarge && (
+              <p role="alert">
+                Codex에 한 번에 보낼 수 있는 양은 300행, 5만 자입니다. 전송할
+                행을 줄여 주세요.
+              </p>
+            )}
+            <div className="designBox">
+              <h2>
+                <Sparkles />
+                온톨로지 생성
+              </h2>
+              <p>
+                Codex가 선택한 본문을 분석하면 원문과 대조하고 순환 상속과 속성
+                충돌을 검사합니다.
+              </p>
+              <p className="notice">
+                {practice ? (
+                  "연습 자료만 전송합니다. 현재 대화가 응답하지 않으면 로컬 Codex를 사용하며 사용량이 차감될 수 있습니다."
+                ) : session.conversation ? (
+                  <>
+                    선택한 {selected.length}행의 본문과 파일명, 위치를 현재
+                    Codex 대화에서 분석합니다. 별도 CLI 로그인은 필요하지
+                    않습니다.
+                  </>
+                ) : (
+                  <>
+                    생성 버튼을 누르면 선택한 {selected.length}행의 본문이 Codex
+                    CLI로 전송되며 사용량이 차감될 수 있습니다.
+                  </>
+                )}{" "}
+                {!practice && "민감한 내용은 선택을 해제하세요."}
+              </p>
+              <div className="bar">
+                <button
+                  className="primary"
+                  disabled={!!busy || !!handoff || !selected.length || tooLarge}
+                  onClick={() =>
+                    practice && java
+                      ? startPractice(selected)
+                      : design(session.conversation ? "assistant" : "codex")
+                  }
+                >
+                  <Sparkles />
+                  {failed ? "Codex로 다시 생성" : "Codex로 온톨로지 생성"}
+                </button>
+                {java && !practice && !session.conversation && !failed && (
+                  <button
+                    disabled={!!busy || !selected.length}
+                    onClick={() => design("assistant")}
+                  >
+                    현재 Codex 대화에서 생성
+                  </button>
+                )}
+                {practice && (
+                  <button
+                    className="answer"
+                    disabled={
+                      !!busy ||
+                      !!handoff ||
+                      selected.length !== available.length
+                    }
+                    onClick={() => design("reference")}
+                  >
+                    <BookOpen />
+                    미리 만든 예시 답안 보기
+                  </button>
+                )}
+              </div>
+            </div>
+          </>
+        )}
+        {busy && (
+          <p role="status" className="generating">
+            <LoaderCircle />
+            {busy}…
+          </p>
+        )}
+        {(error || session.error) && (
+          <p role="alert">{error || session.error}</p>
+        )}
+        {java && !practice && !session.conversation && failed && (
+          <button className="outline" onClick={() => design("assistant")}>
+            현재 Codex 대화에서 이어가기
+          </button>
+        )}
+        <small id="waiting" role="status" />
+      </div>
+    </div>
+  );
+}

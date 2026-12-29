@@ -1,0 +1,60 @@
+<https://example.org/generated#Individual_guest6>
+        a       <https://example.org/generated#Class_%ED%9A%8C%EC%9B%90>;
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "윤지호"@ko;
+        <https://example.org/generated#DatatypeProperty_%EC%9B%94%EA%B5%AC%EB%A7%A4%EC%95%A1>
+                24000 .
+
+<https://example.org/generated#Individual_guest8>
+        a       <https://example.org/generated#Class_%ED%9A%8C%EC%9B%90>;
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "김세진"@ko;
+        <https://example.org/generated#DatatypeProperty_%EC%9B%94%EA%B5%AC%EB%A7%A4%EC%95%A1>
+                99900 .
+
+<https://example.org/generated#Individual_guest1>
+        a       <https://example.org/generated#Class_%ED%9A%8C%EC%9B%90>;
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "김하늘"@ko;
+        <https://example.org/generated#DatatypeProperty_%EC%9B%94%EA%B5%AC%EB%A7%A4%EC%95%A1>
+                100000 .
+
+<https://example.org/generated#Individual_guest3>
+        a       <https://example.org/generated#Class_%ED%9A%8C%EC%9B%90>;
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "최유진"@ko;
+        <https://example.org/generated#DatatypeProperty_%EC%9B%94%EA%B5%AC%EB%A7%A4%EC%95%A1>
+                23400 .
+
+<https://example.org/generated#Individual_guest5>
+        a       <https://example.org/generated#Class_%ED%9A%8C%EC%9B%90>;
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "이봄"@ko;
+        <https://example.org/generated#DatatypeProperty_%EC%9B%94%EA%B5%AC%EB%A7%A4%EC%95%A1>
+                12100 .
+
+<https://example.org/generated#Individual_guest7>
+        a       <https://example.org/generated#Class_%ED%9A%8C%EC%9B%90>;
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "한나래"@ko;
+        <https://example.org/generated#DatatypeProperty_%EC%9B%94%EA%B5%AC%EB%A7%A4%EC%95%A1>
+                101400 .
+
+<https://example.org/generated#Individual_guest2>
+        a       <https://example.org/generated#Class_%ED%9A%8C%EC%9B%90>;
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "박서윤"@ko;
+        <https://example.org/generated#DatatypeProperty_%EC%9B%94%EA%B5%AC%EB%A7%A4%EC%95%A1>
+                20700 .
+
+<https://example.org/generated#Individual_guest4>
+        a       <https://example.org/generated#Class_%ED%9A%8C%EC%9B%90>;
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "정도현"@ko;
+        <https://example.org/generated#DatatypeProperty_%EC%9B%94%EA%B5%AC%EB%A7%A4%EC%95%A1>
+                15900 .
+
+<urn:cafe:month:2026-05>
+        a       <http://www.w3.org/2002/07/owl#Ontology>;
+        <http://purl.org/dc/terms/temporal>
+                "2026-05"^^<http://www.w3.org/2001/XMLSchema#gYearMonth> .

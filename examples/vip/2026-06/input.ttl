@@ -1,0 +1,18 @@
+<urn:cafe:month:2026-06>
+        a       <http://www.w3.org/2002/07/owl#Ontology>;
+        <http://purl.org/dc/terms/temporal>
+                "2026-06"^^<http://www.w3.org/2001/XMLSchema#gYearMonth> .
+
+<https://example.org/generated#Individual_guest1>
+        a       <https://example.org/generated#Class_%ED%9A%8C%EC%9B%90>;
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "김하늘"@ko;
+        <https://example.org/generated#DatatypeProperty_%EC%9B%94%EA%B5%AC%EB%A7%A4%EC%95%A1>
+                4000 .
+
+<https://example.org/generated#Individual_guest8>
+        a       <https://example.org/generated#Class_%ED%9A%8C%EC%9B%90>;
+        <http://www.w3.org/2000/01/rdf-schema#label>
+                "김세진"@ko;
+        <https://example.org/generated#DatatypeProperty_%EC%9B%94%EA%B5%AC%EB%A7%A4%EC%95%A1>
+                4000 .

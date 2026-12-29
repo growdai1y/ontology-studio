@@ -1,0 +1,65 @@
+{
+  "java_heap_limit_mib": 384,
+  "input_bytes": 142381271,
+  "seed": 2026,
+  "java": "openjdk 21.0.13 2026-10-20",
+  "startup_s": 4.625,
+  "import_s": 19.711,
+  "import_peak_rss_mib": 350.4,
+  "index_bytes": 195518464,
+  "counts": {
+    "nodes": 501200,
+    "edges": 840000,
+    "values": 601200
+  },
+  "reopen_s": 5.14,
+  "first_page_ms": 983.473,
+  "prefix": {
+    "n": 300,
+    "p50_ms": 5.445,
+    "p95_ms": 15.057,
+    "max_ms": 323.8,
+    "max_bytes": 1367
+  },
+  "order_page": {
+    "n": 300,
+    "p50_ms": 5.412,
+    "p95_ms": 13.526,
+    "max_ms": 189.916,
+    "max_bytes": 1425
+  },
+  "order_two_levels": {
+    "n": 100,
+    "p50_ms": 8.944,
+    "p95_ms": 22.96,
+    "max_ms": 42.781,
+    "max_bytes": 2373
+  },
+  "hub_incoming": {
+    "n": 200,
+    "p50_ms": 3.542,
+    "p95_ms": 8.881,
+    "max_ms": 129.2,
+    "max_bytes": 2694
+  },
+  "deep_search_page": {
+    "n": 100,
+    "p50_ms": 2.605,
+    "p95_ms": 10.947,
+    "max_ms": 17.331,
+    "max_bytes": 1367
+  },
+  "durable_edit": {
+    "n": 50,
+    "p50_ms": 10.164,
+    "p95_ms": 22.017,
+    "max_ms": 191.601,
+    "max_bytes": 10
+  },
+  "query_peak_rss_mib": 217.1,
+  "hub_degree": 30000,
+  "export_s": 10.134,
+  "export_bytes": 404065064,
+  "export_peak_rss_mib": 225.5,
+  "export_rows": 1942400
+}

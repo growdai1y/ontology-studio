@@ -1,5 +1,5 @@
 const fs = require("fs"),
-  dir = ".agents/skills/ontology";
+  dir = ".agents/skills/ontology-studio";
 fs.mkdirSync(dir + "/lib", { recursive: true });
 require("esbuild").buildSync({
   entryPoints: ["skill-entry.cjs"],

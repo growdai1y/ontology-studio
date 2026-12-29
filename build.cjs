@@ -16,20 +16,25 @@ const js = require("esbuild").buildSync({
     SHAPES: JSON.stringify(
       fs.readFileSync("examples/order-shapes.ttl", "utf8"),
     ),
-    REQ_TEXT: JSON.stringify(
-      fs.readFileSync("examples/requirements.txt", "utf8"),
+    SAMPLE_ROWS: JSON.stringify(
+      fs
+        .readFileSync("examples/practice/가상주문.txt", "utf8")
+        .trim()
+        .split(/\r?\n/),
     ),
-    DICT_TEXT: JSON.stringify(
-      fs.readFileSync("examples/dictionary.csv", "utf8"),
+    PRACTICE_FILES: JSON.stringify(
+      ["요구사항정의서.txt", "용어사전.csv", "속성정의서.csv"].map((name) => ({
+        name,
+        text: fs.readFileSync("examples/practice/" + name, "utf8"),
+      })),
     ),
-    DEMO_TTL: JSON.stringify(fs.readFileSync("examples/hermit.ttl", "utf8")),
     WORKER_SOURCE: JSON.stringify(worker),
     "process.env.NODE_ENV": '"production"',
   },
 }).outputFiles[0].text;
 fs.writeFileSync(
   "index.html",
-  `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Onto Studio</title><style>${fs.readFileSync("style.css")}</style><body><div id="root"></div><script>${js.replaceAll("</script", "<\\/script")}</script></body></html>`,
+  `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ontology Studio · AI 온톨로지</title><style>${fs.readFileSync("style.css")}</style><body><div id="root"></div><script>${js.replaceAll("</script", "<\\/script")}</script></body></html>`,
 );
 require("esbuild").buildSync({
   entryPoints: ["backend/api.cjs"],

@@ -2,6 +2,7 @@ package studio.onto.cli;
 
 import static studio.onto.OntologyEngine.*;
 
+import com.fasterxml.jackson.core.JsonToken;
 import com.fasterxml.jackson.databind.*;
 import java.nio.file.*;
 import java.util.*;
@@ -13,8 +14,8 @@ import studio.onto.OntologyEngine;
 @Command(
     name = "ontology",
     mixinStandardHelpOptions = true,
-    version = "1.0.0",
-    description = "Onto Studio · OWL 문서 분석, 검토, 검증, 편집")
+    version = "1.4.0",
+    description = "Ontology Studio · OWL 문서 분석, 검토, 검증, 편집")
 public final class Main implements Runnable {
   static final ObjectMapper JSON =
       new ObjectMapper().disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
@@ -63,7 +64,38 @@ public final class Main implements Runnable {
     return arg != null ? arg : System.getenv().getOrDefault("ONTO_BASE_IRI", DEFAULT_BASE);
   }
 
-  @Command(name = "prepare", description = "문서에서 후보와 검토표 생성", mixinStandardHelpOptions = true)
+  /** An active skill turn runs this foreground command. No port discovery or browser automation. */
+  @Command(name = "listen", description = "현재 대화에서 로컬 패널의 다음 요청 수신")
+  void listen(@Option(names = "--port", required = true) int port) throws Exception {
+    if (port < 1 || port > 65535) throw new IllegalArgumentException("패널 포트를 확인하세요.");
+    var origin = "http://127.0.0.1:" + port;
+    var url = java.net.URI.create(origin + "/api/listen").toURL();
+    long deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MINUTES.toNanos(2);
+    while (System.nanoTime() < deadline) {
+      var connection = (java.net.HttpURLConnection) url.openConnection(java.net.Proxy.NO_PROXY);
+      connection.setInstanceFollowRedirects(false);
+      connection.setRequestMethod("POST");
+      connection.setRequestProperty("X-Studio-Listener", "1");
+      connection.setConnectTimeout(3000);
+      connection.setReadTimeout(5000);
+      try (var in = connection.getInputStream()) {
+        var status = JSON.readTree(in.readNBytes(16384));
+        if (!status.path("waiting").asBoolean()) {
+          json(status);
+          return;
+        }
+      } finally {
+        connection.disconnect();
+      }
+      Thread.sleep(500);
+    }
+    json(Map.of("timeout", true));
+  }
+
+  @Command(
+      name = "prepare",
+      description = "문서 준비 또는 --facts로 AI 초안 생성",
+      mixinStandardHelpOptions = true)
   void prepare(
       @Parameters(index = "0") Path dir,
       @Parameters(index = "1..", arity = "1..10") List<Path> files,
@@ -77,13 +109,83 @@ public final class Main implements Runnable {
       rows.addAll(ENGINE.read(file));
       if (rows.size() > 5000) throw new IllegalArgumentException("5,000행 초과");
     }
-    var ai =
-        suggestions == null
-            ? List.<Suggestion>of()
-            : Arrays.asList(
-                JSON.treeToValue(
-                    JSON.readTree(suggestions.toFile()).required("facts"), Suggestion[].class));
-    var review = ENGINE.extract(rows, ai);
+    json(
+        prepareReview(
+            dir,
+            rows,
+            suggestions == null ? null : readSuggestions(suggestions),
+            namespace,
+            "conversation"));
+  }
+
+  record Proposals(List<Suggestion> facts, KnowledgeGraph kg, Path indexed) {
+    Proposals(List<Suggestion> facts, KnowledgeGraph kg) {
+      this(facts, kg, null);
+    }
+  }
+
+  static Proposals readSuggestions(Path suggestions) throws Exception {
+    var ai = new ArrayList<Suggestion>();
+    JsonNode facts = null, kg = null;
+    Path indexed = null;
+    try (var p = KgIndex.STREAM.createParser(suggestions.toFile())) {
+      if (p.nextToken() != JsonToken.START_OBJECT)
+        throw new IllegalArgumentException("설계 JSON 객체가 필요합니다.");
+      while (p.nextToken() == JsonToken.FIELD_NAME) {
+        String key = p.currentName();
+        p.nextToken();
+        if (key.equals("facts")) facts = JSON.readTree(p);
+        else if (key.equals("kg") && p.currentToken() != JsonToken.VALUE_NULL) {
+          if (Files.size(suggestions) > 1048576) {
+            indexed = suggestions;
+            p.skipChildren();
+          } else {
+            kg = JSON.readTree(p);
+            for (String part : List.of("nodes", "edges", "values"))
+              if (kg.path(part).size() > 1000) indexed = suggestions;
+          }
+        } else p.skipChildren();
+      }
+      if (p.nextToken() != null || facts == null || !facts.isArray())
+        throw new IllegalArgumentException("facts 배열을 확인하세요.");
+    }
+    for (var fact : facts) {
+      if (!fact.path("row").isInt()) throw new IllegalArgumentException("AI 후보의 정수 행 ID가 필요합니다.");
+      ai.add(JSON.treeToValue(fact, Suggestion.class));
+    }
+    return new Proposals(ai, indexed == null ? KnowledgeGraph.read(kg) : null, indexed);
+  }
+
+  @Command(name = "complete", description = "업로드한 산출물과 대화의 AI 제안으로 초안 생성")
+  void complete(
+      @Parameters(index = "0") Path dir,
+      @Option(names = "--input", required = true) Path input,
+      @Option(names = "--facts", required = true) Path suggestions,
+      @Option(names = "--base") String namespace)
+      throws Exception {
+    var rows = List.of(JSON.readValue(input.toFile(), Row[].class));
+    json(prepareReview(dir, rows, readSuggestions(suggestions), namespace, "conversation"));
+  }
+
+  static String origin(String source) {
+    return switch (source) {
+      case "reference" -> "Codex 예시";
+      case "practice", "codex" -> "Codex AI";
+      default -> "AI";
+    };
+  }
+
+  static Map<String, Object> prepareReview(
+      Path dir, List<Row> rows, Proposals proposals, String namespace, String provider)
+      throws Exception {
+    var ai = proposals == null ? null : proposals.facts();
+    boolean practice = proposals != null && Intake.isPractice(rows);
+    String source = practice && !provider.equals("reference") ? "practice" : provider;
+    KnowledgeGraph kg =
+        practice && proposals.indexed() == null
+            ? KnowledgeGraph.practice()
+            : proposals == null ? null : proposals.kg();
+    var review = ENGINE.design(rows, ai == null ? List.of() : ai);
     var filtered =
         review.facts().stream()
             .map(
@@ -95,7 +197,7 @@ public final class Main implements Runnable {
                         c.object(),
                         c.description(),
                         c.evidence().stream()
-                            .map(e -> new Evidence(e.file(), e.location(), e.origin(), ""))
+                            .map(e -> new Evidence(e.file(), e.location(), origin(source), ""))
                             .toList(),
                         false))
             .toList();
@@ -112,11 +214,61 @@ public final class Main implements Runnable {
                 rows.get(i).location(),
                 "text",
                 review.snippets().get(i)));
+    if (ai != null && filtered.isEmpty())
+      throw new IllegalArgumentException("원문 대조를 통과한 AI 후보가 없습니다. 행 ID와 근거를 확인하세요.");
+    var draft =
+        ai == null
+            ? null
+            : ENGINE.merge(
+                "", base(namespace), filtered.stream().map(c -> c.select(true)).toList(), false);
+    if (draft != null) {
+      var result = draft;
+      if (kg != null) {
+        var citations = kg.evidence(source, JSON.valueToTree(snippets));
+        try {
+          result = kg.attach(draft, base(namespace), kg, citations);
+        } catch (IllegalArgumentException e) {
+          if (!practice) throw e;
+          // Don't attach the optional sample if the generated schema has different terms.
+          kg = null;
+        }
+      }
+      var check = ENGINE.reason(result.ttl());
+      if (!Boolean.TRUE.equals(check.get("consistent"))
+          || !((List<?>) check.get("unsatisfiable")).isEmpty())
+        throw new IllegalArgumentException("논리적으로 모순되는 개념이 있습니다. 원문을 검토하고 다시 생성하세요.");
+    }
+    Files.createDirectory(dir);
+    if (proposals != null && proposals.indexed() != null) {
+      var evidence = new HashMap<Integer, JsonNode>();
+      for (var snippet : snippets)
+        evidence.put((Integer) snippet.get("row"), JSON.valueToTree(snippet));
+      try (var in = Files.newInputStream(proposals.indexed())) {
+        KgIndex.load(dir, in, base(namespace), draft.ttl(), "AI · snippets.json", evidence);
+      } catch (Exception e) {
+        Files.deleteIfExists(dir);
+        throw e;
+      }
+    }
+    write(
+        dir.resolve("snippets.json"),
+        JSON.writerWithDefaultPrettyPrinter().writeValueAsString(snippets));
+    if (draft == null) {
+      return Map.of(
+          "snippets",
+          snippets.size(),
+          "input",
+          dir.resolve("snippets.json").toString(),
+          "next",
+          "AI가 전체 모델을 설계한 뒤 새 폴더에 --facts로 실행하세요.");
+    }
     var md =
         new StringBuilder(
-            "# 온톨로지 검토표\n\n후보 "
+            "# "
+                + origin(source)
+                + " 온톨로지 초안 검토표\n\n후보 "
                 + filtered.size()
-                + "건 · 미추출 "
+                + "건 · 미반영 "
                 + review.missed().size()
                 + "행 · 검토 전\n\n승인할 후보에 x를 표시하세요. 연결에 필요한 클래스는 함께 생성됩니다. 수량과 의무 조건은 별도로 검토하세요.\n\n");
     int i = 0;
@@ -135,42 +287,48 @@ public final class Main implements Runnable {
         md.append("\n  - ").append(safe(e.file() + " · " + e.location() + " · " + e.origin()));
       md.append('\n');
     }
-    md.append("\n## 미추출 위치\n");
+    md.append("\n## 미반영 위치\n");
     for (int index : review.missed())
       md.append("\n- ")
           .append(safe(rows.get(index).file() + " · " + rows.get(index).location()))
           .append(" (행 ID " + index + ")");
-    Files.createDirectory(dir);
     write(
         dir.resolve("candidates.json"),
         JSON.writerWithDefaultPrettyPrinter().writeValueAsString(filtered));
-    write(
-        dir.resolve("snippets.json"),
-        JSON.writerWithDefaultPrettyPrinter().writeValueAsString(snippets));
-    String warning = "";
-    try {
-      if (!filtered.isEmpty())
-        write(
-            dir.resolve("draft.ttl"),
-            ENGINE
-                .merge(
-                    "", base(namespace), filtered.stream().map(c -> c.select(true)).toList(), false)
-                .ttl());
-    } catch (IllegalArgumentException ex) {
-      warning = ex.getMessage();
-      md.append("\n\n초안 생성 보류 · " + safe(warning));
-    }
+    if (kg != null)
+      write(dir.resolve("kg.json"), JSON.writerWithDefaultPrettyPrinter().writeValueAsString(kg));
+    write(dir.resolve("draft.ttl"), draft.ttl());
     write(dir.resolve("review.md"), md.toString());
-    json(
-        Map.of(
-            "candidates",
-            i,
-            "missed",
-            review.missed().size(),
-            "review",
-            dir.resolve("review.md").toString(),
-            "warning",
-            warning));
+    write(
+        dir.resolve("model.json"),
+        JSON.writeValueAsString(Map.of("base", base(namespace), "source", source)));
+    return Map.of(
+        "candidates",
+        i,
+        "missed",
+        review.missed().size(),
+        "review",
+        dir.resolve("review.md").toString());
+  }
+
+  @Command(name = "kg-export", description = "프로젝트 KG와 연결한 온톨로지를 Turtle로 내보내기")
+  void kgExport(@Parameters(index = "0") Path folder, @Parameters(index = "1") Path output)
+      throws Exception {
+    try (var index = new KgIndex(folder)) {
+      json(index.export(output));
+    }
+  }
+
+  @Command(name = "kg-import", description = "AI 온톨로지에 대용량 프로젝트 KG 연결")
+  void kgImport(@Parameters(index = "0") Path folder, @Parameters(index = "1") Path file)
+      throws Exception {
+    var draft = Draft.load(folder, null);
+    var schema = draft.build(draft.original().stream().map(v -> v.select(true)).toList());
+    try (var in = Files.newInputStream(file)) {
+      json(
+          KgIndex.load(
+              folder, in, draft.base(), schema.ttl(), file.getFileName().toString(), null));
+    }
   }
 
   @Command(name = "export", description = "검토표 또는 승인 번호로 TTL 생성", mixinStandardHelpOptions = true)
@@ -178,11 +336,11 @@ public final class Main implements Runnable {
       @Parameters(index = "0") Path dir,
       @Parameters(index = "1") Path output,
       @Parameters(index = "2", defaultValue = "checked") String selection,
-      @Parameters(index = "3", arity = "0..1") Path existing,
       @Option(names = "--base") String namespace,
       @Option(names = "--edited") Path edited)
       throws Exception {
-    var facts = candidates(edited == null ? dir.resolve("candidates.json") : edited);
+    var draft = Draft.load(dir, namespace);
+    var facts = edited == null ? draft.original() : candidates(edited);
     Set<String> keys = new HashSet<>();
     if (selection.equals("checked")) {
       var match =
@@ -193,13 +351,9 @@ public final class Main implements Runnable {
     int approved = keys.size();
     var selected = new ArrayList<Candidate>();
     for (int i = 0; i < facts.size(); i++)
-      if (keys.remove("C" + (i + 1))) selected.add(facts.get(i).select(true));
+      selected.add(facts.get(i).select(keys.remove("C" + (i + 1))));
     if (!keys.isEmpty() || approved == 0) throw new IllegalArgumentException("승인할 후보 번호를 확인하세요.");
-    Merge m =
-        ENGINE.merge(
-            existing == null ? "" : Files.readString(existing), base(namespace), selected, false);
-    if (!m.impact().isEmpty())
-      throw new IllegalArgumentException("기존 속성에 전역 제약이 추가됩니다. 이름을 구분하세요. " + m.impact());
+    Merge m = draft.build(selected);
     write(output, m.ttl());
     json(Map.of("approved", approved, "added", m.added(), "output", output.toString()));
   }
@@ -226,13 +380,16 @@ public final class Main implements Runnable {
     System.out.println(ENGINE.select(Files.readString(model), query));
   }
 
-  @Command(name = "ui", description = "루프백에 편집 UI 제공", mixinStandardHelpOptions = true)
+  @Command(name = "ui", description = "Ontology Studio 데스크톱 패널 실행", mixinStandardHelpOptions = true)
   void ui(
       @Option(names = "--port", defaultValue = "8080") int port,
       @Option(names = "--review") Path review,
       @Option(names = "--model") Path model,
+      @Option(names = "--conversation", description = "현재 Codex 대화로 생성 요청 전달") boolean conversation,
+      @Option(names = "--preview-host", description = "Codex 비공개 HTTP 미리보기의 정확한 호스트")
+          String previewHost,
       @Option(names = "--base") String namespace)
       throws Exception {
-    new Editor().start(port, review, model, base(namespace));
+    new Editor(conversation, previewHost).start(port, review, model, namespace);
   }
 }

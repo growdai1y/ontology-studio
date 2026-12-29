@@ -63,7 +63,7 @@ function read(name) {
   return fs.readFileSync(path.join(dir, name), "utf8");
 }
 function writeReview(records, ai = []) {
-  const result = extract(records, ai);
+  const result = extract(records, ai, true);
   const facts = result.facts;
   const locations = records
     .map((v, row) => ({
@@ -73,6 +73,17 @@ function writeReview(records, ai = []) {
       text: result.snippets[row],
     }))
     .filter((v) => v.text);
+  save("snippets.json", enc(locations));
+  if (!ai.length) {
+    console.log(
+      enc({
+        snippets: locations.length,
+        input: path.join(dir, "snippets.json"),
+      }),
+    );
+    return;
+  }
+  if (!facts.length) throw Error("원문 대조를 통과한 AI 후보가 없습니다.");
   const unmatched = records
     .map((v, row) => ({ ...v, row }))
     .filter((v) => result.missed.includes(records[v.row]));
@@ -145,7 +156,6 @@ function writeReview(records, ai = []) {
       })),
     ),
   );
-  save("snippets.json", enc(locations));
   const draft = generate(
     facts.map((v) => ({ ...v, selected: true })),
     [],
@@ -169,7 +179,7 @@ function writeReview(records, ai = []) {
 function main() {
   if (!dir)
     throw Error(
-      "prepare <새 폴더> <파일...> 또는 export <검토 폴더> <새 TTL> [C1,C2] [기존 TTL]",
+      "prepare <새 폴더> <파일...> 또는 export <검토 폴더> <새 TTL> [C1,C2]",
     );
   if (cmd === "prepare") {
     let files = args,
@@ -199,6 +209,14 @@ function main() {
   } else if (cmd === "export") {
     const [output, selection, existing] = args;
     const facts = JSON.parse(read("candidates.json"));
+    if (
+      existing ||
+      !fs.existsSync(path.join(dir, "draft.ttl")) ||
+      facts.some(
+        (v) => !v.evidence?.length || v.evidence.some((e) => e.origin !== "AI"),
+      )
+    )
+      throw Error("AI 초안의 검토 항목만 내보낼 수 있습니다.");
     const picked =
       selection && selection !== "checked"
         ? selection.split(",")
@@ -213,17 +231,12 @@ function main() {
       )
     )
       throw Error("승인한 후보 번호를 확인하세요.");
-    const input = existing
-      ? new Parser({ format: "text/turtle" }).parse(
-          fs.readFileSync(existing, "utf8"),
-        )
-      : [];
     const base = process.env.ONTO_BASE_IRI || root;
     if (!/^https?:\/\/[^\s<>"{}|^\\]+[#/]$/.test(base))
       throw Error("기본 IRI 오류");
     const model = generate(
       facts.map((v, i) => ({ ...v, selected: ids.has("C" + (i + 1)) })),
-      input,
+      [],
       base,
       false,
     );

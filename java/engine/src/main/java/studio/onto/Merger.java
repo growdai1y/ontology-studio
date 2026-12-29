@@ -139,7 +139,11 @@ final class Merger {
                     e.location(),
                     e.origin(),
                     v.kind(),
-                    String.join(" → ", clean(v.subject()), clean(v.name()), clean(v.object())));
+                    String.join(
+                        " → ",
+                        List.of(clean(v.subject()), clean(v.name()), clean(v.object())).stream()
+                            .filter(t -> !t.isBlank())
+                            .toList()));
             if (quote && e.line() != null) line += " · 원문 " + e.line();
             m.add(id, source, line);
           }

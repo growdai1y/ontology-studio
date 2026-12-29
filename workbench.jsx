@@ -94,14 +94,14 @@ function Grid({ columns, rows, render }) {
     </div>
   );
 }
-function Fuseki({ load, text }) {
+function Fuseki({ text }) {
   const [url, U] = useState("http://localhost:3030/knowledge"),
     [graph, G] = useState("https://example.org/graph/ontology"),
     [msg, message] = useState(""),
     [busy, B] = useState(false);
   const abort = useRef();
   useEffect(() => () => abort.current?.abort(), []);
-  async function sync(write) {
+  async function sync() {
     try {
       let endpoint = new URL(url.trim());
       if (
@@ -118,7 +118,6 @@ function Fuseki({ load, text }) {
       endpoint.pathname = endpoint.pathname.replace(/\/+$/, "") + "/data";
       endpoint.searchParams.set("graph", graph);
       if (
-        write &&
         !confirm(
           "서버 " +
             endpoint.origin +
@@ -133,11 +132,9 @@ function Fuseki({ load, text }) {
       B(true);
       abort.current = new AbortController();
       let response = await fetch(endpoint, {
-        method: write ? "PUT" : "GET",
-        headers: write
-          ? { "Content-Type": "text/turtle" }
-          : { Accept: "text/turtle" },
-        body: write ? text : undefined,
+        method: "PUT",
+        headers: { "Content-Type": "text/turtle" },
+        body: text,
         redirect: "error",
         signal: AbortSignal.any([
           abort.current.signal,
@@ -153,14 +150,7 @@ function Fuseki({ load, text }) {
               ? "데이터셋 또는 그래프가 없습니다."
               : "주소와 접근 권한을 확인하세요."),
         );
-      if (write) message("명명 그래프 저장 완료 · HTTP " + response.status);
-      else {
-        let data = await response.text();
-        if (!abort.current.signal.aborted) {
-          message("응답 수신 완료");
-          await load(new File([data], "Fuseki.ttl"));
-        }
-      }
+      message("명명 그래프 저장 완료 · HTTP " + response.status);
     } catch (e) {
       message(
         "요청 실패 · " +
@@ -194,15 +184,11 @@ function Fuseki({ load, text }) {
         />
       </label>
       <p>
-        불러오기는 현재 편집 내용을 교체합니다. 저장은 선택한 서버 그래프 전체를
-        덮어씁니다. 추론 결과는 전송하지 않습니다.
+        저장은 선택한 서버 그래프 전체를 덮어씁니다. 추론 결과는 전송하지
+        않습니다.
       </p>
       <div className="bar">
-        <button className="outline" disabled={busy} onClick={() => sync(false)}>
-          <Download />
-          서버에서 불러오기
-        </button>
-        <button className="primary" disabled={busy} onClick={() => sync(true)}>
+        <button className="primary" disabled={busy} onClick={sync}>
           <Upload />
           서버에 저장
         </button>
@@ -242,7 +228,6 @@ export function Workbench({
   mode,
   text,
   name,
-  load,
   base,
   go,
   query,
@@ -325,7 +310,7 @@ export function Workbench({
   if (mode === "Fuseki")
     return (
       <div className="workspace">
-        <Fuseki load={load} text={text} />
+        <Fuseki text={text} />
       </div>
     );
   return (
@@ -339,13 +324,6 @@ export function Workbench({
                 온톨로지 추론
               </h2>
               <div className="grow" />
-              <button
-                className="outline"
-                disabled={busy}
-                onClick={() => load(new File([DEMO_TTL], "hermit.ttl"))}
-              >
-                추론 예제 열기
-              </button>
               {picker}
               <button className="outline" onClick={run} disabled={busy}>
                 <RefreshCw />
