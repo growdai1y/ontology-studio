@@ -1,0 +1,28 @@
+{
+  "name": "ontology",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test.cjs",
+    "build": "node build.cjs",
+    "start": "node serve.cjs",
+    "compile": "node backend/compile.cjs",
+    "dependencies": "mvn -f backend/pom.xml org.apache.maven.plugins:maven-dependency-plugin:3.8.1:copy-dependencies -DoutputDirectory=lib && node backend/jena.cjs && node backend/pdfbox.cjs",
+    "skill": "node build-skill.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "lucide-react": "^1.96.0",
+    "n3": "^2.13.12",
+    "oxigraph": "^0.5.14",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

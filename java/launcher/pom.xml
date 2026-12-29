@@ -1,0 +1,12 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion>
+ <parent><groupId>studio.onto</groupId><artifactId>ontology-parent</artifactId><version>1.0.0</version></parent><artifactId>ontology-launcher</artifactId>
+ <dependencies>
+  <dependency><groupId>studio.onto</groupId><artifactId>ontology-engine</artifactId><version>1.0.0</version></dependency>
+  <dependency><groupId>info.picocli</groupId><artifactId>picocli</artifactId><version>4.7.7</version></dependency>
+  <dependency><groupId>org.slf4j</groupId><artifactId>slf4j-nop</artifactId><version>2.0.17</version></dependency>
+ </dependencies>
+ <build><finalName>ontology</finalName><plugins>
+ <plugin><groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId><version>3.4.5</version>
+ <configuration><mainClass>studio.onto.cli.Main</mainClass></configuration>
+ <executions><execution><goals><goal>repackage</goal></goals></execution></executions>
+ </plugin></plugins></build></project>

@@ -1,0 +1,109 @@
+{
+  "ok": true,
+  "value": {
+    "result": {
+      "client": {
+        "command": "/tmp/rea-tools/next/vineflower",
+        "command_source": "environment",
+        "version": "1.11.1"
+      },
+      "target": {
+        "path": "/tmp/rea-tools/next/frames.jar",
+        "sha256": "1fb2e5b572210358da0e9d6eca8cc7f9392f204deead9d122201ac14e1cf1348",
+        "bytes": 8265
+      },
+      "dependencies": [],
+      "class_prefix": null,
+      "sources": [
+        {
+          "path": "/tmp/rea-tools/next/output/sources/org/protege/editor/owl/ui/frame/InferredAxiomsFrame.java",
+          "sha256": "ec61a32c820eb90355844f16a9a7f92c05c03ea65090f3c98ede2354abdcf373",
+          "bytes": 419,
+          "relative_path": "sources/org/protege/editor/owl/ui/frame/InferredAxiomsFrame.java"
+        },
+        {
+          "path": "/tmp/rea-tools/next/output/sources/org/protege/editor/owl/ui/frame/InferredAxiomsFrameSection.java",
+          "sha256": "b7329817a4e7298d32f3081683c8fbf2984456f11bed2b6a4832136a791cc43c",
+          "bytes": 3864,
+          "relative_path": "sources/org/protege/editor/owl/ui/frame/InferredAxiomsFrameSection.java"
+        },
+        {
+          "path": "/tmp/rea-tools/next/output/sources/org/protege/editor/owl/ui/view/cls/InferredOWLClassHierarchyViewComponent.java",
+          "sha256": "46ebb98c7cc59338247160683e9ac024072f0b87ea5eb34db02ee7b99b4f6fa7",
+          "bytes": 1435,
+          "relative_path": "sources/org/protege/editor/owl/ui/view/cls/InferredOWLClassHierarchyViewComponent.java"
+        },
+        {
+          "path": "/tmp/rea-tools/next/output/sources/org/protege/editor/owl/ui/view/cls/InferredSuperClassHierarchyViewComponent.java",
+          "sha256": "9e0bed251ce3d023e98d7e62be0a2955ef2b72b1d7c660f2df1db09c7368a543",
+          "bytes": 1616,
+          "relative_path": "sources/org/protege/editor/owl/ui/view/cls/InferredSuperClassHierarchyViewComponent.java"
+        }
+      ],
+      "manifest": {
+        "path": "/tmp/rea-tools/next/output/manifest.json",
+        "sha256": "0cca82a560e8e2299562024a0b2d50d733b4d165625ccbdd1c56b5c6cca54912",
+        "bytes": 2627
+      },
+      "diagnostics": {
+        "stdout": "",
+        "stderr": "",
+        "exit_code": 0,
+        "truncated": false
+      },
+      "source_inventory_complete": true,
+      "source_confidence": "inferred",
+      "compilation_status": "not_attempted",
+      "runtime_equivalence": "unknown",
+      "limitations": [
+        "The Java view is inferred from JVM bytecode. Original source text, names, comments and build configuration may be missing.",
+        "The source inventory covers emitted .java files only. Exit status and file count do not establish complete class or method reconstruction; review diagnostics and source-level decompiler failure comments.",
+        "Generated sources were not compiled or executed. Runtime equivalence is unknown; no target bytecode is executed by REA.",
+        "Dependency resolution uses the explicitly selected classpath and the local decompiler runtime. Missing dependencies can limit reconstruction."
+      ]
+    },
+    "rawResult": null,
+    "provider": {
+      "id": "vineflower",
+      "name": "Vineflower",
+      "version": "1.11.1"
+    },
+    "limitations": [
+      "The Java view is inferred from JVM bytecode. Original source text, names, comments and build configuration may be missing.",
+      "The source inventory covers emitted .java files only. Exit status and file count do not establish complete class or method reconstruction; review diagnostics and source-level decompiler failure comments.",
+      "Generated sources were not compiled or executed. Runtime equivalence is unknown; no target bytecode is executed by REA.",
+      "Dependency resolution uses the explicitly selected classpath and the local decompiler runtime. Missing dependencies can limit reconstruction."
+    ],
+    "locations": [
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/next/frames.jar"
+      },
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/next/output/sources/org/protege/editor/owl/ui/frame/InferredAxiomsFrame.java"
+      },
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/next/output/sources/org/protege/editor/owl/ui/frame/InferredAxiomsFrameSection.java"
+      },
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/next/output/sources/org/protege/editor/owl/ui/view/cls/InferredOWLClassHierarchyViewComponent.java"
+      },
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/next/output/sources/org/protege/editor/owl/ui/view/cls/InferredSuperClassHierarchyViewComponent.java"
+      },
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/next/output/manifest.json"
+      }
+    ],
+    "subject": {
+      "path": "/tmp/rea-tools/next/frames.jar",
+      "sha256": "1fb2e5b572210358da0e9d6eca8cc7f9392f204deead9d122201ac14e1cf1348",
+      "format": "zip"
+    }
+  }
+}

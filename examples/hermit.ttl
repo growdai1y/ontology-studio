@@ -1,0 +1,19 @@
+@prefix : <https://example.org/shop#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+:Customer a owl:Class ; rdfs:label "고객"@ko ; owl:disjointWith :Product .
+:Product a owl:Class ; rdfs:label "상품"@ko .
+:Invalid a owl:Class ; rdfs:label "고객이면서 상품인 항목"@ko ; rdfs:subClassOf :Customer, :Product .
+:amount a owl:DatatypeProperty ; rdfs:label "구매금액"@ko ; rdfs:domain :Customer ; rdfs:range xsd:integer .
+:VIP a owl:Class ; rdfs:label "우수고객"@ko ;
+ owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :Customer
+ [ a owl:Restriction ; owl:onProperty :amount ;
+   owl:someValuesFrom [ a rdfs:Datatype ; owl:onDatatype xsd:integer ;
+    owl:withRestrictions ( [ xsd:minInclusive 10000000 ] ) ] ] ) ] .
+:Hong a owl:NamedIndividual, :Customer ; rdfs:label "홍길동"@ko ; :amount 15000000 .
+:Kim a owl:NamedIndividual, :Customer ; rdfs:label "김민지"@ko ; :amount 9999999 .
+:dependsOn a owl:ObjectProperty, owl:TransitiveProperty ; rdfs:label "의존"@ko .
+:order a owl:NamedIndividual ; rdfs:label "주문 서비스"@ko ; :dependsOn :payment .
+:payment a owl:NamedIndividual ; rdfs:label "결제 서비스"@ko ; :dependsOn :auth .
+:auth a owl:NamedIndividual ; rdfs:label "인증 서비스"@ko .

@@ -1,0 +1,179 @@
+{
+  "ok": true,
+  "value": {
+    "result": {
+      "client": {
+        "command": "/tmp/rea-tools/vineflower",
+        "command_source": "environment",
+        "version": "1.11.1"
+      },
+      "target": {
+        "path": "/tmp/rea-tools/frames.jar",
+        "sha256": "0d3d47166fadf72534b2fdd7100e2b1f41eaf899e17a677f366b66a2df042300",
+        "bytes": 12431
+      },
+      "dependencies": [],
+      "class_prefix": null,
+      "sources": [
+        {
+          "path": "/tmp/rea-tools/output/sources/org/protege/editor/owl/ui/action/CreateInstanceOfSelectedClassAction.java",
+          "sha256": "672c27ec33b572fef8121e6bf621589bed18f76489ab7dba5bdf04cddeba68be",
+          "bytes": 872,
+          "relative_path": "sources/org/protege/editor/owl/ui/action/CreateInstanceOfSelectedClassAction.java"
+        },
+        {
+          "path": "/tmp/rea-tools/output/sources/org/protege/editor/owl/ui/frame/annotationproperty/OWLAnnotationPropertyDescriptionFrame.java",
+          "sha256": "cca416d3f94ccbc2dd72c173c857182fe11eba2ef2482d7786dfacefc587535b",
+          "bytes": 736,
+          "relative_path": "sources/org/protege/editor/owl/ui/frame/annotationproperty/OWLAnnotationPropertyDescriptionFrame.java"
+        },
+        {
+          "path": "/tmp/rea-tools/output/sources/org/protege/editor/owl/ui/frame/cls/OWLClassDescriptionFrame.java",
+          "sha256": "aa3dee074738bf3e280cd15d61c27f749b881310109efd273370a19f0344282c",
+          "bytes": 1027,
+          "relative_path": "sources/org/protege/editor/owl/ui/frame/cls/OWLClassDescriptionFrame.java"
+        },
+        {
+          "path": "/tmp/rea-tools/output/sources/org/protege/editor/owl/ui/frame/dataproperty/OWLDataPropertyDescriptionFrame.java",
+          "sha256": "37e3cbcc38d36a43020187c32d49b91c126781fe84e363d7b0fca74aa239e410",
+          "bytes": 880,
+          "relative_path": "sources/org/protege/editor/owl/ui/frame/dataproperty/OWLDataPropertyDescriptionFrame.java"
+        },
+        {
+          "path": "/tmp/rea-tools/output/sources/org/protege/editor/owl/ui/frame/dataproperty/OWLDataPropertyDomainsAndRangesFrame.java",
+          "sha256": "2d7b4064dc24a1610884874085b686c7589b8c8426564d3abc3be38825bb1e50",
+          "bytes": 619,
+          "relative_path": "sources/org/protege/editor/owl/ui/frame/dataproperty/OWLDataPropertyDomainsAndRangesFrame.java"
+        },
+        {
+          "path": "/tmp/rea-tools/output/sources/org/protege/editor/owl/ui/frame/datatype/OWLDatatypeDescriptionFrame.java",
+          "sha256": "23e0bcc256e2e5e5f5be1fa78edcf6f61f777fcfc78026aa9e5b5b68409abd4d",
+          "bytes": 508,
+          "relative_path": "sources/org/protege/editor/owl/ui/frame/datatype/OWLDatatypeDescriptionFrame.java"
+        },
+        {
+          "path": "/tmp/rea-tools/output/sources/org/protege/editor/owl/ui/frame/individual/OWLIndividualFrame.java",
+          "sha256": "bd4dacd24efcfb3b78622dfea809f0f645144e77ce232cf9f6eeba1c2a03376b",
+          "bytes": 669,
+          "relative_path": "sources/org/protege/editor/owl/ui/frame/individual/OWLIndividualFrame.java"
+        },
+        {
+          "path": "/tmp/rea-tools/output/sources/org/protege/editor/owl/ui/frame/individual/OWLIndividualPropertyAssertionsFrame.java",
+          "sha256": "8e698051b3ef3bb16a449643791feee6c25e6ca88a1e74744fe9ca5484b63f7c",
+          "bytes": 833,
+          "relative_path": "sources/org/protege/editor/owl/ui/frame/individual/OWLIndividualPropertyAssertionsFrame.java"
+        },
+        {
+          "path": "/tmp/rea-tools/output/sources/org/protege/editor/owl/ui/frame/objectproperty/OWLObjectPropertyDescriptionFrame.java",
+          "sha256": "4d6242fabd2a5a16842d0d345887bb857faf39a3e8326414134bbd3c91f785a2",
+          "bytes": 1052,
+          "relative_path": "sources/org/protege/editor/owl/ui/frame/objectproperty/OWLObjectPropertyDescriptionFrame.java"
+        },
+        {
+          "path": "/tmp/rea-tools/output/sources/org/protege/editor/owl/ui/frame/objectproperty/OWLObjectPropertyDomainsAndRangesFrame.java",
+          "sha256": "55d435768d20d7a33ebb7c632177e384de190f41b26c4e89f319db9591a4ea6a",
+          "bytes": 633,
+          "relative_path": "sources/org/protege/editor/owl/ui/frame/objectproperty/OWLObjectPropertyDomainsAndRangesFrame.java"
+        },
+        {
+          "path": "/tmp/rea-tools/output/sources/org/protege/editor/owl/ui/frame/ontology/OWLOntologyFrame.java",
+          "sha256": "e80e9a05add6208a1390c4ed5012ee237b3cf7bb888e2879f117c4f847dac028",
+          "bytes": 537,
+          "relative_path": "sources/org/protege/editor/owl/ui/frame/ontology/OWLOntologyFrame.java"
+        }
+      ],
+      "manifest": {
+        "path": "/tmp/rea-tools/output/manifest.json",
+        "sha256": "ae616d7be56ca425575c2657e412ea5858583fb46c58fbc30d0a32f247ba8ae3",
+        "bytes": 5152
+      },
+      "diagnostics": {
+        "stdout": "",
+        "stderr": "",
+        "exit_code": 0,
+        "truncated": false
+      },
+      "source_inventory_complete": true,
+      "source_confidence": "inferred",
+      "compilation_status": "not_attempted",
+      "runtime_equivalence": "unknown",
+      "limitations": [
+        "The Java view is inferred from JVM bytecode. Original source text, names, comments and build configuration may be missing.",
+        "The source inventory covers emitted .java files only. Exit status and file count do not establish complete class or method reconstruction; review diagnostics and source-level decompiler failure comments.",
+        "Generated sources were not compiled or executed. Runtime equivalence is unknown; no target bytecode is executed by REA.",
+        "Dependency resolution uses the explicitly selected classpath and the local decompiler runtime. Missing dependencies can limit reconstruction."
+      ]
+    },
+    "rawResult": null,
+    "provider": {
+      "id": "vineflower",
+      "name": "Vineflower",
+      "version": "1.11.1"
+    },
+    "limitations": [
+      "The Java view is inferred from JVM bytecode. Original source text, names, comments and build configuration may be missing.",
+      "The source inventory covers emitted .java files only. Exit status and file count do not establish complete class or method reconstruction; review diagnostics and source-level decompiler failure comments.",
+      "Generated sources were not compiled or executed. Runtime equivalence is unknown; no target bytecode is executed by REA.",
+      "Dependency resolution uses the explicitly selected classpath and the local decompiler runtime. Missing dependencies can limit reconstruction."
+    ],
+    "locations": [
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/frames.jar"
+      },
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/output/sources/org/protege/editor/owl/ui/action/CreateInstanceOfSelectedClassAction.java"
+      },
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/output/sources/org/protege/editor/owl/ui/frame/annotationproperty/OWLAnnotationPropertyDescriptionFrame.java"
+      },
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/output/sources/org/protege/editor/owl/ui/frame/cls/OWLClassDescriptionFrame.java"
+      },
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/output/sources/org/protege/editor/owl/ui/frame/dataproperty/OWLDataPropertyDescriptionFrame.java"
+      },
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/output/sources/org/protege/editor/owl/ui/frame/dataproperty/OWLDataPropertyDomainsAndRangesFrame.java"
+      },
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/output/sources/org/protege/editor/owl/ui/frame/datatype/OWLDatatypeDescriptionFrame.java"
+      },
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/output/sources/org/protege/editor/owl/ui/frame/individual/OWLIndividualFrame.java"
+      },
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/output/sources/org/protege/editor/owl/ui/frame/individual/OWLIndividualPropertyAssertionsFrame.java"
+      },
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/output/sources/org/protege/editor/owl/ui/frame/objectproperty/OWLObjectPropertyDescriptionFrame.java"
+      },
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/output/sources/org/protege/editor/owl/ui/frame/objectproperty/OWLObjectPropertyDomainsAndRangesFrame.java"
+      },
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/output/sources/org/protege/editor/owl/ui/frame/ontology/OWLOntologyFrame.java"
+      },
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/output/manifest.json"
+      }
+    ],
+    "subject": {
+      "path": "/tmp/rea-tools/frames.jar",
+      "sha256": "0d3d47166fadf72534b2fdd7100e2b1f41eaf899e17a677f366b66a2df042300",
+      "format": "zip"
+    }
+  }
+}

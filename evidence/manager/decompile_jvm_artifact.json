@@ -1,0 +1,119 @@
+{
+  "ok": true,
+  "value": {
+    "result": {
+      "client": {
+        "command": "/tmp/rea-tools/manager/vineflower",
+        "command_source": "environment",
+        "version": "1.11.1"
+      },
+      "target": {
+        "path": "/tmp/rea-tools/manager/frames.jar",
+        "sha256": "317bf1164204f570cb19ca2aef5388c68f344074ef994056b36bed65bb9197a8",
+        "bytes": 14261
+      },
+      "dependencies": [],
+      "class_prefix": null,
+      "sources": [
+        {
+          "path": "/tmp/rea-tools/manager/output/sources/org/protege/editor/owl/model/inference/OWLReasonerManager.java",
+          "sha256": "f9ede692d9ae47eb83b9e3e5804e5390f900fc9f699c1883ed373607dbff75ce",
+          "bytes": 1141,
+          "relative_path": "sources/org/protege/editor/owl/model/inference/OWLReasonerManager.java"
+        },
+        {
+          "path": "/tmp/rea-tools/manager/output/sources/org/protege/editor/owl/model/inference/OWLReasonerManagerImpl.java",
+          "sha256": "471b3932c585c9cedff70e85a5d60108aa3597408cd8e09560a3fb906347c8c7",
+          "bytes": 10987,
+          "relative_path": "sources/org/protege/editor/owl/model/inference/OWLReasonerManagerImpl.java"
+        },
+        {
+          "path": "/tmp/rea-tools/manager/output/sources/org/protege/editor/owl/model/inference/OWLReasonerManagerImpl$1.java",
+          "sha256": "33b697fa2f4a49d96de30fd8166e4e27c7132f75c60a0b0b16e4476613eb1cbf",
+          "bytes": 2168,
+          "relative_path": "sources/org/protege/editor/owl/model/inference/OWLReasonerManagerImpl$1.java"
+        },
+        {
+          "path": "/tmp/rea-tools/manager/output/sources/org/protege/editor/owl/model/inference/OWLReasonerManagerImpl$1$1.java",
+          "sha256": "71143b935841bffc215de69aabf7b42a6da4ab87637400561a4d94be5a0837a0",
+          "bytes": 494,
+          "relative_path": "sources/org/protege/editor/owl/model/inference/OWLReasonerManagerImpl$1$1.java"
+        },
+        {
+          "path": "/tmp/rea-tools/manager/output/sources/org/protege/editor/owl/model/inference/OWLReasonerManagerImpl$ClassificationRunner.java",
+          "sha256": "ab0a99ac501b29a7c8453718698577535e987d9ff45d3c403ad02710ef7cef23",
+          "bytes": 5338,
+          "relative_path": "sources/org/protege/editor/owl/model/inference/OWLReasonerManagerImpl$ClassificationRunner.java"
+        }
+      ],
+      "manifest": {
+        "path": "/tmp/rea-tools/manager/output/manifest.json",
+        "sha256": "9d75b7166150c0e8e09b35922cc889ac96b548cb9e97205393b8b5b93dc87d6e",
+        "bytes": 3273
+      },
+      "diagnostics": {
+        "stdout": "WARN:  Inconsistent generic signature in method <init> (Lorg/protege/editor/owl/model/inference/OWLReasonerManagerImpl;Lorg/semanticweb/owlapi/model/OWLOntology;Ljava/util/Set;)V in org/protege/editor/owl/model/inference/OWLReasonerManagerImpl$ClassificationRunner\n",
+        "stderr": "",
+        "exit_code": 0,
+        "truncated": false
+      },
+      "source_inventory_complete": true,
+      "source_confidence": "inferred",
+      "compilation_status": "not_attempted",
+      "runtime_equivalence": "unknown",
+      "limitations": [
+        "The Java view is inferred from JVM bytecode. Original source text, names, comments and build configuration may be missing.",
+        "The source inventory covers emitted .java files only. Exit status and file count do not establish complete class or method reconstruction; review diagnostics and source-level decompiler failure comments.",
+        "Generated sources were not compiled or executed. Runtime equivalence is unknown; no target bytecode is executed by REA.",
+        "Dependency resolution uses the explicitly selected classpath and the local decompiler runtime. Missing dependencies can limit reconstruction."
+      ]
+    },
+    "rawResult": null,
+    "provider": {
+      "id": "vineflower",
+      "name": "Vineflower",
+      "version": "1.11.1"
+    },
+    "limitations": [
+      "The Java view is inferred from JVM bytecode. Original source text, names, comments and build configuration may be missing.",
+      "The source inventory covers emitted .java files only. Exit status and file count do not establish complete class or method reconstruction; review diagnostics and source-level decompiler failure comments.",
+      "Generated sources were not compiled or executed. Runtime equivalence is unknown; no target bytecode is executed by REA.",
+      "Dependency resolution uses the explicitly selected classpath and the local decompiler runtime. Missing dependencies can limit reconstruction."
+    ],
+    "locations": [
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/manager/frames.jar"
+      },
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/manager/output/sources/org/protege/editor/owl/model/inference/OWLReasonerManager.java"
+      },
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/manager/output/sources/org/protege/editor/owl/model/inference/OWLReasonerManagerImpl.java"
+      },
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/manager/output/sources/org/protege/editor/owl/model/inference/OWLReasonerManagerImpl$1.java"
+      },
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/manager/output/sources/org/protege/editor/owl/model/inference/OWLReasonerManagerImpl$1$1.java"
+      },
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/manager/output/sources/org/protege/editor/owl/model/inference/OWLReasonerManagerImpl$ClassificationRunner.java"
+      },
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/manager/output/manifest.json"
+      }
+    ],
+    "subject": {
+      "path": "/tmp/rea-tools/manager/frames.jar",
+      "sha256": "317bf1164204f570cb19ca2aef5388c68f344074ef994056b36bed65bb9197a8",
+      "format": "zip"
+    }
+  }
+}

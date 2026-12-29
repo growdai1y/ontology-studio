@@ -1,0 +1,19 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <https://example.org/shop#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:OrderShape a sh:NodeShape ;
+  sh:targetClass ex:Order ;
+  sh:property [
+    sh:path ex:amount ;
+    sh:minCount 1 ;
+    sh:datatype xsd:decimal ;
+    sh:minExclusive 0 ;
+    sh:message "주문 금액은 0보다 큰 decimal 값이어야 합니다."@ko
+  ] ;
+  sh:property [
+    sh:path ex:contains ;
+    sh:minCount 1 ;
+    sh:class ex:Product ;
+    sh:message "주문에 상품을 한 개 이상 연결하세요."@ko
+  ] .

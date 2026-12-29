@@ -1,0 +1,8 @@
+@prefix : <https://example.org/test#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+:Customer a owl:Class ; rdfs:label "고객"@ko ; owl:disjointWith :Product .
+:Product a owl:Class ; rdfs:label "상품"@ko .
+:Member a owl:Class ; rdfs:label "회원"@ko ; rdfs:subClassOf :Customer .
+:VIP a owl:Class ; rdfs:label "VIP"@ko ; rdfs:subClassOf :Member .
+:demo a owl:NamedIndividual, :VIP, :Product ; rdfs:label "충돌 예제"@ko .

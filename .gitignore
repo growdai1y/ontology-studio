@@ -1,0 +1,14 @@
+node_modules/
+index.html
+backend/lib/
+backend/*.class
+release/
+backend/runtime.cjs
+backend/jena.jar
+backend/target/
+backend/pdfbox.jar
+.agents/skills/ontology/lib/
+.agents/skills/ontology/Documents.class
+.agents/skills/ontology/ontology.cjs
+java/**/target/
+.agents/skills/ontology/runtime/

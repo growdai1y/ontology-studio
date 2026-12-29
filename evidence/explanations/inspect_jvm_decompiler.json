@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "value": {
+    "result": {
+      "client": {
+        "command": "/tmp/rea-tools/explanations/vineflower",
+        "command_source": "environment",
+        "version": "1.11.1"
+      }
+    },
+    "rawResult": null,
+    "provider": {
+      "id": "vineflower",
+      "name": "Vineflower",
+      "version": "1.11.1"
+    },
+    "limitations": [],
+    "locations": []
+  }
+}

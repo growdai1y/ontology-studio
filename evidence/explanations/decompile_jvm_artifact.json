@@ -1,0 +1,129 @@
+{
+  "ok": true,
+  "value": {
+    "result": {
+      "client": {
+        "command": "/tmp/rea-tools/explanations/vineflower",
+        "command_source": "environment",
+        "version": "1.11.1"
+      },
+      "target": {
+        "path": "/tmp/rea-tools/explanations/frames.jar",
+        "sha256": "98869daa9cbca82cee361207523dd109d697eb4c8033d727f69a22bcb4bf9c36",
+        "bytes": 11278
+      },
+      "dependencies": [],
+      "class_prefix": null,
+      "sources": [
+        {
+          "path": "/tmp/rea-tools/explanations/output/sources/org/protege/editor/owl/ui/explanation/ExplanationManager.java",
+          "sha256": "f1474a4df83fa65b20435b5ae2ca405dc2fdcfc48837b8a185e5dfc98e3ee6f0",
+          "bytes": 4994,
+          "relative_path": "sources/org/protege/editor/owl/ui/explanation/ExplanationManager.java"
+        },
+        {
+          "path": "/tmp/rea-tools/explanations/output/sources/org/protege/editor/owl/ui/explanation/ExplanationManager$1.java",
+          "sha256": "3e3b5a7586a1f7d06415e8da8bc526c7a31951b92f03d23a67ef6fe2ca01ca35",
+          "bytes": 568,
+          "relative_path": "sources/org/protege/editor/owl/ui/explanation/ExplanationManager$1.java"
+        },
+        {
+          "path": "/tmp/rea-tools/explanations/output/sources/org/protege/editor/owl/ui/explanation/ExplanationManager$2.java",
+          "sha256": "32dcb983cc38e90ff45a8d9378bb9271e3fa13bf6fe8e0a0868f01876b85e368",
+          "bytes": 582,
+          "relative_path": "sources/org/protege/editor/owl/ui/explanation/ExplanationManager$2.java"
+        },
+        {
+          "path": "/tmp/rea-tools/explanations/output/sources/org/protege/editor/owl/ui/ontology/imports/missing/MissingImportWizard.java",
+          "sha256": "27312cdf0a88af07de55ad6f0156a05a68b085902d2aaac209fe832f5d0a2864",
+          "bytes": 852,
+          "relative_path": "sources/org/protege/editor/owl/ui/ontology/imports/missing/MissingImportWizard.java"
+        },
+        {
+          "path": "/tmp/rea-tools/explanations/output/sources/org/protege/editor/owl/ui/ontology/imports/wizard/GetImportsVisitor.java",
+          "sha256": "67f02bc289c07fdf3ac49eb9b348b8341b6a14c6285169b7c01cd49486a12f4e",
+          "bytes": 2238,
+          "relative_path": "sources/org/protege/editor/owl/ui/ontology/imports/wizard/GetImportsVisitor.java"
+        },
+        {
+          "path": "/tmp/rea-tools/explanations/output/sources/org/protege/editor/owl/ui/ontology/imports/wizard/OntologyImportWizard.java",
+          "sha256": "bd35d6e05899cafe6c0bf9976eec1f99a67c959f6ec7f51fe007dc51541bdf47",
+          "bytes": 2603,
+          "relative_path": "sources/org/protege/editor/owl/ui/ontology/imports/wizard/OntologyImportWizard.java"
+        }
+      ],
+      "manifest": {
+        "path": "/tmp/rea-tools/explanations/output/manifest.json",
+        "sha256": "982192cf3d2fc7aca729f1b70ca03ee2b6a95f3d61625c1d45a5c48b4bf9c338",
+        "bytes": 3364
+      },
+      "diagnostics": {
+        "stdout": "",
+        "stderr": "",
+        "exit_code": 0,
+        "truncated": false
+      },
+      "source_inventory_complete": true,
+      "source_confidence": "inferred",
+      "compilation_status": "not_attempted",
+      "runtime_equivalence": "unknown",
+      "limitations": [
+        "The Java view is inferred from JVM bytecode. Original source text, names, comments and build configuration may be missing.",
+        "The source inventory covers emitted .java files only. Exit status and file count do not establish complete class or method reconstruction; review diagnostics and source-level decompiler failure comments.",
+        "Generated sources were not compiled or executed. Runtime equivalence is unknown; no target bytecode is executed by REA.",
+        "Dependency resolution uses the explicitly selected classpath and the local decompiler runtime. Missing dependencies can limit reconstruction."
+      ]
+    },
+    "rawResult": null,
+    "provider": {
+      "id": "vineflower",
+      "name": "Vineflower",
+      "version": "1.11.1"
+    },
+    "limitations": [
+      "The Java view is inferred from JVM bytecode. Original source text, names, comments and build configuration may be missing.",
+      "The source inventory covers emitted .java files only. Exit status and file count do not establish complete class or method reconstruction; review diagnostics and source-level decompiler failure comments.",
+      "Generated sources were not compiled or executed. Runtime equivalence is unknown; no target bytecode is executed by REA.",
+      "Dependency resolution uses the explicitly selected classpath and the local decompiler runtime. Missing dependencies can limit reconstruction."
+    ],
+    "locations": [
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/explanations/frames.jar"
+      },
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/explanations/output/sources/org/protege/editor/owl/ui/explanation/ExplanationManager.java"
+      },
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/explanations/output/sources/org/protege/editor/owl/ui/explanation/ExplanationManager$1.java"
+      },
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/explanations/output/sources/org/protege/editor/owl/ui/explanation/ExplanationManager$2.java"
+      },
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/explanations/output/sources/org/protege/editor/owl/ui/ontology/imports/missing/MissingImportWizard.java"
+      },
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/explanations/output/sources/org/protege/editor/owl/ui/ontology/imports/wizard/GetImportsVisitor.java"
+      },
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/explanations/output/sources/org/protege/editor/owl/ui/ontology/imports/wizard/OntologyImportWizard.java"
+      },
+      {
+        "kind": "artifact-path",
+        "path": "/tmp/rea-tools/explanations/output/manifest.json"
+      }
+    ],
+    "subject": {
+      "path": "/tmp/rea-tools/explanations/frames.jar",
+      "sha256": "98869daa9cbca82cee361207523dd109d697eb4c8033d727f69a22bcb4bf9c36",
+      "format": "zip"
+    }
+  }
+}
