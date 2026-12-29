@@ -1,6 +1,27 @@
-# Onto Studio v6 · Java 21
+# Onto Studio · Codex Desktop용 온톨로지 편집기
 
-[스킬과 편집 UI 실행](START-HERE.md) · [Java 엔진과 SDK](java/README.md)
+## 한 번에 설치하기
+
+Codex Desktop에서 **설치할 프로젝트 폴더**를 열고 아래 블록 전체를 복사해 한 번만 보내세요. 이 비공개 저장소를 읽을 수 있는 GitHub 계정으로 Git 또는 GitHub CLI에 로그인되어 있어야 합니다. 환경에 따라 네트워크와 파일 쓰기 승인 창이 뜰 수 있습니다.
+
+```text
+현재 열린 프로젝트에 https://github.com/growdai1y/ontology-sw-bm 의 Onto Studio 스킬을 설치하고 검증까지 끝내 줘. 설명만 하지 말고 직접 실행해 줘.
+현재 프로젝트 루트의 절대 경로를 먼저 기록하고, 별도 임시 폴더에 위 저장소의 main 브랜치를 git clone --depth 1로 받아. 인증이 필요하면 로그인된 gh repo clone growdai1y/ontology-sw-bm <임시경로> -- --depth 1 --branch main 을 사용해. 토큰을 대화창에 요구하지 마.
+받은 설치 스크립트를 검토하고 macOS/Linux에서는 bash "<임시경로>/scripts/install.sh" "<프로젝트 절대경로>"를, Windows에서는 PowerShell에서 & "<임시경로>\scripts\install.ps1" -Project "<프로젝트 절대경로>"를 실행해. 경로 자리에는 실제 값을 사용해. Java 21이 없으면 포함된 스크립트로 프로젝트 전용 Temurin을 설치해. 시스템 설정과 기존 작업 파일은 변경하지 마.
+설치 스크립트의 해시 검사와 예제 문서 분석이 성공하고 프로젝트의 .agents/skills/ontology에 SKILL.md와 ontology.jar가 있는지 확인해. runtime/bin/java(Windows는 java.exe)가 있으면 그걸, 없으면 시스템 java를 사용해 설치된 JAR의 --version도 확인해. 기존 스킬과 충돌하거나 검증에 실패하면 덮어쓰거나 성공으로 보고하지 마. 이번에 만든 임시 복제본만 정리하고 설치 경로, 검증 결과, 첫 사용 예시를 한국어로 알려줘.
+```
+
+## 설치 후 사용
+
+같은 프로젝트에서 다음과 같이 요청하세요. 스킬이 목록에 바로 나타나지 않으면 새 대화를 열거나 Codex Desktop을 다시 시작하세요.
+
+> $ontology 이 프로젝트의 요구사항정의서와 용어사전으로 온톨로지 후보를 만들고 편집 화면을 열어줘.
+
+- 설치 범위는 현재 프로젝트의 `.agents/skills/ontology/`입니다. 프로젝트에 설치된 실행 파일과 런타임을 다른 Git 저장소에 올릴 때는 포함 여부를 먼저 확인하세요.
+- 별도 Node.js, Maven, API 키가 필요하지 않습니다. macOS·Linux·Windows의 x64 및 ARM64용 Java 21 다운로드 주소와 SHA-256은 [런타임 목록](scripts/runtimes.txt)에 있습니다.
+- 편집기는 요청할 때만 로컬에서 시작합니다. [사용법](START-HERE.md) · [재사용 가능한 Java SDK](java/README.md)
+
+## 소스 빌드 및 이전 버전
 
 소스에서 java 폴더의 mvn install로 빌드합니다. UI 소스를 수정한 경우 프로젝트 루트에서 npm ci와 npm run build를 먼저 실행하세요. 아래는 기존 Node 버전 사용법입니다.
 

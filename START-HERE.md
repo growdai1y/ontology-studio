@@ -1,6 +1,6 @@
 # Onto Studio · Java 21
 
-Java 21을 설치하고 스킬 ZIP의 숨김 폴더 .agents 및 .claude를 프로젝트 루트에 둡니다. 프로젝트를 다시 열고 Codex에서 다음과 같이 요청하세요.
+[README의 설치 프롬프트](README.md)를 사용하면 Java 21이 필요한 경우 자동으로 준비됩니다. 수동 설치 시에는 Java 21을 설치하고 스킬 ZIP의 숨김 폴더 .agents 및 .claude를 프로젝트 루트에 둡니다. 프로젝트를 다시 열고 Codex에서 다음과 같이 요청하세요.
 
 > $ontology examples/requirements.txt와 examples/dictionary.csv로 온톨로지 후보를 만들고 편집 화면을 열어줘.
 
