@@ -1,10 +1,9 @@
+import { LocalValidation } from "./local-validation/panel.jsx";
 import { Explain } from "./extensions.jsx";
 import React, { useState, useEffect, useRef } from "react";
 import {
   Play,
   Download,
-  Upload,
-  Database,
   RefreshCw,
   Network,
   Search,
@@ -91,113 +90,6 @@ function Grid({ columns, rows, render }) {
           ))}
         </tbody>
       </table>
-    </div>
-  );
-}
-function Fuseki({ text }) {
-  const [url, U] = useState("http://localhost:3030/knowledge"),
-    [graph, G] = useState("https://example.org/graph/ontology"),
-    [msg, message] = useState(""),
-    [busy, B] = useState(false);
-  const abort = useRef();
-  useEffect(() => () => abort.current?.abort(), []);
-  async function sync() {
-    try {
-      let endpoint = new URL(url.trim());
-      if (
-        !["http:", "https:"].includes(endpoint.protocol) ||
-        endpoint.username ||
-        endpoint.password ||
-        endpoint.search ||
-        endpoint.hash ||
-        endpoint.pathname === "/"
-      )
-        throw Error("데이터셋 주소를 확인하세요.");
-      if (!/^https?:\/\/[^\s<>"{}|^\\]+$/.test(graph))
-        throw Error("명명 그래프의 HTTP(S) IRI를 입력하세요.");
-      endpoint.pathname = endpoint.pathname.replace(/\/+$/, "") + "/data";
-      endpoint.searchParams.set("graph", graph);
-      if (
-        !confirm(
-          "서버 " +
-            endpoint.origin +
-            endpoint.pathname +
-            " 의 그래프 " +
-            graph +
-            " 전체를 현재 명시된 문장으로 교체합니다. 계속할까요?",
-        )
-      )
-        return;
-      message("연결 중…");
-      B(true);
-      abort.current = new AbortController();
-      let response = await fetch(endpoint, {
-        method: "PUT",
-        headers: { "Content-Type": "text/turtle" },
-        body: text,
-        redirect: "error",
-        signal: AbortSignal.any([
-          abort.current.signal,
-          AbortSignal.timeout(15000),
-        ]),
-      });
-      if (!response.ok)
-        throw Error(
-          "HTTP " +
-            response.status +
-            " · " +
-            (response.status === 404
-              ? "데이터셋 또는 그래프가 없습니다."
-              : "주소와 접근 권한을 확인하세요."),
-        );
-      message("명명 그래프 저장 완료 · HTTP " + response.status);
-    } catch (e) {
-      message(
-        "요청 실패 · " +
-          e.message +
-          " · 서버 실행 상태와 CORS 설정을 확인하세요.",
-      );
-    } finally {
-      B(false);
-    }
-  }
-  return (
-    <div className="panel">
-      <h2>
-        <Database />
-        Fuseki 명명 그래프
-      </h2>
-      <label>
-        데이터셋 주소
-        <input
-          value={url}
-          disabled={busy}
-          onChange={(e) => U(e.target.value)}
-        />
-      </label>
-      <label>
-        그래프 IRI
-        <input
-          value={graph}
-          disabled={busy}
-          onChange={(e) => G(e.target.value)}
-        />
-      </label>
-      <p>
-        저장은 선택한 서버 그래프 전체를 덮어씁니다. 추론 결과는 전송하지
-        않습니다.
-      </p>
-      <div className="bar">
-        <button className="primary" disabled={busy} onClick={sync}>
-          <Upload />
-          서버에 저장
-        </button>
-      </div>
-      <p role="status">{msg}</p>
-      <small>
-        Graph Store Protocol · /data?graph=… · 별도 인증 없이 접근할 수 있는
-        서버용
-      </small>
     </div>
   );
 }
@@ -307,10 +199,10 @@ export function Workbench({
     R(null);
     E("");
   }
-  if (mode === "Fuseki")
+  if (mode === "로컬 검증")
     return (
-      <div className="workspace">
-        <Fuseki text={text} />
+      <div className="studioGraph validationWorkspace">
+        <LocalValidation text={text} />
       </div>
     );
   return (

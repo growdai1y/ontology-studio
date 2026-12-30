@@ -26,7 +26,8 @@ try:
     assert sum(yes for _,yes in may.values())==2 and june=={'guest8':('4000',False),'guest1':('4000',False)}
     assert 'greaterThanOrEqual' in vip['swrl'] and '100000' in vip['swrl'] and 'subClassOf' in vip['swrl']
     assert 'urn:cafe:monthlyVIP' not in vip['swrl']  # OWL API requires an anonymous swrl:Imp
-    assert data['checked']==68 and len(data['inferred'])==35 and data['conforms']
+    assert not {'rule', 'swrl', 'inferred', 'inferredTtl'}.intersection(data)
+    assert data['checked']==68 and data['conforms']
     if len(sys.argv)>2:
         with zipfile.ZipFile(sys.argv[2],'w',zipfile.ZIP_DEFLATED) as z:
             z.writestr('cafe-model.ttl',post(kg,'merge')['ttl'])

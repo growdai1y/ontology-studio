@@ -10,12 +10,12 @@ import {
 import { Graph, diagram } from "./Graph.jsx";
 
 const num = (n) => n.toLocaleString("ko-KR");
-async function api(route, body = {}) {
+export async function api(route, body = {}, token) {
   const upload = body instanceof File;
   const response = await fetch("/api/index/" + route, {
     method: "POST",
     headers: upload
-      ? { "X-KG-Name": encodeURIComponent(body.name) }
+      ? { "X-KG-Name": encodeURIComponent(body.name), "X-Studio-Import": token }
       : { "Content-Type": "application/json" },
     body: upload ? body : JSON.stringify(body),
   });
@@ -166,15 +166,12 @@ export default function ProjectKG() {
       ),
     );
   }
-  function load(upload) {
-    return run(
-      upload ? "파일을 읽고 관계와 자료형을 검사하는 중…" : "그래프 여는 중",
-      async () => {
-        const stats = upload ? await api("import", upload) : await api("stats");
-        setStats(stats);
-        await open(stats.first);
-      },
-    );
+  function load() {
+    return run("그래프 여는 중", async () => {
+      const stats = await api("stats");
+      setStats(stats);
+      await open(stats.first);
+    });
   }
   useEffect(() => {
     run("연결 확인 중", async () => {
@@ -256,52 +253,14 @@ export default function ProjectKG() {
   );
   if (!data)
     return (
-      <section className="projectKG">
+      <div className="projectKG">
         <div className="kgWelcome">
-          <Database size={36} />
-          <h2>프로젝트 데이터 연결</h2>
-          <p>
-            AI가 만든 온톨로지에 맞춰 개체·관계·속성값을 준비하세요.
-            <br />
-            파일을 한 번 연결하면 다음부터는 필요한 부분만 바로 열립니다.
-          </p>
-          <input
-            ref={file}
-            type="file"
-            accept=".json,.gz"
-            hidden
-            onChange={(e) => {
-              const f = e.target.files[0];
-              e.target.value = "";
-              if (f) load(f);
-            }}
-          />
-          <button
-            disabled={!!busy}
-            className="primary"
-            onClick={() => (stats ? load() : file.current.click())}
-          >
-            <FolderOpen />
-            {stats ? "다시 열기" : "KG 파일 선택"}
-          </button>
-          <small>
-            JSON 또는 JSON.gz · 검토 폴더당 1개 · 압축 해제 후 최대 8 GiB
-          </small>
           {status}
-          <details>
-            <summary>파일 형식과 저장 방식</summary>
-            <p>
-              nodes, edges, values 배열을 모두 포함하세요. 유형과 속성은 폴더를
-              열 때의 AI 원안 또는 지정한 저장 모델과 일치해야 합니다. 카페
-              예시는 설치 ZIP의 examples/practice/cafe-kg.json에서 확인하세요.
-            </p>
-            <p>
-              원본은 유지되며 이 패널의 서버에 별도 색인이 저장됩니다. 이후 초안
-              변경과 연습용 검증·추론은 자동 적용되지 않습니다.
-            </p>
-          </details>
+          <button className="outline" disabled={!!busy} onClick={() => load()}>
+            다시 열기
+          </button>
         </div>
-      </section>
+      </div>
     );
   const [part, i] = focus.split(":"),
     item = kg[part][i],
@@ -513,7 +472,11 @@ export default function ProjectKG() {
               ))}
             onSave={(change) =>
               run("저장 중", async () => {
-                await api("edit", change);
+                const { revision } = await api("edit", {
+                  ...change,
+                  revision: stats.revision,
+                });
+                setStats({ ...stats, revision });
                 await open(
                   part === "nodes" ? item.id : item.source,
                   [{}],

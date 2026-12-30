@@ -9,6 +9,41 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 class EngineTest {
+  @Test
+  void largeInputsKeepTheirLastRowAndColumn(@TempDir Path dir) throws Exception {
+    var file = dir.resolve("large.txt");
+    try (var out = Files.newBufferedWriter(file)) {
+      for (int i=0;i<6000;i++) out.write("가".repeat(600)+"\n");
+      out.write("회원은 주문을 생성한다.");
+    }
+    assertTrue(Files.size(file) > 10 * 1024 * 1024);
+    var rows=api.read(file);
+    assertEquals(6001, rows.size());
+    var result=api.design(rows,List.of(new Suggestion(6000,"relation","회원","생성","주문")));
+    assertEquals("6001줄",result.facts().getFirst().evidence().getFirst().location());
+    var table=api.read("wide.csv",("aa,".repeat(300)+"end").getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    assertEquals("end",table.getFirst().cells().get(300));
+  }
+
+  @Test
+  void pdfRetainsTextBeyondPage150(@TempDir Path dir) throws Exception {
+    var path = dir.resolve("long.pdf");
+    try (var pdf = new org.apache.pdfbox.pdmodel.PDDocument()) {
+      for (int i=0;i<151;i++) pdf.addPage(new org.apache.pdfbox.pdmodel.PDPage());
+      try (var content = new org.apache.pdfbox.pdmodel.PDPageContentStream(pdf,pdf.getPage(150))) {
+        content.beginText();
+        content.setFont(new org.apache.pdfbox.pdmodel.font.PDType1Font(
+            org.apache.pdfbox.pdmodel.font.Standard14Fonts.FontName.HELVETICA), 12);
+        content.newLineAtOffset(20,700);
+        content.showText("Last page");
+        content.endText();
+      }
+      pdf.save(path.toFile());
+    }
+    var row = api.read(path).getLast();
+    assertTrue(row.location().startsWith("151쪽"));
+    assertEquals("Last page",row.cells().getFirst());
+  }
   final OntologyEngine api = new OntologyEngine();
   final Path samples = Path.of("src/test/resources");
 
@@ -29,6 +64,25 @@ class EngineTest {
             .contains("Class_"));
     api.replaceGraph(dir, "urn:test:model", m.ttl());
     assertTrue(api.readGraph(dir, "urn:test:model").contains("우수 회원"));
+  }
+
+  @Test
+  void folderLabelsSurviveDesignAndMerge() {
+    var rows = new ArrayList<Row>();
+    var ai = new ArrayList<Suggestion>();
+    var paths = new ArrayList<String>();
+    for (int i = 0; i < 12; i++) {
+      var path = "프로젝트/팀 " + i + "/용어.txt";
+      paths.add(path);
+      rows.add(new Row(path, "1줄", List.of("회원은 주문을 생성한다.")));
+      ai.add(new Suggestion(i, "relation", "회원", "생성", "주문"));
+    }
+    var review = api.design(rows, ai);
+    assertEquals(1, review.facts().size());
+    var fact = review.facts().getFirst();
+    assertEquals(paths, fact.evidence().stream().map(Evidence::file).toList());
+    var ttl = api.merge("", DEFAULT_BASE, List.of(fact.select(true)), false).ttl();
+    for (var path : paths) assertTrue(ttl.contains(path));
   }
 
   @Test

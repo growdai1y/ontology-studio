@@ -19,7 +19,7 @@ function run(bin, args, cwd, input, signal) {
         signal,
         windowsHide: true,
         timeout: 180000,
-        maxBuffer: 2 * 1024 * 1024,
+        maxBuffer: Infinity,
         killSignal: "SIGKILL",
       },
       (err, out, stderr) => {
@@ -50,11 +50,69 @@ async function ai(input, signal) {
     !["codex", "claude"].includes(provider) ||
     !Array.isArray(records) ||
     !records.length ||
-    records.length > 300 ||
-    input.length > 100000 ||
-    records.some((v) => typeof v !== "string" || v.length > 50000)
+    records.some((v) => typeof v !== "string")
   )
-    throw Error("AI 분석 요청 범위를 확인하세요.");
+    throw Error("AI 분석 요청 형식을 확인하세요.");
+  const facts = [],
+    kg = { nodes: [], edges: [], values: [] },
+    used = new Set();
+  let texts = [],
+    rows = [],
+    length = 0,
+    nextId = 0;
+  async function flush() {
+    if (!texts.length) return;
+    if (signal?.aborted) throw Error("분석을 중단했습니다.");
+    const result = await request(provider, texts, signal);
+    function mapped(v) {
+      if (!Number.isInteger(v.row) || rows[v.row] === undefined)
+        throw Error("근거 행 번호를 확인하세요.");
+      return { ...v, row: rows[v.row] };
+    }
+    for (const fact of result.facts) facts.push(mapped(fact));
+    if (result.kg) {
+      const ids = new Map();
+      for (const node of result.kg.nodes) {
+        if (ids.has(node.id)) throw Error("KG 개체 ID 중복입니다.");
+        let id = node.id;
+        while (used.has(id)) id = "studioNode" + ++nextId;
+        used.add(id);
+        ids.set(node.id, id);
+        kg.nodes.push({ ...mapped(node), id });
+      }
+      const ref = (id) => {
+        if (!ids.has(id)) throw Error("KG 개체 ID를 확인하세요.");
+        return ids.get(id);
+      };
+      for (const edge of result.kg.edges)
+        kg.edges.push({
+          ...mapped(edge),
+          source: ref(edge.source),
+          target: ref(edge.target),
+        });
+      for (const value of result.kg.values)
+        kg.values.push({ ...mapped(value), source: ref(value.source) });
+    }
+    texts = [];
+    rows = [];
+    length = 0;
+  }
+  for (const [i, text] of records.entries()) {
+    for (let start = 0; start < text.length;) {
+      let end = Math.min(start + 50000, text.length);
+      if (end < text.length && /[\uD800-\uDBFF]/.test(text[end - 1])) end--;
+      const part = text.slice(start, end);
+      if (texts.length === 300 || length + part.length > 50000) await flush();
+      texts.push(part);
+      rows.push(i);
+      length += part.length;
+      start = end;
+    }
+  }
+  await flush();
+  return { facts, kg: kg.nodes.length ? kg : null };
+}
+async function request(provider, records, signal) {
   const cwd = await fs.mkdtemp(path.join(os.tmpdir(), "onto-cli-"));
   const data = JSON.stringify(records.map((text, row) => ({ row, text })));
   try {
@@ -122,7 +180,6 @@ async function ai(input, signal) {
     }
     if (
       !Array.isArray(result?.facts) ||
-      result.facts.length > 500 ||
       result.facts.some(
         (v) =>
           !v ||

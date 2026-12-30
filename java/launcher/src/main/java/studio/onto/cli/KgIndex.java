@@ -17,7 +17,7 @@ import org.apache.jena.rdf.model.*;
 import org.apache.jena.riot.*;
 import org.apache.jena.vocabulary.*;
 
-/** One immutable schema snapshot and a disk-backed, independently editable instance graph. */
+/** Rebuildable search and editing index for a project dataset. */
 final class KgIndex implements AutoCloseable {
   static final String FILE = "project-kg.sqlite";
   static final JsonFactory STREAM =
@@ -28,18 +28,17 @@ final class KgIndex implements AutoCloseable {
                   .maxStringLength(16384)
                   .maxNestingDepth(24)
                   .maxNameLength(256)
-                  .maxDocumentLength(8L << 30)
                   .build())
           .build();
-  private final Connection db;
-  private final JsonNode stats;
-  private final Schema schema;
-  private final String base;
-  private final String ttl;
+  Connection db;
+  JsonNode stats;
+  Schema schema;
+  String base;
+  String ttl;
 
-  private record Prop(String iri, String domain, String range) {}
+  record Prop(String iri, String domain, String range) {}
 
-  private static final class Schema {
+  static final class Schema {
     final Map<String, String> classes = new HashMap<>();
     final Map<String, Prop> edges = new HashMap<>(), attrs = new HashMap<>();
     final Map<String, Set<String>> parents = new HashMap<>();
@@ -90,7 +89,7 @@ final class KgIndex implements AutoCloseable {
     }
   }
 
-  private static Connection connect(Path file) throws Exception {
+  static Connection connect(Path file) throws Exception {
     Class.forName("org.sqlite.JDBC");
     Connection c = DriverManager.getConnection("jdbc:sqlite:" + file.toAbsolutePath());
     try (var s = c.createStatement()) {
@@ -105,11 +104,52 @@ final class KgIndex implements AutoCloseable {
     return c;
   }
 
+  static void tables(java.sql.Statement s) throws SQLException {
+    s.execute("create table meta(stats text,base text,ttl text)");
+    s.execute(
+        "create table nodes(id text primary key,type text,label text,ref integer,rev integer"
+            + " default 0)");
+    s.execute("create table edges(src text,prop text,dst text,ref integer,rev integer default 0)");
+    s.execute("create table attrs(src text,prop text,val text,ref integer,rev integer default 0)");
+    s.execute(
+        "create table history(kind text,seq integer,previous text,updated text,stamp text"
+            + " default current_timestamp)");
+  }
+
+  static void indexes(java.sql.Statement s) throws SQLException {
+    s.execute("create unique index unique_edges on edges(src,prop,dst)");
+    s.execute("create unique index unique_attrs on attrs(src,prop,val)");
+    s.execute("create index edge_out on edges(src)");
+    s.execute("create index edge_in on edges(dst)");
+    s.execute("create index attr_node on attrs(src)");
+    s.execute("create index node_label on nodes(label,id)");
+    s.execute("create index node_type on nodes(type,label,id)");
+  }
+
+  final ProjectStore store;
+
   KgIndex(Path dir) throws Exception {
-    Path path = dir.resolve(FILE);
-    if (!Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS))
-      throw new IllegalArgumentException("프로젝트 KG를 연결하세요.");
-    db = connect(path);
+    store = new ProjectStore(dir);
+    try {
+      boolean legacy = !store.recover();
+      if (legacy) store.snapshot();
+      reopen();
+      if (legacy) {
+        verifyData(schema);
+        store.persist(this, null, 0, null);
+      }
+    } catch (Exception ex) {
+      close();
+      throw ex;
+    }
+  }
+
+  void reopen() throws Exception {
+    db = connect(store.cache);
+    readMeta();
+  }
+
+  void readMeta() throws Exception {
     try (var st = db.createStatement();
         var r = st.executeQuery("select stats,base,ttl from meta")) {
       if (!r.next()) throw new IOException("KG 메타데이터가 없습니다.");
@@ -117,18 +157,22 @@ final class KgIndex implements AutoCloseable {
       base = r.getString(2);
       ttl = r.getString(3);
       schema = new Schema(ttl);
-    } catch (Exception e) {
-      db.close();
-      throw e;
     }
   }
 
-  public void close() throws SQLException {
-    db.close();
+  public void close() throws Exception {
+    try {
+      if (db != null) db.close();
+    } finally {
+      store.close();
+    }
   }
 
   JsonNode stats() {
-    return stats;
+    return ((ObjectNode) stats)
+        .deepCopy()
+        .put("revision", store.version)
+        .put("backup", store.hasBackup());
   }
 
   static InputStream decode(InputStream raw) throws Exception {
@@ -147,14 +191,57 @@ final class KgIndex implements AutoCloseable {
       String origin,
       Map<Integer, JsonNode> citations)
       throws Exception {
-    var target = folder.resolve(FILE);
-    if (Files.exists(target, LinkOption.NOFOLLOW_LINKS))
+    return load(folder, raw, base, ttl, origin, citations, null, null);
+  }
+
+  private KgIndex(ProjectStore target, Path tmp) throws Exception {
+    store = target;
+    publish(tmp);
+  }
+
+  // Do not publish a staged index until the complete RDF transaction succeeds.
+  void publish(Path tmp) throws Exception {
+    var original = db;
+    try (var staged = connect(tmp)) {
+      db = staged;
+      readMeta();
+      if (original != null) {
+        verifyData(schema);
+        store.snapshot();
+      }
+      store.persist(this, null, 0, null);
+    } finally {
+      db = original;
+      if (db != null) readMeta();
+    }
+    if (original != null) original.close();
+    try {
+      Files.move(tmp, store.cache, StandardCopyOption.REPLACE_EXISTING);
+    } catch (IOException error) {
+      // The dataset is already committed. Recover the cache from that revision.
+      store.recover();
+    }
+    if (original != null) reopen();
+  }
+
+  static Object load(
+      Path folder,
+      InputStream raw,
+      String base,
+      String ttl,
+      String origin,
+      Map<Integer, JsonNode> citations,
+      Object facts,
+      KgIndex replace)
+      throws Exception {
+    if (replace == null && ProjectStore.exists(folder))
       throw new IllegalArgumentException("이미 연결된 KG가 있습니다. 다른 검토 폴더를 사용하세요.");
     var temp = Files.createTempFile(folder, "kg-build-", ".tmp");
     try {
       var schema = new Schema(ttl);
       var stats = new LinkedHashMap<String, Object>();
       stats.put("origin", origin);
+      if (facts != null) stats.put("facts", facts);
       try (var db = connect(temp);
           var s = db.createStatement();
           var parser = STREAM.createParser(decode(raw))) {
@@ -163,17 +250,7 @@ final class KgIndex implements AutoCloseable {
         s.execute("pragma journal_mode=OFF");
         s.execute("pragma synchronous=OFF");
         db.setAutoCommit(false);
-        s.execute("create table meta(stats text,base text,ttl text)");
-        s.execute(
-            "create table nodes(id text primary key,type text,label text,ref integer,rev integer"
-                + " default 0)");
-        s.execute(
-            "create table edges(src text,prop text,dst text,ref integer,rev integer default 0)");
-        s.execute(
-            "create table attrs(src text,prop text,val text,ref integer,rev integer default 0)");
-        s.execute(
-            "create table history(kind text,seq integer,previous text,updated text,stamp text"
-                + " default current_timestamp)");
+        tables(s);
         if (parser.nextToken() != JsonToken.START_OBJECT)
           throw new IOException("KG JSON 객체가 필요합니다.");
         if (citations != null) {
@@ -204,13 +281,7 @@ final class KgIndex implements AutoCloseable {
           throw new IOException("nodes, edges, values 배열과 하나 이상의 개체가 필요합니다.");
         stats.putAll(counts);
         stats.put("first", scalar(db, "select id from nodes order by rowid limit 1"));
-        s.execute("create unique index unique_edges on edges(src,prop,dst)");
-        s.execute("create unique index unique_attrs on attrs(src,prop,val)");
-        s.execute("create index edge_out on edges(src)");
-        s.execute("create index edge_in on edges(dst)");
-        s.execute("create index attr_node on attrs(src)");
-        s.execute("create index node_label on nodes(label,id)");
-        s.execute("create index node_type on nodes(type,label,id)");
+        indexes(s);
         var types = new TreeMap<String, Long>();
         try (var r = s.executeQuery("select type,count(*) from nodes group by type")) {
           while (r.next()) types.put(r.getString(1), r.getLong(2));
@@ -262,7 +333,14 @@ final class KgIndex implements AutoCloseable {
         }
         db.commit();
       }
-      Files.move(temp, target);
+      if (replace == null) {
+        try (var store = new ProjectStore(folder, true)) {
+          if (ProjectStore.exists(folder)) throw new IOException("이미 데이터가 있습니다.");
+          new KgIndex(store, temp);
+        }
+      } else {
+        replace.publish(temp);
+      }
       return stats;
     } finally {
       Files.deleteIfExists(temp);
@@ -317,7 +395,7 @@ final class KgIndex implements AutoCloseable {
     }
   }
 
-  private static String scalar(Connection c, String sql) throws SQLException {
+  static String scalar(Connection c, String sql) throws SQLException {
     try (var s = c.createStatement();
         var r = s.executeQuery(sql)) {
       return r.next() ? r.getString(1) : null;
@@ -557,17 +635,173 @@ final class KgIndex implements AutoCloseable {
               next)) {
         p.executeUpdate();
       }
+      store.persist(this, table, seq, prev);
       db.commit();
-      return Map.of("rev", rev + 1);
+      return Map.of("rev", rev + 1, "revision", store.version);
     } catch (Exception e) {
       db.rollback();
+      if (!store.version.equals(scalar(db, "select revision from studio"))) {
+        db.close();
+        store.recover();
+        reopen();
+      }
       throw e;
     } finally {
       db.setAutoCommit(true);
     }
   }
 
-  private String iri(String id) {
+  void verifyData(Schema next) throws Exception {
+    try (var st = db.createStatement()) {
+      try (var r = st.executeQuery("select type,count(*) from nodes group by type")) {
+        while (r.next())
+          if (!next.classes.containsKey(r.getString(1)))
+            throw new IOException(
+                r.getString(1) + " 개념을 사용하는 개체 " + r.getLong(2) + "개가 있습니다. 개념을 유지하거나 데이터를 교체하세요.");
+      }
+      for (String table : List.of("edges", "attrs")) {
+        boolean edge = table.equals("edges");
+        try (var r =
+            st.executeQuery(
+                "select n.type,e.prop,"
+                    + (edge ? "t.type" : "e.val")
+                    + ",e.ref from "
+                    + table
+                    + " e left join nodes n on n.id=e.src"
+                    + (edge ? " left join nodes t on t.id=e.dst" : ""))) {
+          while (r.next())
+            next.check(
+                edge ? "edges" : "values",
+                r.getString(1),
+                r.getString(2),
+                r.getString(3),
+                r.getLong(4));
+        }
+      }
+    }
+  }
+
+  void guard(String expected) throws IOException {
+    if (!store.version.equals(expected))
+      throw new IOException("다른 창에서 프로젝트를 변경했습니다. 새로고침 후 확인하세요.");
+  }
+
+  void restore() throws Exception {
+    Path latest = store.latest();
+    if (latest == null) throw new IOException("복구본이 없습니다.");
+    var tmp = Files.createTempFile(store.folder, "restore-", ".tmp");
+    try {
+      Files.copy(latest, tmp, StandardCopyOption.REPLACE_EXISTING);
+      publish(tmp);
+    } finally {
+      Files.deleteIfExists(tmp);
+    }
+  }
+
+  // Candidate positions, types and evidence are verified by Draft.build before migration.
+  Object sync(String nextTtl, JsonNode fallback, JsonNode facts, boolean confirm) throws Exception {
+    var old = stats.has("facts") ? stats.get("facts") : fallback;
+    if (old.equals(facts)
+        && (stats.has("facts")
+            || RDFParser.fromString(ttl)
+                .lang(Lang.TURTLE)
+                .toModel()
+                .isIsomorphicWith(RDFParser.fromString(nextTtl).lang(Lang.TURTLE).toModel())))
+      return Map.of("revision", store.version);
+    Map<String, Map<String, String>> changes = new HashMap<>();
+    var impact = new ArrayList<String>();
+    for (int i = 0; i < facts.size(); i++) {
+      var from = old.get(i);
+      var to = facts.get(i);
+      if (!from.path("selected").asBoolean()) continue;
+      String kind = from.get("kind").asText(),
+          a = from.get("name").asText().strip(),
+          b = to.get("name").asText().strip();
+      String table =
+          switch (kind) {
+            case "class" -> "nodes";
+            case "relation" -> "edges";
+            case "data" -> "attrs";
+            default -> "";
+          };
+      if (!to.path("selected").asBoolean()) {
+        impact.add(
+            "제외 · "
+                + (a.isBlank()
+                    ? from.path("subject").asText() + " → " + from.path("object").asText()
+                    : a));
+        continue;
+      }
+      if (!table.isEmpty() && !a.equals(b)) {
+        String col = table.equals("nodes") ? "type" : "prop";
+        try (var p = query("select count(*) from " + table + " where " + col + "=?", a);
+            var r = p.executeQuery()) {
+          r.next();
+          impact.add(a + " → " + b + " · " + r.getLong(1) + "건");
+        }
+        var rename = changes.computeIfAbsent(table, t -> new HashMap<>());
+        if (rename.containsValue(b) || rename.putIfAbsent(a, b) != null)
+          throw new IOException("중복 이름 변경을 확인하세요.");
+      }
+      if (!from.get("subject").equals(to.get("subject"))
+          || !from.get("object").equals(to.get("object"))) impact.add(a + " · 연결 조건 변경");
+    }
+    if (!impact.isEmpty() && !confirm)
+      return Map.of("impact", impact, "revision", store.version, "pending", true);
+    var tmp = Files.createTempFile(store.folder, "migration-", ".tmp");
+    try {
+      store.copyTo(tmp);
+      try (var c = connect(tmp)) {
+        c.setAutoCommit(false);
+        for (var entry : changes.entrySet()) {
+          String t = entry.getKey(), col = t.equals("nodes") ? "type" : "prop";
+          try (var p =
+              c.prepareStatement("update " + t + " set " + col + "=? where " + col + "=?")) {
+            String prefix = UUID.randomUUID().toString();
+            for (int pass = 0; pass < 2; pass++)
+              for (var e : entry.getValue().entrySet()) {
+                p.setString(1, pass == 0 ? prefix + e.getKey() : e.getValue());
+                p.setString(2, pass == 0 ? e.getKey() : prefix + e.getKey());
+                p.executeUpdate();
+              }
+          }
+        }
+        var updated = (ObjectNode) stats.deepCopy();
+        updated.set("facts", facts);
+        var types = updated.putObject("types");
+        var links = updated.putArray("links");
+        try (var s = c.createStatement()) {
+          try (var r = s.executeQuery("select type,count(*) from nodes group by type")) {
+            while (r.next()) types.put(r.getString(1), r.getLong(2));
+          }
+          try (var r =
+              s.executeQuery(
+                  "select n.type,e.prop,t.type,count(*) from edges e join nodes n on n.id=e.src"
+                      + " join nodes t on t.id=e.dst group by 1,2,3")) {
+            while (r.next())
+              links
+                  .addObject()
+                  .put("source", r.getString(1))
+                  .put("property", r.getString(2))
+                  .put("target", r.getString(3))
+                  .put("count", r.getLong(4));
+          }
+        }
+        try (var m = c.prepareStatement("update meta set stats=?,ttl=?")) {
+          m.setString(1, updated.toString());
+          m.setString(2, nextTtl);
+          m.executeUpdate();
+        }
+        c.commit();
+      }
+      publish(tmp);
+      return Map.of("revision", store.version);
+    } finally {
+      Files.deleteIfExists(tmp);
+    }
+  }
+
+  String iri(String id) {
     return "<"
         + base
         + "Individual_"

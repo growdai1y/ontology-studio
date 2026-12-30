@@ -1,3 +1,5 @@
+import { syncProject } from "./ProjectPanel.jsx";
+import { api as projectApi } from "./ProjectKG.jsx";
 import Intake from "./intake.jsx";
 import Artifacts, { ModelGraph } from "./artifacts.jsx";
 import { Validation } from "./extensions.jsx";
@@ -84,11 +86,16 @@ function App() {
   const [draft, setDraft] = useState(() => ({
     kg:
       session.savedKg ||
-      graphForRevision(session.kg, session.facts, session.saved),
+      graphForRevision(
+        session.kg,
+        session.facts,
+        session.saved || session.projectFacts,
+      ),
     originalKG: session.kg,
     includeKG: !!session.savedKg,
     facts:
       session.saved ||
+      session.projectFacts ||
       (session.facts || []).map((v) => ({ ...v, selected: true })),
     original: session.facts || [],
     files: session.title ? [session.title] : [],
@@ -196,6 +203,12 @@ function App() {
   async function saveToFolder() {
     if (!confirm("현재 모델을 검토 폴더에 새 TTL 파일로 저장할까요?")) return;
     try {
+      if (
+        session.indexed &&
+        !session.practiceSession &&
+        !["practice", "reference"].includes(session.source)
+      )
+        await syncProject(model.facts, await projectApi("stats"));
       const response = await fetch("/api/save", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -204,8 +217,8 @@ function App() {
       const data = await response.json();
       if (response.ok) markSaved(model.facts);
       alert(response.ok ? "저장 완료 · " + data.file : data.error);
-    } catch {
-      alert("저장 실패 · 서버 연결을 확인하세요.");
+    } catch (error) {
+      alert(error.message || "저장 실패 · 서버 연결을 확인하세요.");
     }
   }
   async function download(xml = false) {
@@ -326,7 +339,7 @@ function App() {
   const brand = (
     <strong className="studioBrand">
       <Boxes />
-      Ontology Studio
+      Ontology Studio <small>1.6.1</small>
     </strong>
   );
   if (!draft.facts.length)
@@ -339,9 +352,9 @@ function App() {
             생성 모델{" "}
             <b>
               {session.practiceJob
-                ? "Codex · Practice"
+                ? "AI · Practice"
                 : session.conversation
-                  ? "Codex · 현재 대화"
+                  ? "AI · 현재 대화"
                   : "Codex"}
             </b>
           </span>
@@ -357,8 +370,9 @@ function App() {
           <span className="draftLabel">
             {(session.source || draft.source) === "reference"
               ? "Practice · 예시 답안"
-              : (session.source || draft.source) === "practice"
-                ? "Practice · Codex 생성"
+              : session.practiceSession ||
+                  (session.source || draft.source) === "practice"
+                ? "Practice · AI 생성"
                 : title}
           </span>
           {!model && (
@@ -487,7 +501,7 @@ function App() {
             </button>
           );
         })}
-        {["추론", "SPARQL", "Fuseki", "SHACL"].map((t, j) => {
+        {["추론", "SPARQL", "로컬 검증", "SHACL"].map((t, j) => {
           let I = [Network, Search, Database, FileCheck][j];
           return (
             <button
@@ -502,7 +516,11 @@ function App() {
         })}
       </nav>
       {mode === "graph" ? (
-        <ModelGraph indexed={session.indexed}
+        <ModelGraph
+          indexed={session.indexed}
+          session={session}
+          ttl={serialize(q)}
+          practiceSession={session.practiceSession}
           focus={focus}
           model={model}
           source={session.source || draft.source}
@@ -597,7 +615,12 @@ function App() {
                     }
                   >
                     <PenLine />
-                    검토표에서 수정
+                    {session.practiceSession ||
+                    ["practice", "reference"].includes(
+                      session.source || draft.source,
+                    )
+                      ? "그래프에서 수정"
+                      : "검토표에서 수정"}
                   </button>
                 </div>
                 <h2>

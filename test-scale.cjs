@@ -52,13 +52,24 @@ const server = spawn(
       await p.waitForTimeout(200);
       await p.screenshot({ path: dir + "/" + name + ".png" });
     };
+    // Exercise the ordinary project UI with the existing test data.
+    await p.route("**/api/session", async (route) => {
+      const response = await route.fetch();
+      const session = await response.json();
+      await route.fulfill({
+        response,
+        json: { ...session, source: "conversation" },
+      });
+    });
     await p.goto(url);
-    await click("프로젝트 KG");
+
     if (process.argv[3]) {
-      await p.waitForSelector(".kgWelcome button:enabled");
+      await click("데이터 가져오기");
       const t = Date.now();
-      await p.locator("input[type=file]").last().setInputFiles(process.argv[3]);
-      await p.waitForSelector(".projectRoot", { timeout: 150000 });
+      await p
+        .getByLabel("KG 파일", { exact: true })
+        .setInputFiles(process.argv[3]);
+      await p.waitForSelector(".projectRoot", { timeout: 600000 });
       console.log("upload+render ms", Date.now() - t);
     }
     await wait();

@@ -1,0 +1,148 @@
+.dataImport {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  color: #173e38;
+  padding: 8px 4px 24px;
+}
+.dataImport fieldset {
+  margin: 0 auto;
+  padding: 0;
+  border: none;
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.dataImport .diBox,
+.dataImport .diIntro.kgWelcome {
+  padding: 18px 22px;
+  border: 1px solid #d5e5e0;
+  border-radius: 13px;
+  background: white;
+  text-align: left;
+  max-width: none;
+}
+.dataImport .diIntro,
+.dataImport .diBar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.dataImport .diIntro {
+  justify-content: space-between;
+}
+.dataImport h2 {
+  font-size: 20px;
+  margin: 0;
+  min-height: 0;
+  justify-content: flex-start;
+}
+.dataImport p,
+.dataImport summary {
+  color: #496762;
+  font-size: 13px;
+  margin: 6px 0;
+  line-height: 1.65;
+}
+.dataImport summary {
+  color: #076551;
+  cursor: pointer;
+  font-weight: 600;
+}
+.dataImport .diBar button,
+.dataImport .diIntro button {
+  margin: 0;
+  min-height: 36px;
+  font-size: 13px;
+}
+.dataImport .diTables {
+  margin: 13px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #dde7e5;
+}
+.dataImport .diTables button {
+  background: #f3f6f6;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.dataImport .diTables button[aria-pressed="true"] {
+  color: #075747;
+  background: #e1f4eb;
+  font-weight: bold;
+}
+.dataImport .diTools {
+  align-items: end;
+  margin-bottom: 16px;
+}
+.dataImport .diTools label {
+  display: grid;
+  gap: 5px;
+  color: #355e58;
+  flex: 1;
+  min-width: 130px;
+  font-size: 13px;
+}
+.dataImport select,
+.dataImport textarea {
+  width: 100%;
+  min-width: 0;
+  background: white;
+  border: 1px solid #c2d4ce;
+  border-radius: 7px;
+  padding: 7px;
+  font-size: 13px;
+  margin: 0;
+}
+.dataImport select {
+  height: 36px;
+}
+.dataImport textarea {
+  height: 130px;
+  font-family: monospace;
+  margin-bottom: 8px;
+}
+.dataImport table {
+  width: 100%;
+  table-layout: fixed;
+  font-size: 13px;
+}
+.dataImport th {
+  background: #edf4f3;
+  color: #355e58;
+}
+.dataImport td,
+.dataImport th {
+  padding: 7px 10px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.dataImport th:first-child {
+  width: 23%;
+}
+.dataImport th:last-child {
+  width: 41%;
+}
+.dataImport .diExample {
+  padding: 9px 14px;
+  border-radius: 8px;
+  background: #f0f7f5;
+  color: #27564d;
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.dataImport .diFinal .diBar {
+  margin-top: 12px;
+}
+.dataImport [role="alert"] {
+  color: #912f14;
+  background: #fff2e9;
+  padding: 10px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}

@@ -14,11 +14,18 @@ import studio.onto.OntologyEngine;
 @Command(
     name = "ontology",
     mixinStandardHelpOptions = true,
-    version = "1.4.0",
+    version = "1.6.1",
     description = "Ontology Studio · OWL 문서 분석, 검토, 검증, 편집")
 public final class Main implements Runnable {
   static final ObjectMapper JSON =
-      new ObjectMapper().disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
+      new ObjectMapper(
+              com.fasterxml.jackson.core.JsonFactory.builder()
+                  .streamReadConstraints(
+                      com.fasterxml.jackson.core.StreamReadConstraints.builder()
+                          .maxStringLength(Integer.MAX_VALUE)
+                          .build())
+                  .build())
+          .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
   static final OntologyEngine ENGINE = new OntologyEngine();
   static final Map<String, String> KIND =
       Map.of("class", "클래스", "subclass", "상속", "relation", "객체 속성", "data", "데이터 속성");
@@ -98,7 +105,7 @@ public final class Main implements Runnable {
       mixinStandardHelpOptions = true)
   void prepare(
       @Parameters(index = "0") Path dir,
-      @Parameters(index = "1..", arity = "1..10") List<Path> files,
+      @Parameters(index = "1..", arity = "1..*") List<Path> files,
       @Option(names = "--facts") Path suggestions,
       @Option(names = "--base") String namespace)
       throws Exception {
@@ -107,7 +114,6 @@ public final class Main implements Runnable {
     for (var file : files) {
       if (!names.add(file.getFileName().toString())) throw new IllegalArgumentException("파일명 중복");
       rows.addAll(ENGINE.read(file));
-      if (rows.size() > 5000) throw new IllegalArgumentException("5,000행 초과");
     }
     json(
         prepareReview(
@@ -181,6 +187,7 @@ public final class Main implements Runnable {
     var ai = proposals == null ? null : proposals.facts();
     boolean practice = proposals != null && Intake.isPractice(rows);
     String source = practice && !provider.equals("reference") ? "practice" : provider;
+    String attribution = provider.equals("conversation") ? "AI" : origin(source);
     KnowledgeGraph kg =
         practice && proposals.indexed() == null
             ? KnowledgeGraph.practice()
@@ -197,7 +204,7 @@ public final class Main implements Runnable {
                         c.object(),
                         c.description(),
                         c.evidence().stream()
-                            .map(e -> new Evidence(e.file(), e.location(), origin(source), ""))
+                            .map(e -> new Evidence(e.file(), e.location(), attribution, ""))
                             .toList(),
                         false))
             .toList();
@@ -265,7 +272,7 @@ public final class Main implements Runnable {
     var md =
         new StringBuilder(
             "# "
-                + origin(source)
+                + attribution
                 + " 온톨로지 초안 검토표\n\n후보 "
                 + filtered.size()
                 + "건 · 미반영 "
@@ -301,7 +308,14 @@ public final class Main implements Runnable {
     write(dir.resolve("review.md"), md.toString());
     write(
         dir.resolve("model.json"),
-        JSON.writeValueAsString(Map.of("base", base(namespace), "source", source)));
+        JSON.writeValueAsString(
+            Map.of(
+                "base",
+                base(namespace),
+                "source",
+                source,
+                "conversation",
+                provider.equals("conversation"))));
     return Map.of(
         "candidates",
         i,
@@ -386,10 +400,12 @@ public final class Main implements Runnable {
       @Option(names = "--review") Path review,
       @Option(names = "--model") Path model,
       @Option(names = "--conversation", description = "현재 Codex 대화로 생성 요청 전달") boolean conversation,
+      @Option(names = "--claude", description = "Claude Desktop Code의 현재 대화에서 생성하고 CLI 자동 전환 차단")
+          boolean claude,
       @Option(names = "--preview-host", description = "Codex 비공개 HTTP 미리보기의 정확한 호스트")
           String previewHost,
       @Option(names = "--base") String namespace)
       throws Exception {
-    new Editor(conversation, previewHost).start(port, review, model, namespace);
+    new Editor(conversation, claude, previewHost).start(port, review, model, namespace);
   }
 }

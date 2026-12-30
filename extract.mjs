@@ -66,7 +66,6 @@ export function csv(text, sep = ",") {
     } else if (!quote && (ch === sep || ch === "\n")) {
       row.push(s.trim());
       s = "";
-      if (row.length > 256) throw Error("CSV 열 한도 초과");
       if (ch === "\n") {
         if (row.some(Boolean)) a.push([start + "행", row]);
         row = [];
@@ -93,8 +92,6 @@ export function combine(rows) {
     v.evidence.push(...row.evidence);
     v.selected ||= row.selected;
   }
-  if (unique.size > 500)
-    throw Error("후보 500개 초과 · 작은 문서로 나눠 주세요.");
   return [...unique.values()];
 }
 const negative =
@@ -106,7 +103,7 @@ const sentences = (line) =>
     .filter(Boolean);
 export function extract(records, ai = [], aiOnly = false) {
   const contact =
-    /(?:담당자|전화번호|휴대폰|연락처|이메일|전자우편|e-mail|email)\s*[:：]|[\w.+-]+@[\w.-]+\.\w+|0\d{1,2}[- .]?\d{3,4}[- .]?\d{4}/i;
+    /(?:담당자|전화번호|휴대폰|연락처|이메일|전자우편|e-mail|email)\s*[:：]|(?<![\w.+-])[\w.+-]+@[\w.-]+\.\w+|0\d{1,2}[- .]?\d{3,4}[- .]?\d{4}/i;
   const original = records;
   records = records.map((v) =>
     contact.test(v.cells.join(" ")) ? { ...v, cells: [""] } : v,

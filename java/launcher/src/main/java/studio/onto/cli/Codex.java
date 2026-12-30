@@ -10,7 +10,7 @@ import java.util.concurrent.*;
 import java.util.stream.IntStream;
 import studio.onto.OntologyEngine.Suggestion;
 
-/** One ephemeral, read-only Codex request. Only numbered excerpts go to the model. */
+/** Batch selected excerpts into ephemeral, read-only Codex requests. Only numbered excerpts go to the model. */
 final class Codex {
   static byte[] resource(String name) throws IOException {
     try (var stream = Objects.requireNonNull(Codex.class.getResourceAsStream("/" + name))) {
@@ -33,15 +33,74 @@ final class Codex {
     return "codex";
   }
 
-  private static String read(InputStream stream) {
-    try (stream) {
-      return new String(stream.readNBytes(2 * 1024 * 1024), UTF_8);
-    } catch (IOException e) {
-      return "";
+  // These bound one model request, not the number of documents or selected rows.
+  private static final int BATCH_ROWS = 300;
+  private static final int BATCH_CHARS = 50_000;
+
+  private record Batch(List<String> texts, List<Integer> rows) {}
+
+  private static int boundary(String text, int start) {
+    int end = start + BATCH_CHARS;
+    if (text.length() <= end) return text.length();
+    // Prefer sentence boundaries, then word boundaries. Never split a surrogate pair.
+    int space = -1;
+    for (int i = end; i > start + BATCH_CHARS / 2; i--) {
+      char ch = text.charAt(i - 1);
+      if ("!?。！？\n".indexOf(ch) >= 0 || ch == '.' && Character.isWhitespace(text.charAt(i)))
+        return i;
+      if (space < 0 && Character.isWhitespace(ch)) space = i;
     }
+    if (space > 0) return space;
+    return Character.isHighSurrogate(text.charAt(end - 1)) ? end - 1 : end;
+  }
+
+  private static List<Batch> batches(List<String> texts, List<Integer> indices) {
+    var result = new ArrayList<Batch>();
+    var batch = new Batch(new ArrayList<>(), new ArrayList<>());
+    int chars = 0;
+    for (int i = 0; i < texts.size(); i++) {
+      String text = texts.get(i);
+      for (int start = 0; start < text.length(); ) {
+        int end = boundary(text, start);
+        String part = text.substring(start, end);
+        start = end;
+        if (part.isBlank()) continue;
+        if (batch.texts.size() == BATCH_ROWS || chars + part.length() > BATCH_CHARS) {
+          result.add(batch);
+          batch = new Batch(new ArrayList<>(), new ArrayList<>());
+          chars = 0;
+        }
+        batch.texts.add(part);
+        batch.rows.add(indices.get(i));
+        chars += part.length();
+      }
+    }
+    if (!batch.texts.isEmpty()) result.add(batch);
+    return result;
   }
 
   static Proposals design(List<String> texts, List<Integer> indices) throws Exception {
+    var batches = batches(texts, indices);
+    var facts = new LinkedHashSet<Suggestion>();
+    var graph = new KnowledgeGraph.Combiner();
+    for (int i = 0; i < batches.size(); i++) {
+      if (Thread.interrupted()) throw new InterruptedException();
+      var batch = batches.get(i);
+      try {
+        var result = request(batch.texts, batch.rows);
+        graph.add(result.kg());
+        facts.addAll(result.facts());
+      } catch (IOException | IllegalArgumentException error) {
+        if (batches.size() == 1) throw error;
+        throw new IOException(
+            "Codex 분할 분석 " + (i + 1) + "/" + batches.size() + " 실패 · " + error.getMessage(),
+            error);
+      }
+    }
+    return new Proposals(List.copyOf(facts), graph.finish());
+  }
+
+  private static Proposals request(List<String> texts, List<Integer> indices) throws Exception {
     var numbered =
         IntStream.range(0, texts.size())
             .mapToObj(i -> Map.of("row", i, "text", texts.get(i)))
@@ -83,8 +142,16 @@ final class Codex {
       }
       final Process process = child;
       try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
-        var out = executor.submit(() -> read(process.getInputStream()));
-        var err = executor.submit(() -> read(process.getErrorStream()));
+        var out = executor.submit(() -> process.getInputStream().readAllBytes());
+        var err =
+            executor.submit(
+                () -> {
+                  try (var stream = process.getErrorStream()) {
+                    var message = new String(stream.readNBytes(64 * 1024), UTF_8);
+                    stream.transferTo(OutputStream.nullOutputStream());
+                    return message;
+                  }
+                });
         var input =
             executor.submit(
                 () -> {
@@ -118,9 +185,12 @@ final class Codex {
         }
         input.get();
         try {
-          var response = JSON.readTree(out.get(5, TimeUnit.SECONDS));
+          var response =
+              JSON.reader()
+                  .with(com.fasterxml.jackson.databind.DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
+                  .readTree(out.get(5, TimeUnit.SECONDS));
           var facts = response.required("facts");
-          if (!facts.isArray() || facts.size() > 500) throw new IllegalArgumentException();
+          if (!facts.isArray()) throw new IllegalArgumentException();
           var suggestions = new ArrayList<Suggestion>();
           for (var fact : facts) {
             if (!fact.path("row").isInt() || !KIND.containsKey(fact.path("kind").asText()))
@@ -128,11 +198,17 @@ final class Codex {
             var candidate = JSON.treeToValue(fact, Suggestion.class);
             if (candidate.row() < 0 || candidate.row() >= texts.size())
               throw new IllegalArgumentException();
-            suggestions.add(candidate);
+            suggestions.add(
+                new Suggestion(
+                    indices.get(candidate.row()),
+                    candidate.kind(),
+                    candidate.subject(),
+                    candidate.name(),
+                    candidate.object()));
           }
           return new Proposals(suggestions, KnowledgeGraph.read(response.get("kg"), indices));
         } catch (Exception invalid) {
-          throw new IOException("Codex 응답의 형식이나 근거 번호를 확인할 수 없습니다. 다시 시도하세요.");
+          throw new IOException("Codex 응답의 형식이나 근거 번호를 확인할 수 없습니다. 다시 시도하세요.", invalid);
         }
       }
     } finally {

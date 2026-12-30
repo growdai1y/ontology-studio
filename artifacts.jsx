@@ -1,5 +1,7 @@
+import { LocalValidation } from "./local-validation/panel.jsx";
 import { Database } from "lucide-react";
-import ProjectKG from "./ProjectKG.jsx";
+import ProjectKG, { api as projectApi } from "./ProjectKG.jsx";
+import ProjectPanel, { GraphSource, syncProject } from "./ProjectPanel.jsx";
 import { CafeLab } from "./CafeLab.jsx";
 import React, { useMemo, useState, useRef, useEffect } from "react";
 import {
@@ -131,30 +133,53 @@ function KGInspector({
     </div>
   );
 }
-export function MapTabs({ tab, setTab, kg, count, lab, table = true }) {
+export function MapTabs({
+  tab,
+  setTab,
+  kg,
+  count,
+  lab,
+  local,
+  project,
+  indexed,
+  checking,
+  table = true,
+}) {
   return (
-    <div className="mapTabs">
+    <div className="mapTabs" inert={checking || undefined}>
       <button aria-pressed={tab === "schema"} onClick={() => setTab("schema")}>
         <Workflow />
         온톨로지 <small>개념 {count}</small>
       </button>
-      <button aria-pressed={tab === "kg"} onClick={() => setTab("kg")}>
+      <button
+        aria-pressed={tab === "kg" || tab === "project"}
+        onClick={() => setTab(project && indexed ? "project" : "kg")}
+      >
         <Network />
-        지식 그래프 (KG) <small>개체 {kg?.nodes.length || 0}</small>
+        지식 그래프 (KG){" "}
+        {!(project && indexed) && <small>개체 {kg?.nodes.length || 0}</small>}
       </button>
-      {window.javaEngine && (
+      {project && (
         <button
-          aria-pressed={tab === "project"}
-          onClick={() => setTab("project")}
+          aria-pressed={tab === "import"}
+          onClick={() => setTab("import")}
         >
           <Database />
-          프로젝트 KG
+          데이터 가져오기
         </button>
       )}
       {lab && (
         <button aria-pressed={tab === "rules"} onClick={() => setTab("rules")}>
           <ShieldCheck />
           검증·추론
+        </button>
+      )}
+      {local && (
+        <button
+          aria-pressed={tab === "fuseki"}
+          onClick={() => setTab("fuseki")}
+        >
+          <Database /> 로컬 Fuseki
         </button>
       )}
       {table && (
@@ -166,9 +191,26 @@ export function MapTabs({ tab, setTab, kg, count, lab, table = true }) {
     </div>
   );
 }
-export function ModelGraph({ indexed, model, source, revise, focus }) {
+export function ModelGraph({
+  indexed: existing,
+  ttl,
+  session,
+  model,
+  source,
+  revise,
+  focus,
+  practiceSession,
+}) {
+  const project =
+    window.javaEngine &&
+    !practiceSession &&
+    !example(source) &&
+    !session.hosted &&
+    !!session.facts;
+  const [indexed, mark] = useState(existing),
+    [checking, check] = useState(false);
   const [tab, pick] = useState(
-    indexed
+    project && indexed
       ? "project"
       : typeof focus === "string" && model.kg
         ? "kg"
@@ -184,14 +226,35 @@ export function ModelGraph({ indexed, model, source, revise, focus }) {
       <MapTabs
         {...{
           tab,
+          indexed,
+          local: project,
+          checking,
+          project,
           kg: model.kg,
           setTab: pick,
-          lab: window.javaEngine && example(source) && model.kg,
+          lab: project || (window.javaEngine && example(source) && model.kg),
           table: false,
           count: diagram(model.facts, null, true).nodes.length,
         }}
       />
-      {tab === "project" ? (
+      {project && <GraphSource {...{ tab, pick, kg: model.kg, indexed }} />}
+      {project && ["import", "rules", "fuseki"].includes(tab) ? (
+        <ProjectPanel
+          key={tab}
+          {...{
+            tab,
+            facts: model.facts,
+            ttl,
+            indexed,
+            pick,
+            onBusy: check,
+            onImported: () => {
+              session.indexed = true;
+              mark(true);
+            },
+          }}
+        />
+      ) : project && tab === "project" ? (
         <ProjectKG />
       ) : (
         <>
@@ -255,8 +318,15 @@ export default function Artifacts({
   focusRow: F,
   model,
 }) {
+  const practice = example(session.source || draft.source);
+  const project =
+    window.javaEngine &&
+    !practice &&
+    !session.practiceSession &&
+    !session.hosted;
+  const [indexed, mark] = useState(session.indexed);
   const [tab, pick] = useState(
-    session.indexed && !focus
+    project && session.indexed && !focus
       ? "project"
       : typeof focus === "string"
         ? "kg"
@@ -264,6 +334,7 @@ export default function Artifacts({
   );
   const [trace, T] = useState(false),
     [busy, setBusy] = useState(false),
+    [checking, setChecking] = useState(false),
     [error, fail] = useState(""),
     [history, remember] = useState([[], []]);
   const renameStart = useRef();
@@ -277,8 +348,7 @@ export default function Artifacts({
     return () => window.removeEventListener("beforeunload", warn);
   }, [history]);
   const { facts, original, kg, originalKG, includeKG } = draft;
-  const practice = example(session.source || draft.source),
-    isKG = tab === "kg";
+  const isKG = tab === "kg";
   const cur = facts[focus];
   const selected = selectedFacts(draft).length,
     all = selected === facts.length;
@@ -389,9 +459,12 @@ export default function Artifacts({
     );
   }
   const [computed, update] = useState(null);
+  // Practice previews are independent of the model export checkbox.
+  const [previewKG, setPreviewKG] = useState(true);
+  const withData = tab === "fuseki" && practice ? previewKG : includeKG;
   const request = useMemo(
-    () => ({ facts, base, kg: includeKG ? kg : null }),
-    [facts, base, kg, includeKG, trace],
+    () => ({ facts, base, kg: withData ? kg : null }),
+    [facts, base, kg, withData, trace],
   );
   async function evaluate(input, signal) {
     const names = input.facts
@@ -466,6 +539,8 @@ export default function Artifacts({
     fail("");
     try {
       const data = result?.q ? result : await evaluate(input);
+      if (project && indexed)
+        await syncProject(rows, await projectApi("stats"));
       const file = save ? (await engine("save", input)).file : null;
       commit(data.q, rows, file);
     } catch (e) {
@@ -476,17 +551,22 @@ export default function Artifacts({
   }
   return (
     <div className="studioGraph reviewScreen" inert={busy ? true : undefined}>
-      <div className="mapMenu">
+      <div className="mapMenu" inert={checking || undefined}>
         <MapTabs
           {...{
             tab,
             setTab,
             kg,
             count: types.length,
-            lab: window.javaEngine && practice && kg,
+            lab: project || (window.javaEngine && practice && kg),
+            indexed,
+            project,
+            table: !practice && !session.practiceSession,
+            local:
+              project || (window.javaEngine && practice && !session.hosted),
           }}
         />
-        {tab !== "project" && (
+        {!["project", "fuseki", "import", "rules"].includes(tab) && (
           <>
             <div className="grow" />
             <button
@@ -520,7 +600,49 @@ export default function Artifacts({
           </>
         )}
       </div>
-      {tab === "project" ? (
+      {project && <GraphSource {...{ tab, pick: setTab, kg, indexed }} />}
+      {project && ["import", "rules", "fuseki"].includes(tab) ? (
+        <ProjectPanel
+          key={tab}
+          {...{
+            tab,
+            facts,
+            ttl: result?.ttl,
+            indexed,
+            pick: setTab,
+            onBusy: setChecking,
+            issue: !selected
+              ? "온톨로지에서 개념을 선택하세요."
+              : result?.error,
+            onImported: () => {
+              session.indexed = true;
+              mark(true);
+            },
+          }}
+        />
+      ) : tab === "fuseki" ? (
+        <>
+          <div className="mapGuide">
+            <Info />
+            카페 데이터를 로컬에 저장하고 조회해 보세요. 운영 서버에는 전송되지
+            않습니다.
+          </div>
+          <LocalValidation
+            practice
+            hasKG={!!kg}
+            previewKG={previewKG}
+            onPreview={setPreviewKG}
+            text={result?.ttl}
+            onBusy={setChecking}
+            linked={result?.linked}
+            issue={
+              !selected
+                ? "온톨로지 탭에서 검증할 항목을 선택하세요."
+                : result?.error
+            }
+          />
+        </>
+      ) : project && tab === "project" ? (
         <ProjectKG />
       ) : (
         <>

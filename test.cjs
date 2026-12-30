@@ -32,7 +32,7 @@ const { Parser } = require("n3");
     await p
       .getByLabel("산출물 파일")
       .setInputFiles(["examples/requirements.txt", "examples/dictionary.csv"]);
-    const ai = p.getByRole("button", { name: /Codex로 .*생성/ });
+    const ai = p.getByRole("button", { name: /AI로 .*생성/ });
     await ai.waitFor();
     assert.equal(await p.locator("nav,.reviewBody").count(), 0);
     let response = { facts: [] };
@@ -106,7 +106,7 @@ const { Parser } = require("n3");
     await click("질의 실행");
     await p.waitForSelector("td");
     assert.equal(await p.locator("td").innerText(), "true");
-    await click("Fuseki");
+    await click("로컬 검증");
     assert.equal(await p.getByText("서버에서 불러오기").count(), 0);
     assert.deepEqual(errors, []);
     console.log(

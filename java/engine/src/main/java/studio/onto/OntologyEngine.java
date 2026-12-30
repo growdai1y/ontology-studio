@@ -43,15 +43,17 @@ public final class OntologyEngine {
   public record Validation(boolean conforms, List<List<String>> rows, String report) {}
 
   public List<Row> read(Path file) throws Exception {
-    if (!Files.isRegularFile(file) || Files.size(file) > 10485760)
-      throw new IOException("10 MiB 이하 일반 파일만 지원합니다.");
+    if (!Files.isRegularFile(file)) throw new IOException("일반 파일만 지원합니다.");
     try (var in = Files.newInputStream(file)) {
-      return read(file.getFileName().toString(), in.readNBytes(10485761));
+      return readStream(file.getFileName().toString(), in);
     }
   }
 
   public List<Row> read(String filename, byte[] input) throws Exception {
-    if (input.length > 10485760) throw new IOException("10 MiB 초과");
+    return readStream(filename, new ByteArrayInputStream(input));
+  }
+
+  public List<Row> readStream(String filename, InputStream input) throws Exception {
     var doc = new Documents(filename);
     doc.parse(filename.substring(filename.lastIndexOf('.') + 1).toLowerCase(Locale.ROOT), input);
     if (doc.records.isEmpty()) throw new IOException("본문이 없습니다. 스캔본은 OCR이 필요합니다.");
@@ -72,17 +74,12 @@ public final class OntologyEngine {
   }
 
   private Review extract(List<Row> rows, List<Suggestion> suggestions, boolean aiOnly) {
-    if (rows.size() > 5000
-        || suggestions.size() > 500
-        || rows.stream().flatMap(r -> r.cells().stream()).mapToLong(String::length).sum() > 500000)
-      throw new IllegalArgumentException("문서 또는 후보 한도 초과");
     return new Extraction(rows).run(suggestions, aiOnly);
   }
 
   public Merge merge(String ttl, String base, List<Candidate> candidates, boolean includeEvidence) {
     if (!base.matches("https?://[^\\s<>]+[#/]") || URI.create(base).getHost() == null)
       throw new IllegalArgumentException("기본 IRI는 HTTP(S) 주소이며 # 또는 /로 끝나야 합니다.");
-    if (candidates.size() > 500) throw new IllegalArgumentException("후보 500개 초과");
     return new Merger(model(ttl), base, includeEvidence).apply(candidates);
   }
 

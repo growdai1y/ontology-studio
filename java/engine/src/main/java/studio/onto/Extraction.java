@@ -10,7 +10,7 @@ import java.util.stream.*;
 final class Extraction {
   private static final Pattern PRIVATE =
       Pattern.compile(
-          "(담당자|전화번호|휴대폰|연락처|이메일|전자우편|e-mail|email)\\s*[:：]|[\\w.+-]+@[\\w.-]+\\.\\w+|0\\d{1,2}[-"
+          "(담당자|전화번호|휴대폰|연락처|이메일|전자우편|e-mail|email)\\s*[:：]|(?<![\\w.+-])[\\w.+-]+@[\\w.-]+\\.\\w+|0\\d{1,2}[-"
               + " .]?\\d{3,4}[- .]?\\d{4}",
           Pattern.CASE_INSENSITIVE);
   private static final Pattern NEGATIVE =
@@ -150,7 +150,6 @@ final class Extraction {
         .computeIfAbsent(List.of(kind, s, p, o, clean(desc)), ignored -> new ArrayList<>())
         .add(new Evidence(row.file(), row.location(), origin, line));
     used.add(i);
-    if (grouped.size() > 500) throw new IllegalArgumentException("후보 500개 초과");
   }
 
   private static String[] sentences(String s) {
@@ -186,12 +185,13 @@ final class Extraction {
     this.aiOnly = aiOnly;
     Header header = null;
     List<String> headings = List.of();
-    String section = "";
+    List<String> section = List.of();
     for (int i = 0; i < rows.size(); i++) {
       var row = rows.get(i);
       var cells = row.cells();
       snippets.add("");
-      String group = row.file() + "|" + row.location().split(" · ")[0].replaceFirst("^\\d+행$", "");
+      var group =
+          List.of(row.file(), row.location().split(" · ")[0].replaceFirst("^\\d+행$", ""));
       if (!section.equals(group)) {
         section = group;
         header = null;

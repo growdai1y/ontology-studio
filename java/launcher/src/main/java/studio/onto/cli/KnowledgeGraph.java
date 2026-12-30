@@ -37,9 +37,7 @@ record KnowledgeGraph(
     var values = new ArrayList<Value>();
     for (String part : List.of("nodes", "edges", "values")) {
       JsonNode items = input.path(part);
-      if (!items.isArray() || items.size() > 1000)
-        throw new IllegalArgumentException(
-            "인라인 KG " + part + " 형식 또는 크기를 확인하세요. 큰 파일은 프로젝트 KG로 연결하세요.");
+      if (!items.isArray()) throw new IllegalArgumentException("KG " + part + " 배열을 확인하세요.");
       for (var item : items) {
         if (!item.path("row").isInt() || item.path("row").asInt() < 0)
           throw new IllegalArgumentException("KG 근거 행 번호를 확인하세요.");
@@ -62,6 +60,36 @@ record KnowledgeGraph(
     }
     if (nodes.isEmpty() && edges.isEmpty() && values.isEmpty()) return null;
     return new KnowledgeGraph(List.copyOf(nodes), List.copyOf(edges), List.copyOf(values));
+  }
+
+  /** CLI IDs are scoped to one response. Matching labels alone do not identify the same record. */
+  static final class Combiner {
+    private final Set<String> used = new HashSet<>();
+    private final List<Individual> nodes = new ArrayList<>();
+    private final List<Edge> edges = new ArrayList<>();
+    private final List<Value> values = new ArrayList<>();
+    private int next;
+
+    void add(KnowledgeGraph batch) {
+      if (batch == null) return;
+      var ids = new HashMap<String, String>();
+      for (var n : batch.nodes) {
+        String id = n.id;
+        while (!used.add(id)) id = "studioNode" + ++next;
+        if (ids.put(n.id, id) != null) throw new IllegalArgumentException("KG 개체 ID 중복입니다. " + n.id);
+        nodes.add(new Individual(id, n.label, n.type, n.row));
+      }
+      for (var e : batch.edges)
+        edges.add(new Edge(require(ids, e.source), require(ids, e.target), e.property, e.row));
+      for (var v : batch.values)
+        values.add(new Value(require(ids, v.source), v.property, v.value, v.row));
+    }
+
+    KnowledgeGraph finish() {
+      return nodes.isEmpty()
+          ? null
+          : new KnowledgeGraph(List.copyOf(nodes), List.copyOf(edges), List.copyOf(values));
+    }
   }
 
   static String text(JsonNode item, String key) {

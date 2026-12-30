@@ -52,6 +52,7 @@ async function open(...args) {
       await p.screenshot({ path: cwd + "/" + name + ".png" });
     };
     await p.goto(url);
+    await p.locator(".practiceExample summary").click();
     await click("파일 먼저 보기");
     await click("미리 만든 예시 답안 보기");
     await p.waitForSelector(".mapNode");
@@ -127,10 +128,12 @@ async function open(...args) {
     );
     await click("검증·추론");
     await p.locator(".vipLab").waitFor();
-    assert.match(await p.locator("body").innerText(), /새 관계 35건/);
+    assert.equal(await p.locator(".cafeLab .labSection.infer").count(), 0);
+    assert.doesNotMatch(
+      await p.locator(".cafeLab").innerText(),
+      /주문메뉴|새 관계/,
+    );
     assert.match(await p.locator("body").innerText(), /68개 검사 · 모두 통과/);
-    await p.getByLabel("추론할 주문").selectOption("order3");
-    assert.match(await p.locator(".inferredLine").innerText(), /콜드브루/);
     await click("수량 0으로 시험");
     await p.locator(".violation").waitFor();
     await shot("violation");

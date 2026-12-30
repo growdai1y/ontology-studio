@@ -11,6 +11,17 @@
   <resource><directory>src/main/resources</directory></resource>
   <resource><directory>../../examples/practice</directory><targetPath>practice</targetPath></resource>
  </resources><plugins>
+ <plugin>
+  <groupId>org.apache.maven.plugins</groupId><artifactId>maven-antrun-plugin</artifactId><version>3.1.0</version>
+  <executions><execution><id>local-fuseki</id><phase>process-classes</phase><goals><goal>run</goal></goals>
+   <configuration><target>
+    <copy file="${project.basedir}/../../.agents/skills/ontology-studio/fuseki.jar" tofile="${project.build.directory}/fuseki.jar"/>
+    <mkdir dir="${project.build.outputDirectory}/validation"/>
+    <javac srcdir="src/probe" destdir="${project.build.outputDirectory}/validation"
+           release="21" encoding="UTF-8" includeantruntime="false" classpath="${project.build.directory}/fuseki.jar"/>
+   </target></configuration>
+  </execution></executions>
+ </plugin>
  <plugin><groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId><version>3.4.5</version>
  <configuration><mainClass>studio.onto.cli.Main</mainClass></configuration>
  <executions><execution><goals><goal>repackage</goal></goals></execution></executions>

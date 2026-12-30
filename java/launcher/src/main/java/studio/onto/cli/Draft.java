@@ -17,7 +17,11 @@ record Draft(
       throw new IllegalArgumentException("AI 초안이 필요합니다. 대화에서 전체 모델을 설계한 뒤 --facts로 준비하세요.");
     var details = JSON.readTree(metadata.toFile());
     var base = details.required("base").asText();
-    String expected = origin(details.path("source").asText());
+    String expected =
+        details.path("conversation").asBoolean()
+                && details.path("source").asText().equals("practice")
+            ? "AI"
+            : origin(details.path("source").asText());
     if (namespace != null && !namespace.equals(base))
       throw new IllegalArgumentException("AI 초안의 기본 IRI와 다릅니다.");
     var facts = candidates(folder.resolve("candidates.json"));

@@ -12,3 +12,5 @@ backend/pdfbox.jar
 .agents/skills/ontology-studio/ontology.cjs
 java/**/target/
 .agents/skills/ontology-studio/runtime/
+
+__pycache__/

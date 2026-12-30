@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import {
   ShieldCheck,
   Crown,
-  Route,
   ArrowRight,
   Download,
   LoaderCircle,
@@ -168,7 +167,6 @@ export function CafeLab({ kg, facts, run, visit }) {
     [attempt, retry] = useState(0);
   const nodes = new Map(kg.nodes.map((n, i) => [n.id, { ...n, index: i }]));
   const orders = kg.nodes.filter((n) => /^order\d+$/.test(n.id));
-  const [id, select] = useState(orders[0].id);
   const label = (id) => nodes.get(id)?.label || id;
   const toNode = (id) => visit("nodes:" + nodes.get(id).index);
   const qty = kg.values.findIndex((v) => v.property === "수량");
@@ -218,7 +216,6 @@ export function CafeLab({ kg, facts, run, visit }) {
         주문과 메뉴를 검증하고 있습니다…
       </div>
     );
-  const inferred = data.inferred.filter((v) => v.source === id);
   const count = (type) => kg.nodes.filter((n) => type.includes(n.type)).length;
   return (
     <div className="cafeLab">
@@ -299,79 +296,6 @@ export function CafeLab({ kg, facts, run, visit }) {
             trial ? "cafe-trial-report" : "cafe-report",
             "검사 보고서",
           )}
-        </div>
-      </div>
-      <div className="labSection infer">
-        <div className="labHeadline">
-          <Route />
-          <h3>
-            주문과 메뉴를 바로 연결하기 <small>선택 예제 · SWRL</small>
-          </h3>
-          <div className="grow" />
-          <b className="pass">새 관계 {data.inferred.length}건</b>
-        </div>
-        <p>
-          <b>{label(id)}</b>의 주문항목을 따라가면{" "}
-          {inferred.map((v) => label(v.target)).join(", ") || "해당 메뉴"}를
-          찾을 수 있습니다. 아래의 ‘주문메뉴’는 같은 경로를 한 번에 보여 주는
-          선택 관계입니다. 수량은 주문항목에 남고 VIP 판정에는 이 관계가
-          필요하지 않습니다.
-        </p>
-        <div className="paths">
-          <select
-            aria-label="추론할 주문"
-            value={id}
-            onChange={(e) => select(e.target.value)}
-          >
-            {orders.map((o) => (
-              <option key={o.id} value={o.id}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-          <div>
-            {inferred.map((v) => (
-              <div className="pathLine" key={v.target}>
-                <span>포함 →</span>
-                {v.via.map((i) => (
-                  <button key={i} onClick={() => toNode(i)}>
-                    {label(i)}
-                  </button>
-                ))}
-                <span>참조 →</span>
-                <button onClick={() => toNode(v.target)}>
-                  {label(v.target)}
-                </button>
-              </div>
-            ))}
-            {!inferred.length && <p>이 주문에서 추론한 메뉴가 없습니다.</p>}
-          </div>
-        </div>
-        <div className="inferredLine">
-          <button onClick={() => toNode(id)}>{label(id)}</button>
-          <span>주문메뉴 →</span>
-          {inferred.map((v) => (
-            <button key={v.target} onClick={() => toNode(v.target)}>
-              {label(v.target)}
-            </button>
-          ))}
-        </div>
-        <details>
-          <summary>주문메뉴 규칙과 기호 설명</summary>
-          <p>
-            ?o는 주문, ?i는 주문항목, ?m은 메뉴입니다. ∧는 모든 조건을 만족해야
-            함을, →는 새로 알아낸 사실을 뜻합니다.
-          </p>
-          <code>{data.rule}</code>
-          <p>
-            주문메뉴(?o, ?m)는 두 개체를 잇는 객체 속성입니다. 연습용 규칙
-            파일에 주문에서 메뉴로 가는 관계로 선언하며 원래 모델에는 추가하지
-            않습니다.
-          </p>
-        </details>
-        <div className="labFiles">
-          {file(data.swrl, "cafe-rule", "추론 규칙")}
-          {file(data.inferredTtl, "cafe-inferred", "추론 결과")}
         </div>
       </div>
     </div>

@@ -32,7 +32,7 @@ const run = (...args) =>
     p.on("dialog", (d) => d.accept());
     const click = (s) => p.getByText(s, { exact: true }).first().click();
     await p.goto(url);
-    await p.getByText("Codex · 현재 대화").waitFor();
+    await p.getByText("AI · 현재 대화").waitFor();
     listener = spawn(
       "java",
       ["-jar", jar, "listen", "--port", new URL(url).port],
@@ -43,7 +43,8 @@ const run = (...args) =>
       [Symbol.asyncIterator]();
     await p.screenshot({ path: cwd + "/start.png" });
     assert(!fs.existsSync(cwd + "/result"));
-    await click("Codex로 연습 시작");
+    await p.locator(".practiceExample summary").click();
+    await click("AI로 연습 시작");
     await p.locator(".practiceJob").waitFor();
     const { ontology_request: req } = JSON.parse((await requests.next()).value);
     assert.equal(req.review, "result");

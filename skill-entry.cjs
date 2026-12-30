@@ -13,8 +13,7 @@ const safe = (s) =>
 function parse(file) {
   const kind = path.extname(file).slice(1).toLowerCase(),
     label = path.basename(file);
-  if (!fs.statSync(file).isFile() || fs.statSync(file).size > 10485760)
-    throw Error("10 MiB 이하의 일반 파일만 읽을 수 있습니다.");
+  if (!fs.statSync(file).isFile()) throw Error("일반 파일만 읽을 수 있습니다.");
   const buffer = fs.readFileSync(file);
   let rows;
   if (["pdf", "docx", "xlsx"].includes(kind)) {
@@ -35,7 +34,7 @@ function parse(file) {
           cwd: __dirname,
           stdio: [fd, "pipe", "pipe"],
           timeout: 35000,
-          maxBuffer: 6 * 1024 * 1024,
+          maxBuffer: Infinity,
         },
       );
     } finally {
@@ -46,7 +45,6 @@ function parse(file) {
     rows = output.records;
   } else if (["txt", "md", "csv", "tsv"].includes(kind)) {
     const text = new TextDecoder("utf-8", { fatal: true }).decode(buffer);
-    if (text.length > 500000) throw Error("50만 자를 넘는 문서입니다.");
     rows = ["csv", "tsv"].includes(kind)
       ? csv(text, kind === "csv" ? "," : "\t")
       : text
@@ -188,21 +186,15 @@ function main() {
       ai = JSON.parse(fs.readFileSync(files[1], "utf8")).facts;
       files = files.slice(2);
     }
-    if (!Array.isArray(ai) || ai.length > 500) throw Error("AI 후보 형식 오류");
+    if (!Array.isArray(ai)) throw Error("AI 후보 형식 오류");
     if (
       !files.length ||
-      files.length > 10 ||
       new Set(files.map((f) => path.basename(f))).size !== files.length
     )
-      throw Error("파일명 중복 없이 1~10개를 지정하세요.");
+      throw Error("파일명 중복 없이 문서를 지정하세요.");
     let records = [];
     for (const f of files) {
-      records.push(...parse(f));
-      if (
-        records.length > 5000 ||
-        records.reduce((n, v) => n + v.cells.join("").length, 0) > 500000
-      )
-        throw Error("5,000행 또는 50만 자 초과");
+      for (const record of parse(f)) records.push(record);
     }
     fs.mkdirSync(dir, { mode: 0o700 });
     writeReview(records, ai);

@@ -1,0 +1,172 @@
+.storageGuide .labSection + .labSection {
+  margin-top: 12px;
+}
+.storageGuide .labHeadline h3 {
+  margin: 0;
+}
+.storageGuide .labSection {
+  color: #284843;
+  line-height: 1.65;
+  font-size: 13px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.storageGuide .labSection table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.storageGuide .labSection :is(th, td) {
+  min-width: 0;
+  padding: 6px 8px;
+  vertical-align: top;
+  text-align: left;
+  border-bottom: 1px solid #dde8e5;
+  white-space: normal;
+}
+.storageGuide .labSection th {
+  background: #edf4f3;
+  color: #355e58;
+}
+.storageGuide .labSection caption {
+  text-align: left;
+  font-weight: 600;
+  margin: 8px 0 4px;
+}
+.storageGuide .storageCompare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.storageGuide .storageCompare > div {
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  border: 1px solid #dae6e3;
+  border-radius: 10px;
+  background: #f8fbfa;
+}
+.storageGuide .storageCompare strong {
+  font-size: 15px;
+  color: #165b50;
+}
+.storageGuide .storageCompare p {
+  margin: 4px 0;
+}
+.storageGuide .storageCompare table {
+  background: white;
+}
+.storageGuide .storageCompare table :is(th, td) {
+  padding: 4px 6px;
+  font-size: 12px;
+}
+.storageGuide .storageCompare table td:first-child {
+  color: inherit;
+  font-weight: inherit;
+}
+.storageGuide .storageCompare table b {
+  color: #02624f;
+  background: #d9f4e8;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+.storageGuide .storageCompare table em {
+  font-style: normal;
+  font-weight: 700;
+  color: #5c4289;
+  background: #eee8fb;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+.storageGuide .storagePath {
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 7px;
+  text-align: center;
+}
+.storageGuide .storagePath b {
+  background: white;
+  border: 1px solid #9cbab1;
+  border-radius: 8px;
+  padding: 8px 14px;
+  min-width: 40%;
+}
+.storageGuide .storagePath > b:first-child {
+  background: #d9f4e8;
+  color: #02624f;
+  border-color: #97cdb6;
+}
+.storageGuide .storageBranches {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+}
+.storageGuide .storageBranches > div {
+  display: grid;
+  gap: 7px;
+}
+.storageGuide .storageBranches > div:first-child b {
+  background: #eee8fb;
+  color: #5c4289;
+  border-color: #c9bbdf;
+}
+.storageGuide .storagePath span {
+  color: #3a665d;
+}
+.storageGuide .storageFlow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1.2fr;
+  gap: 10px;
+  align-items: center;
+  margin: 15px 0 10px;
+}
+.storageGuide .storageFlow div,
+.storageGuide .storageTip {
+  padding: 12px;
+  background: #eaf6f0;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.storageGuide .storageFlow div {
+  display: grid;
+  align-self: stretch;
+  align-content: center;
+}
+.storageGuide .storageFlow div:nth-child(3) {
+  background: #f1effa;
+}
+.storageGuide .storageFlow div:last-child {
+  background: #183e40;
+  color: white;
+}
+.storageGuide .labSection code {
+  display: inline;
+  font-size: 12px;
+  padding: 1px 4px;
+  background: #e5f4ef;
+  color: #183e40;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.storageGuide .storageFacts td:first-child {
+  font-weight: 600;
+  color: #08705e;
+}
+.storageGuide .storageFacts tr:nth-child(n + 4) td:first-child {
+  color: #564983;
+}
+.storageGuide .storageSteps {
+  padding-left: 22px;
+  margin-bottom: 0;
+}
+.storageGuide .storageSteps li {
+  margin-top: 8px;
+}
+.storageGuide .storageSteps li > b:first-child {
+  margin-right: 6px;
+  color: #09644e;
+}

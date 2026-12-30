@@ -1,5 +1,6 @@
 import React, { useRef, useState } from "react";
 import {
+  FolderOpen,
   FileText,
   FileSpreadsheet,
   ArrowRight,
@@ -15,6 +16,7 @@ import {
   Plus,
   BookOpen,
 } from "lucide-react";
+import { picked, dropped } from "./intakeFiles.js";
 import { csv, extract, generate } from "./extract.mjs";
 import { citations, practiceData } from "./kg.mjs";
 import reference from "./examples/practice/cafe-reference.json";
@@ -39,17 +41,15 @@ async function request(url, data, binary = false) {
   return result;
 }
 
-async function parse(f) {
-  const kind = f.name.split(".").pop().toLowerCase();
+async function parse(f, name) {
+  const kind = f.name.match(/\.([^.]+)$/)?.[1].toLowerCase();
   if (!["txt", "md", "csv", "tsv", "pdf", "xlsx", "docx"].includes(kind))
     throw Error("지원하지 않는 형식입니다.");
-  if (f.size > 10485760) throw Error("파일당 최대 10 MiB입니다.");
   let rows;
   if (!window.javaEngine && ["txt", "md", "csv", "tsv"].includes(kind)) {
     const text = new TextDecoder("utf8", { fatal: true }).decode(
       await f.arrayBuffer(),
     );
-    if (text.length > 500000) throw Error("최대 50만 자입니다.");
     rows = ["csv", "tsv"].includes(kind)
       ? csv(text, kind === "csv" ? "," : "\t")
       : text
@@ -58,7 +58,7 @@ async function parse(f) {
           .filter((r) => r[1][0].trim());
   } else rows = (await request("files/" + kind, f, true)).records;
   if (!rows.length) throw Error("내용이 없습니다.");
-  return rows.map(([location, cells]) => ({ file: f.name, location, cells }));
+  return rows.map(([location, cells]) => ({ file: name, location, cells }));
 }
 
 function Cafe() {
@@ -128,86 +128,93 @@ function Cafe() {
 export function Steps({ stage }) {
   return (
     <ol className="journey">
-      {["산출물 준비", "Codex로 생성", "그래프 검토", "모델 저장"].map(
-        (t, i) => (
-          <li
-            key={t}
-            aria-current={stage === i ? "step" : undefined}
-            className={i < stage ? "done" : ""}
-          >
-            <b>{i < stage ? <Check /> : i + 1}</b>
-            {t}
-          </li>
-        ),
-      )}
+      {["산출물 준비", "AI로 생성", "그래프 검토", "모델 저장"].map((t, i) => (
+        <li
+          key={t}
+          aria-current={stage === i ? "step" : undefined}
+          className={i < stage ? "done" : ""}
+        >
+          <b>{i < stage ? <Check /> : i + 1}</b>
+          {t}
+        </li>
+      ))}
     </ol>
   );
 }
 
-function Start({ load, pick, busy, hosted, start }) {
+function Start({ load, drop, pick, pickFolder, busy, hosted, start }) {
   return (
     <>
       <h1>어떤 산출물로 시작할까요?</h1>
       <p>문서에서 개념과 관계를 찾아 온톨로지로 연결합니다.</p>
-      <div className="lesson">
-        <div>
-          <b className="eyebrow">
-            <Coffee /> Practice
-          </b>
-          <h2>카페 주문으로 배우기</h2>
-          <p>
-            이번 달에 누가 VIP고객이 될까요?
-            <br />
-            카페 문서로 온톨로지를 만들고, 월 10만 원 기준으로 VIP를 찾아보세요.
-          </p>
-          <div className="practiceActions">
-            <button className="primary" disabled={busy} onClick={start}>
-              <Sparkles /> Codex로 연습 시작
-            </button>
-            <button
-              className="peek"
-              disabled={busy}
-              onClick={() =>
-                load(
-                  examples.map((v) => new File([v.text], v.name)),
-                  true,
-                )
-              }
-            >
-              파일 먼저 보기 <ArrowRight />
-            </button>
-          </div>
-          <small className="practiceHint">
-            연습 파일 3개를 분석합니다. 현재 대화가 응답하지 않으면 로컬 Codex를
-            사용하며 사용량이 차감될 수 있습니다.
-          </small>
-        </div>
-        <Cafe />
-      </div>
-      <div className="divider">또는</div>
-      <button
-        disabled={busy}
+      <div
         className="uploadZone"
-        onClick={pick}
+        aria-label="내 산출물 업로드"
         onDragOver={(e) => e.preventDefault()}
-        onDrop={(e) => {
-          e.preventDefault();
-          load([...e.dataTransfer.files]);
-        }}
+        onDrop={drop}
       >
         <CloudUpload />
         <b>내 산출물 업로드</b>
-        <span>문서를 끌어 놓거나 클릭해 파일을 선택하세요.</span>
-        <small>
-          PDF · DOCX · XLSX · CSV · TSV · TXT · MD　/　최대 10개, 파일당 10 MiB
-        </small>
-      </button>
+        <span>
+          파일이나 폴더를 끌어 놓으세요. 하위 폴더의 지원 문서도 함께 읽습니다.
+        </span>
+        <div className="uploadActions">
+          <button className="outline" disabled={busy} onClick={pick}>
+            <FileText />
+            파일 선택
+          </button>
+          <button className="primary" disabled={busy} onClick={pickFolder}>
+            <FolderOpen />
+            폴더 선택
+          </button>
+        </div>
+        <small>PDF · DOCX · XLSX · CSV · TSV · TXT · MD</small>
+      </div>
       <p className="privacy">
         {hosted
           ? "파일은 비공개 Cloud 작업 공간에서 읽습니다."
           : "업로드한 파일은 로컬에서 읽습니다."}{" "}
-        다음 단계에서 Codex에 보낼 내용을 확인할 수 있습니다.
+        다음 단계에서 AI에 보낼 내용을 확인할 수 있습니다.
       </p>
+      <details className="practiceExample">
+        <summary>
+          <span className="eyebrow">
+            <Coffee /> 예제
+          </span>
+          카페 주문으로 배우기
+        </summary>
+        <div className="lesson">
+          <div>
+            <p>
+              이번 달에 누가 VIP고객이 될까요?
+              <br />
+              카페 문서로 온톨로지를 만들고, 월 10만 원 기준으로 VIP를
+              찾아보세요.
+            </p>
+            <div className="practiceActions">
+              <button className="primary" disabled={busy} onClick={start}>
+                <Sparkles /> AI로 연습 시작
+              </button>
+              <button
+                className="peek"
+                disabled={busy}
+                onClick={() =>
+                  load(
+                    examples.map((v) => new File([v.text], v.name)),
+                    true,
+                  )
+                }
+              >
+                파일 먼저 보기 <ArrowRight />
+              </button>
+            </div>
+            <small className="practiceHint">
+              연습 파일 3개만 분석합니다. AI 사용량이 차감될 수 있습니다.
+            </small>
+          </div>
+          <Cafe />
+        </div>
+      </details>
     </>
   );
 }
@@ -226,7 +233,7 @@ function PracticeJob({ job, error, onAction, busy }) {
   const title = failed
     ? "카페 주문 분석을 마치지 못했습니다"
     : job.phase === "connecting"
-      ? "Codex에 연결하고 있습니다"
+      ? "현재 대화에 연결하고 있습니다"
       : "카페 주문의 개념과 관계를 찾고 있습니다";
   return (
     <div className="intake">
@@ -264,9 +271,11 @@ function PracticeJob({ job, error, onAction, busy }) {
           )}
           {!failed && (
             <p className="tip">
-              {slow
-                ? "예상보다 오래 걸리고 있습니다. 다시 시도하면 이전 요청의 결과는 이 패널에 반영되지 않습니다."
-                : "그래프에서 회원과 VIP고객을 확인하고 ‘검증·추론’에서 월별 구매액을 살펴보세요."}
+              {job.phase === "connecting" && seconds >= 10
+                ? "패널을 연 대화에 ‘진행 중인 연습 요청을 받아 줘’라고 입력하면 이어서 진행할 수 있습니다."
+                : slow
+                  ? "예상보다 오래 걸리고 있습니다. 다시 시도하면 이전 요청의 결과는 이 패널에 반영되지 않습니다."
+                  : "그래프에서 회원과 VIP고객을 확인하고 ‘검증·추론’에서 월별 구매액을 살펴보세요."}
             </p>
           )}
           <div className="practiceActions">
@@ -303,7 +312,14 @@ function PracticeJob({ job, error, onAction, busy }) {
 }
 
 export default function Intake({ setDraft, base, session }) {
-  const input = useRef();
+  const input = useRef(),
+    folderInput = useRef();
+  const [report, setReport] = useState(null);
+  const pickFolder = () => folderInput.current.click();
+  function drop(e) {
+    e.preventDefault();
+    if (!busy) load(dropped(e.dataTransfer), false, docs, false, true);
+  }
   const [docs, setDocs] = useState([]),
     [practice, setPractice] = useState(false),
     [snippets, setSnippets] = useState([]),
@@ -315,8 +331,29 @@ export default function Intake({ setDraft, base, session }) {
   const [copyStatus, setCopyStatus] = useState("");
   const records = docs.flatMap((d) => d.records);
   const available = snippets.flatMap((s, i) => (s ? [i] : []));
+  const chosen = new Set(selected);
+  const byFile = new Map();
+  for (const i of available) {
+    const name = records[i].file;
+    if (!byFile.has(name)) byFile.set(name, []);
+    byFile.get(name).push(i);
+  }
   const texts = selected.map((i) => snippets[i]);
-  const tooLarge = texts.length > 300 || texts.join("").length > 50000;
+  const multiRequest =
+    texts.length > 300 || texts.reduce((sum, t) => sum + t.length, 0) > 50000;
+  const subset = [],
+    indices = [];
+  if (java && !practice) {
+    const files = new Set(selected.map((i) => records[i].file));
+    records.forEach((row, i) => {
+      if (chosen.has(i)) indices.push(subset.length);
+      else if (snippets[i] || !files.has(row.file)) return;
+      subset.push(row);
+    });
+  }
+  const [pages, setPages] = useState(new Map());
+  const pageSize = 100;
+  const [expanded, expand] = useState(new Set());
   const pick = () => input.current.click();
 
   const [starting, setStarting] = useState(null);
@@ -358,34 +395,61 @@ export default function Intake({ setDraft, base, session }) {
       setBusy("");
     }
   }
-  async function load(list, sample = false, retain = docs, auto = false) {
+  async function load(
+    list,
+    sample = false,
+    retain = docs,
+    auto = false,
+    folder = false,
+  ) {
     if (busy) return;
     setError("");
     setFailed(false);
     setHandoff("");
+    setReport(null);
+    setBusy("문서를 찾고 있습니다");
     try {
-      const names = [...retain, ...list].map((d) => d.name);
-      if (names.length > 10 || new Set(names).size !== names.length)
-        throw Error("파일 이름이 겹치지 않도록 최대 10개를 선택하세요.");
-      setBusy("문서를 읽고 있습니다");
-      const next = [...retain];
-      for (const file of list) {
+      const files = folder ? await list : picked(list);
+      if (folder && !files.length) throw Error("폴더에 읽을 파일이 없습니다.");
+      if (folder) {
+        const order = new Intl.Collator("ko", { numeric: true });
+        files.sort((a, b) => order.compare(a.name, b.name));
+      }
+      const names = new Set(retain.map((d) => d.name));
+      const next = [...retain],
+        skipped = [];
+      let count = 0;
+      for (const { file, name, error } of files) {
+        setBusy(`문서를 읽고 있습니다 · ${++count}/${files.length}`);
         try {
-          next.push({ name: file.name, records: await parse(file) });
+          if (error) throw Error(error);
+          if (names.has(name)) throw Error("이미 추가한 경로입니다.");
+          if (file.name.startsWith("~$"))
+            throw Error("Office 임시 파일입니다.");
+          const records = await parse(file, name);
+          const { snippets } = java
+            ? await request("preview", { records })
+            : extract(records, [], true);
+          if (!snippets.some((s) => s?.trim()))
+            throw Error(
+              "분석할 본문이 없습니다. 표 머리글이나 OCR 처리를 확인하세요.",
+            );
+          next.push({ name, records, snippets });
+          names.add(name);
         } catch (e) {
-          throw Error(file.name + " · " + e.message);
+          if (sample) throw Error(name + " · " + e.message);
+          const reason = /[가-힣]/.test(e.message)
+            ? e.message
+            : "문서를 읽지 못했습니다. 파일 손상, 암호 설정 또는 읽기 권한을 확인하세요.";
+          skipped.push({ name, reason });
         }
       }
-      const rows = next.flatMap((v) => v.records);
-      if (
-        rows.length > 5000 ||
-        rows.reduce((n, v) => n + v.cells.join("").length, 0) > 500000
-      )
-        throw Error("문서를 합쳐 5,000행, 50만 자까지 읽을 수 있습니다.");
-      const out =
-        next.length && java
-          ? await request("preview", { records: rows })
-          : extract(rows, [], true);
+      if (folder || skipped.length)
+        setReport({ added: next.length - retain.length, skipped });
+      if (files.length && next.length === retain.length) return;
+      const rows = next.flatMap((d) => d.records);
+      const out = { snippets: next.flatMap((d) => d.snippets) };
+      setPages(new Map());
       setDocs(next);
       setPractice(sample);
       setSnippets(out.snippets);
@@ -431,6 +495,11 @@ export default function Intake({ setDraft, base, session }) {
     );
     try {
       if (java) {
+        // Keep table headers for the selected documents, without forwarding unchecked text.
+        if (!practice) {
+          selected = indices;
+          records = subset;
+        }
         const data = await request(
           mode === "assistant" ? "assistant" : "generate",
           { records, selected, practice, reference: example },
@@ -508,7 +577,7 @@ export default function Intake({ setDraft, base, session }) {
     );
   if (handoff) {
     const instruction =
-      "$ontology-studio " +
+      "현재 열려 있는 Ontology Studio에서 " +
       JSON.stringify(handoff.input) +
       " 폴더의 snippets.json으로 전체 모델을 설계하고 complete 명령으로 " +
       JSON.stringify(handoff.review) +
@@ -517,16 +586,16 @@ export default function Intake({ setDraft, base, session }) {
       <div className="intake">
         <div className="intakeBody">
           <Steps stage={1} />
-          <h1>Codex에 보낼 산출물을 준비했습니다</h1>
+          <h1>AI에 보낼 산출물을 준비했습니다</h1>
           <section className="handoff">
             <b>선택한 본문으로 초안을 기다리고 있습니다.</b>
             <p>
-              현재 Codex 대화에서 작업 중이면 이 패널을 그대로 두세요. 초안
-              검증이 끝나면 온톨로지 그래프가 자동으로 열립니다.
+              현재 대화에서 작업 중이면 이 패널을 그대로 두세요. 초안 검증이
+              끝나면 온톨로지 그래프가 자동으로 열립니다.
             </p>
             <b>
-              대화가 끝났거나 생성이 시작되지 않으면 아래 요청을 같은 Codex
-              대화에 보내세요.
+              대화가 끝났거나 생성이 시작되지 않으면 아래 요청을 같은 대화에
+              보내세요.
             </b>
             <p className="instruction">{instruction}</p>
             <div className="bar">
@@ -585,11 +654,45 @@ export default function Intake({ setDraft, base, session }) {
             e.target.value = "";
           }}
         />
+        <input
+          type="file"
+          multiple
+          hidden
+          webkitdirectory=""
+          ref={folderInput}
+          aria-label="산출물 폴더"
+          onChange={(e) => {
+            if (e.target.files.length)
+              load(picked(e.target.files), false, docs, false, true);
+            e.target.value = "";
+          }}
+        />
+        {report && (
+          <div className="uploadReport">
+            <div role="status">
+              문서 {report.added}개 추가 · {report.skipped.length}개 건너뜀
+            </div>
+            {!!report.skipped.length && (
+              <details>
+                <summary>건너뛴 파일과 이유</summary>
+                <ul>
+                  {report.skipped.map(({ name, reason }, i) => (
+                    <li key={i}>
+                      <b>{name}</b> · {reason}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+          </div>
+        )}
         {!docs.length ? (
           <Start
             start={() => startPractice()}
             hosted={session.hosted}
             load={load}
+            drop={drop}
+            pickFolder={pickFolder}
             busy={!!busy}
             pick={pick}
           />
@@ -607,53 +710,113 @@ export default function Intake({ setDraft, base, session }) {
             <p>
               {practice
                 ? "Practice · 문서를 펼쳐 ‘회원은 주문을 생성한다’가 어느 파일에 있는지 찾아보세요."
-                : "문서를 펼쳐 Codex에 보낼 행을 선택하세요."}
+                : "파일별로 선택하거나 문서를 펼쳐 AI에 보낼 행을 선택하세요."}
             </p>
             <div className="fileList">
               {docs.map((d, index) => {
-                const rows = available.filter(
-                  (i) => records[i].file === d.name,
-                );
+                const rows = byFile.get(d.name) || [];
+                const page = pages.get(d.name) || 0;
+                const movePage = (to) =>
+                  setPages((prev) => new Map(prev).set(d.name, to));
+                const selectedCount = rows.filter((i) => chosen.has(i)).length;
                 const Icon = d.name.endsWith(".txt")
                   ? FileText
                   : FileSpreadsheet;
                 return (
-                  <div key={d.name} className="docItem">
-                    <details>
+                  <div
+                    key={d.name}
+                    className={"docItem" + (practice ? "" : " selectable")}
+                  >
+                    {!practice && (
+                      <input
+                        type="checkbox"
+                        className="docToggle"
+                        disabled={!!busy}
+                        aria-label={d.name + " 전체 선택"}
+                        checked={selectedCount === rows.length}
+                        ref={(el) => {
+                          if (el)
+                            el.indeterminate =
+                              selectedCount > 0 && selectedCount < rows.length;
+                        }}
+                        onChange={(e) => {
+                          const updated = new Set(selected);
+                          for (const i of rows)
+                            if (e.target.checked) updated.add(i);
+                            else updated.delete(i);
+                          select([...updated].sort((a, b) => a - b));
+                        }}
+                      />
+                    )}
+                    <details
+                      onToggle={(e) => {
+                        const open = e.currentTarget.open;
+                        if (records.length <= 1000) return;
+                        expand((prev) => {
+                          const copy = new Set(prev);
+                          if (open) copy.add(d.name);
+                          else copy.delete(d.name);
+                          return copy;
+                        });
+                      }}
+                    >
                       <summary>
                         <Icon />
                         <b>{d.name}</b>
                         <small>
-                          {rows.filter((i) => selected.includes(i)).length} /{" "}
-                          {rows.length}행
+                          {selectedCount} / {rows.length}행
                         </small>
                         <ChevronDown />
                       </summary>
-                      <div className="sources">
+                      {rows.length > pageSize && (
+                        <div className="sourcePages">
+                          <button
+                            disabled={!page}
+                            onClick={() => movePage(page - 1)}
+                          >
+                            이전
+                          </button>
+                          <span>
+                            {page * pageSize + 1}–
+                            {Math.min(rows.length, (page + 1) * pageSize)} /{" "}
+                            {rows.length}행
+                          </span>
+                          <button
+                            disabled={(page + 1) * pageSize >= rows.length}
+                            onClick={() => movePage(page + 1)}
+                          >
+                            다음
+                          </button>
+                        </div>
+                      )}
+                      <div className="sources" key={page}>
                         {rows.length === 0 && (
                           <p>
                             읽을 수 있는 본문이 없습니다. 표 머리글 또는 OCR을
                             확인하세요.
                           </p>
                         )}
-                        {rows.map((i) => (
-                          <label key={i}>
-                            <input
-                              type="checkbox"
-                              disabled={!!busy || !!handoff}
-                              checked={selected.includes(i)}
-                              onChange={(e) =>
-                                select(
-                                  e.target.checked
-                                    ? [...selected, i].sort((a, b) => a - b)
-                                    : selected.filter((n) => n !== i),
-                                )
-                              }
-                            />
-                            <small>{records[i].location}</small>
-                            {snippets[i]}
-                          </label>
-                        ))}
+                        {(records.length <= 1000 || expanded.has(d.name)) &&
+                          rows
+                            .slice(page * pageSize, (page + 1) * pageSize)
+                            .map((i) => (
+                              <label key={i}>
+                                <input
+                                  type="checkbox"
+                                  disabled={!!busy || !!handoff}
+                                  checked={chosen.has(i)}
+                                  onChange={(e) =>
+                                    select(
+                                      e.target.checked
+                                        ? [...selected, i].sort((a, b) => a - b)
+                                        : selected.filter((n) => n !== i),
+                                    )
+                                  }
+                                />
+                                <small>{records[i].location}</small>
+                                {snippets[i]}
+                              </label>
+                            ))}
                       </div>
                     </details>
                     {practice ? (
@@ -700,35 +863,34 @@ export default function Intake({ setDraft, base, session }) {
                     파일 추가
                   </button>
                 )}
+                {!practice && (
+                  <button disabled={!!busy || !!handoff} onClick={pickFolder}>
+                    <FolderOpen />
+                    폴더 추가
+                  </button>
+                )}
                 <span className="grow" />
                 <b>
                   {docs.length}개 파일 · {selected.length}행 선택
                 </b>
               </div>
             </div>
-            {tooLarge && (
-              <p role="alert">
-                Codex에 한 번에 보낼 수 있는 양은 300행, 5만 자입니다. 전송할
-                행을 줄여 주세요.
-              </p>
-            )}
             <div className="designBox">
               <h2>
                 <Sparkles />
                 온톨로지 생성
               </h2>
               <p>
-                Codex가 선택한 본문을 분석하면 원문과 대조하고 순환 상속과 속성
+                AI가 선택한 본문을 분석하면 원문과 대조하고 순환 상속과 속성
                 충돌을 검사합니다.
               </p>
               <p className="notice">
                 {practice ? (
-                  "연습 자료만 전송합니다. 현재 대화가 응답하지 않으면 로컬 Codex를 사용하며 사용량이 차감될 수 있습니다."
+                  "선택한 연습 자료만 분석합니다. AI 사용량이 차감될 수 있습니다."
                 ) : session.conversation ? (
                   <>
                     선택한 {selected.length}행의 본문과 파일명, 위치를 현재
-                    Codex 대화에서 분석합니다. 별도 CLI 로그인은 필요하지
-                    않습니다.
+                    대화에서 분석합니다. 별도 CLI 로그인은 필요하지 않습니다.
                   </>
                 ) : (
                   <>
@@ -736,12 +898,15 @@ export default function Intake({ setDraft, base, session }) {
                     CLI로 전송되며 사용량이 차감될 수 있습니다.
                   </>
                 )}{" "}
+                {multiRequest &&
+                  !session.conversation &&
+                  "선택한 내용을 여러 번에 나눠 분석합니다. 처리 시간과 사용량이 늘어날 수 있습니다. "}
                 {!practice && "민감한 내용은 선택을 해제하세요."}
               </p>
               <div className="bar">
                 <button
                   className="primary"
-                  disabled={!!busy || !!handoff || !selected.length || tooLarge}
+                  disabled={!!busy || !!handoff || !selected.length}
                   onClick={() =>
                     practice && java
                       ? startPractice(selected)
@@ -749,14 +914,14 @@ export default function Intake({ setDraft, base, session }) {
                   }
                 >
                   <Sparkles />
-                  {failed ? "Codex로 다시 생성" : "Codex로 온톨로지 생성"}
+                  {failed ? "AI로 다시 생성" : "AI로 온톨로지 생성"}
                 </button>
                 {java && !practice && !session.conversation && !failed && (
                   <button
                     disabled={!!busy || !selected.length}
                     onClick={() => design("assistant")}
                   >
-                    현재 Codex 대화에서 생성
+                    현재 대화에서 생성
                   </button>
                 )}
                 {practice && (
@@ -787,8 +952,12 @@ export default function Intake({ setDraft, base, session }) {
           <p role="alert">{error || session.error}</p>
         )}
         {java && !practice && !session.conversation && failed && (
-          <button className="outline" onClick={() => design("assistant")}>
-            현재 Codex 대화에서 이어가기
+          <button
+            className="outline"
+            disabled={!!busy || !selected.length}
+            onClick={() => design("assistant")}
+          >
+            현재 대화에서 이어가기
           </button>
         )}
         <small id="waiting" role="status" />

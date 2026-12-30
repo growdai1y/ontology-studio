@@ -11,8 +11,11 @@ import java.util.*;
 record Intake(List<Row> rows, List<Integer> indices, List<String> texts) {
   static List<Row> rows(JsonNode data) throws Exception {
     var rows = List.of(JSON.treeToValue(data.required("records"), Row[].class));
-    if (rows.isEmpty() || rows.stream().map(Row::file).distinct().count() > 10)
-      throw new IllegalArgumentException("산출물 1~10개를 선택하세요.");
+    if (rows.isEmpty()) throw new IllegalArgumentException("산출물을 하나 이상 선택하세요.");
+    // A folder-relative file label is evidence only. Never resolve it on the server.
+    for (var row : rows)
+      if (row.file() == null || row.file().isBlank())
+        throw new IllegalArgumentException("산출물 이름을 확인하세요.");
     return rows;
   }
 
@@ -21,7 +24,13 @@ record Intake(List<Row> rows, List<Integer> indices, List<String> texts) {
     var preview = ENGINE.design(input, List.of());
     var selected =
         new HashSet<>(List.of(JSON.treeToValue(data.required("selected"), Integer[].class)));
-    var headersExcluded = new HashSet<>(preview.missed());
+    var selectedFiles = new HashSet<String>();
+    for (int id : selected) {
+      if (id < 0 || id >= input.size()) throw new IllegalArgumentException("분석할 행을 확인하세요.");
+      selectedFiles.add(input.get(id).file());
+    }
+    // Only retain table headers belonging to documents with selected body rows.
+    var nonHeaders = new HashSet<>(preview.missed());
     var rows = new ArrayList<Row>();
     var indices = new ArrayList<Integer>();
     var texts = new ArrayList<String>();
@@ -32,7 +41,8 @@ record Intake(List<Row> rows, List<Integer> indices, List<String> texts) {
         indices.add(rows.size());
         texts.add(text);
         rows.add(input.get(i));
-      } else if (!headersExcluded.contains(i)) rows.add(input.get(i));
+      } else if (selectedFiles.contains(input.get(i).file()) && !nonHeaders.contains(i))
+        rows.add(input.get(i));
     }
     if (!selected.isEmpty() || texts.isEmpty()) throw new IllegalArgumentException("분석할 행을 확인하세요.");
     return new Intake(rows, indices, texts);
@@ -53,30 +63,19 @@ record Intake(List<Row> rows, List<Integer> indices, List<String> texts) {
   }
 
   Proposals proposals(boolean reference) throws Exception {
-    List<Suggestion> ai;
-    List<Integer> mapping = indices;
-    KnowledgeGraph kg = null;
-    if (reference) {
-      if (!isPractice(rows)) throw new IllegalArgumentException("예시 답안은 연습용 산출물 전체에만 적용됩니다.");
-      // Reference evidence uses the canonical order even when users reorder the three files.
-      var files = List.of("요구사항정의서.txt", "용어사전.csv", "속성정의서.csv");
-      mapping =
-          indices.stream()
-              .sorted(Comparator.comparingInt(i -> files.indexOf(rows.get(i).file())))
-              .toList();
-      ai =
-          List.of(
-              JSON.treeToValue(
-                  JSON.readTree(Codex.resource("practice/cafe-reference.json")).required("facts"),
-                  Suggestion[].class));
-    } else {
-      if (texts.size() > 300 || texts.stream().mapToInt(String::length).sum() > 50000)
-        throw new IllegalArgumentException("한 번에 최대 300행, 5만 자를 선택하세요.");
-      var response = Codex.design(texts, indices);
-      ai = response.facts();
-      kg = response.kg();
-    }
-    var locations = mapping;
+    if (!reference) return Codex.design(texts, indices);
+    if (!isPractice(rows)) throw new IllegalArgumentException("예시 답안은 연습용 산출물 전체에만 적용됩니다.");
+    // Reference evidence uses the canonical order even when users reorder the three files.
+    var files = List.of("요구사항정의서.txt", "용어사전.csv", "속성정의서.csv");
+    var locations =
+        indices.stream()
+            .sorted(Comparator.comparingInt(i -> files.indexOf(rows.get(i).file())))
+            .toList();
+    var ai =
+        List.of(
+            JSON.treeToValue(
+                JSON.readTree(Codex.resource("practice/cafe-reference.json")).required("facts"),
+                Suggestion[].class));
     return new Proposals(
         ai.stream()
             .map(
@@ -85,7 +84,7 @@ record Intake(List<Row> rows, List<Integer> indices, List<String> texts) {
                         locations.get(v.row()), v.kind(), v.subject(), v.name(), v.object()))
             .distinct()
             .toList(),
-        kg);
+        null);
   }
 
   void handoff(Path input) throws Exception {

@@ -39,6 +39,15 @@ const server = spawn(
     page.on("console", (m) => {
       if (m.text().includes("passive event listener")) errors.push(m.text());
     });
+    // Exercise the ordinary project UI with the existing test data.
+    await page.route("**/api/session", async (route) => {
+      const response = await route.fetch();
+      const session = await response.json();
+      await route.fulfill({
+        response,
+        json: { ...session, source: "conversation" },
+      });
+    });
     await page.goto(url);
     const canvas = page.locator("svg.networkCanvas:visible");
     const camera = () =>
@@ -99,13 +108,12 @@ const server = spawn(
       .click();
     await check("KG");
     await page
-      .getByRole("button", { name: "프로젝트 KG", exact: true })
+      .getByRole("button", { name: "데이터 가져오기", exact: true })
       .first()
       .click();
-    await page.waitForSelector(".kgWelcome button:enabled");
+
     await page
-      .locator("input[type=file]")
-      .last()
+      .getByLabel("KG 파일", { exact: true })
       .setInputFiles("examples/practice/cafe-kg.json");
     await page.waitForSelector(".projectKG[aria-busy=false] .mapNode");
     await check("project KG");

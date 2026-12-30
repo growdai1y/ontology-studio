@@ -22,7 +22,21 @@ final class Editor {
   private volatile Draft draft;
   private KgIndex index;
   private List<Candidate> indexTerms;
+
+  private record Upload(String token, List<Candidate> facts, String revision) {}
+
+  private Upload upload;
+
+  private void refreshTerms() throws Exception {
+    indexTerms =
+        index.stats.has("facts")
+            ? List.of(JSON.treeToValue(index.stats.get("facts"), Candidate[].class))
+            : draft.original().stream().map(c -> c.select(true)).toList();
+    session.put("projectFacts", indexTerms);
+  }
+
   private final boolean conversation;
+  private final boolean claude;
   private final String previewHost;
   private Map<String, String> pending;
 
@@ -67,6 +81,7 @@ final class Editor {
             : all;
     input.set("selected", JSON.valueToTree(selection));
     var intake = Intake.select(input);
+    session.put("practiceSession", true);
     if (data.path("reference").asBoolean(false)) {
       prepareReview(folder, intake.rows(), intake.proposals(true), namespace, "reference");
       return currentSession();
@@ -80,7 +95,8 @@ final class Editor {
       pending = Map.of("input", dir.toString(), "review", folder.toString());
     }
     phase(conversation ? "connecting" : "cli");
-    practiceWorker = Thread.startVirtualThread(() -> generatePractice(intake));
+    // The Claude Code skill consumes the same handoff. Never start a Codex worker in that mode.
+    if (!claude) practiceWorker = Thread.startVirtualThread(() -> generatePractice(intake));
     return session.get("practiceJob");
   }
 
@@ -112,11 +128,14 @@ final class Editor {
     }
   }
 
-  Editor(boolean conversation, String previewHost) {
+  Editor(boolean conversation, boolean claude, String previewHost) {
+    if (claude && previewHost != null)
+      throw new IllegalArgumentException("Claude Code는 로컬 Preview를 사용하세요.");
+    this.claude = claude;
     if (previewHost != null && !previewHost.matches("[a-z0-9][a-z0-9-]+--preview[.]chatgpt[.]site"))
       throw new IllegalArgumentException("Codex 비공개 미리보기 호스트를 확인하세요.");
     this.previewHost = previewHost;
-    this.conversation = conversation || previewHost != null;
+    this.conversation = claude || conversation || previewHost != null;
   }
 
   void start(int port, Path review, Path model, String base) throws Exception {
@@ -177,12 +196,16 @@ final class Editor {
       session.put("kg", draft.kg());
       if (!draft.kgSources().isEmpty()) session.put("kgSources", draft.kgSources());
     }
+    if (ProjectStore.exists(folder)) {
+      index = new KgIndex(folder);
+      refreshTerms();
+    }
     if (model != null) {
       var saved = candidates(Path.of(model + ".json"));
       var sidecar = Path.of(model + ".kg.json");
       var kg = Files.exists(sidecar) ? KnowledgeGraph.read(JSON.readTree(sidecar.toFile())) : null;
       draft.verify(model, saved, kg);
-      indexTerms = saved;
+      if (index == null || !index.stats.has("facts")) indexTerms = saved;
       if (kg != null) session.put("savedKg", kg);
       session.put("saved", saved);
       session.put("ttl", Files.readString(model));
@@ -204,10 +227,7 @@ final class Editor {
         return Map.of("waiting", true, "error", Objects.toString(e.getMessage(), "AI 초안 확인 실패"));
       }
     }
-    session.put(
-        "indexed",
-        draft != null
-            && Files.isRegularFile(folder.resolve(KgIndex.FILE), LinkOption.NOFOLLOW_LINKS));
+    session.put("indexed", draft != null && ProjectStore.exists(folder));
     session.put("conversation", conversation);
     session.put("hosted", previewHost != null);
     if (pending != null && phase == null) session.put("pending", pending);
@@ -216,7 +236,6 @@ final class Editor {
   }
 
   private void send(HttpExchange x, int status, Object result) throws IOException {
-    byte[] body = result instanceof byte[] bytes ? bytes : JSON.writeValueAsBytes(result);
     var headers = x.getResponseHeaders();
     headers.set(
         "Content-Type",
@@ -225,8 +244,13 @@ final class Editor {
     headers.set("X-Frame-Options", "DENY");
     headers.set("X-Content-Type-Options", "nosniff");
     headers.set("Cross-Origin-Resource-Policy", "same-origin");
-    x.sendResponseHeaders(status, body.length);
-    x.getResponseBody().write(body);
+    if (result instanceof byte[] body) {
+      x.sendResponseHeaders(status, body.length);
+      x.getResponseBody().write(body);
+    } else {
+      x.sendResponseHeaders(status, 0);
+      JSON.writeValue(x.getResponseBody(), result);
+    }
   }
 
   private boolean acquire() {
@@ -285,21 +309,52 @@ final class Editor {
                   StandardCharsets.UTF_8);
           if (filename.length() > 240 || filename.chars().anyMatch(Character::isISOControl))
             throw new IllegalArgumentException("파일 이름을 확인하세요.");
-          send(
-              x,
-              200,
+          String token = x.getRequestHeaders().getFirst("X-Studio-Import");
+          var plan = upload;
+          if (token != null && (plan == null || !token.equals(plan.token())))
+            throw new IOException("가져오기를 다시 시작하세요.");
+          if (index != null) index.guard(token == null ? "" : plan.revision());
+          var terms = token != null ? plan.facts() : indexTerms;
+          upload = null;
+          var result =
               KgIndex.load(
                   folder,
                   x.getRequestBody(),
                   draft.base(),
-                  draft.build(indexTerms).ttl(),
+                  draft.build(terms).ttl(),
                   filename,
-                  null));
+                  null,
+                  terms,
+                  index);
+          if (index == null) index = new KgIndex(folder);
+          refreshTerms();
+          send(x, 200, result);
           return;
         }
-        byte[] input = x.getRequestBody().readNBytes(10485761);
-        if (input.length > 10485760) throw new IOException("요청은 10 MiB 이하만 지원합니다.");
-        Object value = dispatch(route, input);
+        Object value;
+        var stream = x.getRequestBody();
+        if (route.startsWith("/api/files/")) {
+          var rows = ENGINE.readStream("upload." + route.substring(11), stream);
+          value =
+              Map.of(
+                  "records",
+                  rows.stream().map(row -> List.of(row.location(), row.cells())).toList());
+        } else if (Set.of(
+                "/api/preview",
+                "/api/assistant",
+                "/api/generate",
+                "/api/index/prepare",
+                "/api/index/sync",
+                "/api/merge",
+                "/api/save",
+                "/api/cafe")
+            .contains(route)) {
+          value = dispatchJson(route, JSON.readTree(stream));
+        } else {
+          byte[] input = stream.readNBytes(10485761);
+          if (input.length > 10485760) throw new IOException("요청은 10 MiB 이하만 지원합니다.");
+          value = dispatch(route, input);
+        }
         send(x, 200, value);
       } catch (Exception ex) {
         String message = Objects.toString(ex.getMessage(), ex.getClass().getSimpleName());
@@ -311,22 +366,59 @@ final class Editor {
   }
 
   private Object dispatch(String route, byte[] input) throws Exception {
-    if (route.startsWith("/api/files/")) {
-      var rows = ENGINE.read("upload." + route.substring(11), input);
-      return Map.of(
-          "records", rows.stream().map(row -> List.of(row.location(), row.cells())).toList());
-    }
+    if (route.equals("/api/local-validation"))
+      return LocalValidation.check(folder, input, previewHost);
     if (route.equals("/api/reason"))
       return ENGINE.reason(new String(input, StandardCharsets.UTF_8));
-    var data = JSON.readTree(input);
+    return dispatchJson(route, JSON.readTree(input));
+  }
+
+  private Object dispatchJson(String route, JsonNode data) throws Exception {
     if (route.startsWith("/api/index/")) {
       if (draft == null) throw new IllegalArgumentException("AI 검토 폴더가 필요합니다.");
+      if (route.equals("/api/index/prepare") || route.equals("/api/index/sync")) {
+        var facts = List.of(JSON.treeToValue(data.required("facts"), Candidate[].class));
+        String ttl = draft.build(facts).ttl();
+        String revision = data.path("revision").asText("");
+        if (index == null && ProjectStore.exists(folder)) index = new KgIndex(folder);
+        if (index != null) index.guard(revision);
+        if (route.endsWith("/prepare")) {
+          upload = new Upload(UUID.randomUUID().toString(), facts, revision);
+          return Map.of("token", upload.token(), "ttl", ttl);
+        }
+        if (index == null) return Map.of("indexed", false);
+        var result =
+            index.sync(
+                ttl,
+                JSON.valueToTree(indexTerms),
+                data.get("facts"),
+                data.path("confirm").asBoolean());
+        refreshTerms();
+        return result;
+      }
       if (index == null) index = new KgIndex(folder);
       return switch (route) {
         case "/api/index/stats" -> index.stats();
         case "/api/index/search" -> index.search(data);
         case "/api/index/page" -> index.page(data);
-        case "/api/index/edit" -> index.change(data);
+        case "/api/index/edit" -> {
+          index.guard(data.path("revision").asText());
+          yield index.change(data);
+        }
+        case "/api/index/restore" -> {
+          index.guard(data.path("revision").asText());
+          index.restore();
+          refreshTerms();
+          session.remove("saved");
+          session.remove("savedKg");
+          session.remove("ttl");
+          yield index.stats();
+        }
+        case "/api/index/check", "/api/index/view" -> {
+          if (previewHost != null) throw new IOException("로컬에서만 실행할 수 있습니다.");
+          index.guard(data.path("revision").asText());
+          yield ProjectValidation.run(index, data, route.endsWith("/view"));
+        }
         case "/api/index/export" ->
             index.export(
                 folder.resolve("project-" + UUID.randomUUID().toString().substring(0, 8) + ".ttl"));
@@ -345,6 +437,7 @@ final class Editor {
           if (index != null) {
             index.close();
             index = null;
+            upload = null;
           }
           folder = freshFolder();
           draft = null;
@@ -360,6 +453,7 @@ final class Editor {
         if (pending != null)
           throw new IllegalArgumentException("이 패널에서 이미 대화에 요청했습니다. 새로고침하여 확인하세요.");
         var intake = Intake.select(data);
+        session.put("practiceSession", data.path("practice").asBoolean(false));
         if (route.equals("/api/assistant")) {
           var requestDir =
               folder.resolveSibling(

@@ -2,7 +2,6 @@ package studio.onto.cli;
 
 import java.io.ByteArrayOutputStream;
 import java.net.URLDecoder;
-import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import org.apache.jena.rdf.model.*;
@@ -11,23 +10,13 @@ import org.apache.jena.riot.out.NodeFmtLib;
 import org.apache.jena.shacl.ShaclValidator;
 import org.apache.jena.shacl.Shapes;
 import org.apache.jena.vocabulary.*;
-import org.semanticweb.HermiT.ReasonerFactory;
-import org.semanticweb.owlapi.apibinding.OWLManager;
-import org.semanticweb.owlapi.formats.TurtleDocumentFormat;
-import org.semanticweb.owlapi.model.*;
 
-/**
- * Read-only café exercise. Only the fixed class hierarchy, property assertions and rule are passed
- * to HermiT. Validation and inference both use the asserted graph, independently.
- */
+/** Validate the asserted café graph and evaluate monthly VIP membership separately. */
 final class CafeRules {
-  private static final String RULE =
-      "주문(?o) ∧ 포함(?o, ?i) ∧ 주문항목(?i) ∧ 참조(?i, ?m) ∧ 메뉴(?m) → 주문메뉴(?o, ?m)";
   private static final String SH = "http://www.w3.org/ns/shacl#";
   final Model graph;
   private final Resource order, item, menu;
-  private final Property includes, refers, quantity, price, orderedMenu;
-  private final String base;
+  private final Property includes, refers, quantity, price;
   final Map<Resource, String> ids = new HashMap<>();
   private final Map<Resource, Set<Resource>> instances = new HashMap<>();
 
@@ -47,10 +36,7 @@ final class CafeRules {
     quantity = integerProperty("수량", item);
     price = integerProperty("판매가격", menu);
     String iri = includes.getURI();
-    base = iri.substring(0, Math.max(iri.lastIndexOf('#'), iri.lastIndexOf('/')) + 1);
-    orderedMenu =
-        graph.createProperty(
-            base + "ObjectProperty_" + URLEncoder.encode("주문메뉴", StandardCharsets.UTF_8));
+    String base = iri.substring(0, Math.max(iri.lastIndexOf('#'), iri.lastIndexOf('/')) + 1);
     var prefix = base + "Individual_";
     for (var individual : graph.listSubjectsWithProperty(RDF.type, OWL2.NamedIndividual).toList()) {
       if (!individual.isURIResource() || !individual.getURI().startsWith(prefix))
@@ -198,119 +184,9 @@ final class CafeRules {
     output.put("report", serialize(model));
   }
 
-  private static IRI iri(Resource r) {
-    return IRI.create(r.getURI());
-  }
-
-  private void infer(Map<String, Object> output) throws Exception {
-    var manager = OWLManager.createOWLOntologyManager();
-    var ontology = manager.createOntology();
-    var df = manager.getOWLDataFactory();
-    var o = df.getSWRLVariable(IRI.create("urn:cafe:variable:o"));
-    var i = df.getSWRLVariable(IRI.create("urn:cafe:variable:i"));
-    var m = df.getSWRLVariable(IRI.create("urn:cafe:variable:m"));
-    var head = df.getOWLObjectProperty(iri(orderedMenu));
-    var rule =
-        df.getSWRLRule(
-            Set.of(
-                df.getSWRLClassAtom(df.getOWLClass(iri(order)), o),
-                df.getSWRLObjectPropertyAtom(df.getOWLObjectProperty(iri(includes)), o, i),
-                df.getSWRLClassAtom(df.getOWLClass(iri(item)), i),
-                df.getSWRLObjectPropertyAtom(df.getOWLObjectProperty(iri(refers)), i, m),
-                df.getSWRLClassAtom(df.getOWLClass(iri(menu)), m)),
-            Set.of(df.getSWRLObjectPropertyAtom(head, o, m)));
-    manager.addAxiom(ontology, rule);
-    for (var entity : rule.getSignature())
-      manager.addAxiom(ontology, df.getOWLDeclarationAxiom(entity));
-    manager.addAxiom(
-        ontology,
-        df.getOWLAnnotationAssertionAxiom(
-            df.getRDFSLabel(), head.getIRI(), df.getOWLLiteral("주문메뉴", "ko")));
-    manager.addAxiom(
-        ontology, df.getOWLObjectPropertyDomainAxiom(head, df.getOWLClass(iri(order))));
-    manager.addAxiom(ontology, df.getOWLObjectPropertyRangeAxiom(head, df.getOWLClass(iri(menu))));
-    var bytes = new ByteArrayOutputStream();
-    manager.saveOntology(ontology, new TurtleDocumentFormat(), bytes);
-    output.put("swrl", bytes.toString(StandardCharsets.UTF_8));
-    output.put("rule", RULE);
-    // Restrict the reasoning input to named classes and assertions used in this lesson.
-    for (var st : graph.listStatements(null, RDFS.subClassOf, (RDFNode) null).toList()) {
-      if (st.getSubject().isURIResource() && st.getObject().isURIResource())
-        manager.addAxiom(
-            ontology,
-            df.getOWLSubClassOfAxiom(
-                df.getOWLClass(iri(st.getSubject())), df.getOWLClass(iri(st.getResource()))));
-    }
-    for (var individual : ids.keySet()) {
-      var subject = df.getOWLNamedIndividual(iri(individual));
-      for (var type : individual.listProperties(RDF.type).toList()) {
-        if (type.getObject().isURIResource() && type.getResource().hasProperty(RDF.type, OWL.Class))
-          manager.addAxiom(
-              ontology,
-              df.getOWLClassAssertionAxiom(df.getOWLClass(iri(type.getResource())), subject));
-      }
-      for (var property : List.of(includes, refers)) {
-        for (var st : individual.listProperties(property).toList()) {
-          if (st.getObject().isURIResource() && ids.containsKey(st.getResource()))
-            manager.addAxiom(
-                ontology,
-                df.getOWLObjectPropertyAssertionAxiom(
-                    df.getOWLObjectProperty(iri(property)),
-                    subject,
-                    df.getOWLNamedIndividual(iri(st.getResource()))));
-        }
-      }
-    }
-    var reasoner = new ReasonerFactory().createReasoner(ontology);
-    try {
-      if (!reasoner.isConsistent()) throw new IllegalArgumentException("카페 모델에 논리 모순이 있습니다.");
-      var inferred = new ArrayList<Map<String, Object>>();
-      var triples = ModelFactory.createDefaultModel();
-      var byIri = new HashMap<IRI, Resource>();
-      ids.keySet().forEach(r -> byIri.put(iri(r), r));
-      for (var source : instances.get(order)) {
-        var individual = df.getOWLNamedIndividual(iri(source));
-        for (var successor : reasoner.getObjectPropertyValues(individual, head).getFlattened()) {
-          var target = byIri.get(successor.getIRI());
-          if (target == null || graph.contains(source, orderedMenu, target)) continue;
-          // Only explain statements actually entailed by the reasoner.
-          var via =
-              source.listProperties(includes).toList().stream()
-                  .map(Statement::getResource)
-                  .filter(
-                      line ->
-                          instances.get(item).contains(line) && line.hasProperty(refers, target))
-                  .map(ids::get)
-                  .sorted()
-                  .toList();
-          inferred.add(
-              Map.of(
-                  "source",
-                  ids.get(source),
-                  "target",
-                  ids.get(target),
-                  "property",
-                  "주문메뉴",
-                  "via",
-                  via));
-          triples.add(source, orderedMenu, target);
-        }
-      }
-      inferred.sort(
-          Comparator.comparing((Map<String, Object> row) -> row.get("source").toString())
-              .thenComparing(row -> row.get("target").toString()));
-      output.put("inferred", inferred);
-      output.put("inferredTtl", serialize(triples));
-    } finally {
-      reasoner.dispose();
-      manager.removeOntology(ontology);
-    }
-  }
-
   private Map<String, Object> evaluate() throws Exception {
     var result = new LinkedHashMap<String, Object>();
     validate(result);
-    infer(result);
     try {
       result.put("vip", new VipRule(this).evaluate());
     } catch (IllegalArgumentException | java.time.DateTimeException e) {

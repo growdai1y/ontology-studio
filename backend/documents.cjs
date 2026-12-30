@@ -27,21 +27,10 @@ module.exports = async function (req, res) {
   res.once("close", () => abort.abort());
   try {
     const chunks = [];
-    let n = 0;
-    for await (const b of req) {
-      n += b.length;
-      if (n > 10 * 1024 * 1024) throw Error("파일당 최대 10 MiB입니다.");
-      chunks.push(b);
-    }
+    for await (const b of req) chunks.push(b);
     const input = Buffer.concat(chunks);
     if (kind === "ai")
-      return reply(
-        200,
-        await ai(
-          input.toString("utf8"),
-          AbortSignal.any([abort.signal, AbortSignal.timeout(185000)]),
-        ),
-      );
+      return reply(200, await ai(input.toString("utf8"), abort.signal));
     const data = await new Promise((ok, fail) => {
       const child = execFile(
         "java",
@@ -58,7 +47,7 @@ module.exports = async function (req, res) {
           signal: abort.signal,
           timeout: 35000,
           killSignal: "SIGKILL",
-          maxBuffer: 6 * 1024 * 1024,
+          maxBuffer: Infinity,
         },
         (err, out) =>
           err

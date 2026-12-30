@@ -37,7 +37,7 @@ async function open(...args) {
     p.on("pageerror", (e) => errors.push(e.message));
     p.on("dialog", (d) => d.accept());
     await p.goto(url);
-    await p.waitForSelector(".lesson");
+    await p.waitForSelector(".practiceExample summary");
     await p.screenshot({ path: "/tmp/onto-wait.png" });
     const click = (t) => p.getByText(t, { exact: true }).first().click();
     const post = async (data) =>

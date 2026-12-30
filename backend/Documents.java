@@ -10,11 +10,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 public class Documents {
     final List<List<Object>> records=new ArrayList<>();
     final Map<String,byte[]> parts=new HashMap<>();
-    int chars=0;
     void row(String location,List<String> cells){
         if(cells.stream().allMatch(String::isBlank))return;
-        for(var cell:cells) chars+=cell.length();
-        if(records.size()>=5000||chars>500000||cells.size()>256)throw new IllegalArgumentException("문서 한도 초과 (5,000행, 50만 자, 256열)");
         records.add(List.of(location,cells));
     }
     static List<Element> all(Element root,String name){
@@ -99,7 +96,7 @@ public class Documents {
             var hiddenCols=new BitSet();
             for(var col:all(document,"col"))if(hidden(col)){
                 int start=Integer.parseInt(col.getAttribute("min")),end=Integer.parseInt(col.getAttribute("max"));
-                if(start>0&&start<=256)hiddenCols.set(start,Math.min(end,256)+1);
+                if(start>0&&start<=16384)hiddenCols.set(start,Math.min(end,16384)+1);
             }
             for(var r:all(document,"row")){
                 i++;
@@ -110,7 +107,7 @@ public class Documents {
                     for(char ch:c.getAttribute("r").toCharArray()){
                         if(ch<'A'||ch>'Z')break;
                         col=26*col+ch-'A'+1;
-                        if(col>256)throw new IOException("시트 열 한도 초과");
+                        if(col>16384)throw new IOException("시트 열 한도 초과");
                     }
                     while(cells.size()<col-1)cells.add("");
                     String val=text(c,"v");
@@ -128,7 +125,6 @@ public class Documents {
         if(type.equals("pdf")){
             try(var pdf=Loader.loadPDF(input)){
                 if(!pdf.getCurrentAccessPermission().canExtractContent())throw new IOException("텍스트 추출이 제한된 PDF입니다.");
-                if(pdf.getNumberOfPages()>150)throw new IOException("PDF는 150쪽까지 허용됩니다.");
                 PDFTextStripper reader=new PDFTextStripper();
                 reader.setSortByPosition(true);
                 for(int i=1;i<=pdf.getNumberOfPages();i++){

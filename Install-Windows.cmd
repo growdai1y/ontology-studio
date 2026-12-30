@@ -2,7 +2,7 @@
 setlocal
 set "project=C:\dev\ontology-studio"
 if not "%~1"=="" set "project=%~f1"
-echo Ontology Studio 1.4.0 - Install project skills
+echo Ontology Studio 1.6.1 - Install project skills
 echo Project: "%project%"
 if not exist "%project%\." (
   echo Project folder not found. Drag the project folder onto this installer.
@@ -15,6 +15,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-echo Open "%project%" in Codex Desktop and start a new local chat.
-echo Type $ontology-studio
+echo Open "%project%" in a new local chat.
+echo Claude Desktop Code: /ontology-studio
+echo Codex Desktop: $ontology-studio
 pause

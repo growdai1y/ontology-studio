@@ -52,16 +52,17 @@ console.log(JSON.stringify(${JSON.stringify(sample)}));
     await p.goto(url);
     const click = (t) => p.getByText(t, { exact: true }).first().click();
     const shot = (t) => p.screenshot({ path: "/tmp/studio-" + t + ".png" });
-    await p.waitForSelector(".lesson");
+    await p.waitForSelector(".practiceExample summary");
     assert((await p.title()).includes("Ontology Studio"));
     await shot("start");
+    await p.locator(".practiceExample summary").click();
     await click("파일 먼저 보기");
     await p.waitForSelector(".designBox");
     assert.equal(await p.locator(".docItem").count(), 3);
     assert(!fs.existsSync(root + "/request"));
     await p.locator("summary").first().click();
     await shot("practice");
-    await click("Codex로 온톨로지 생성");
+    await click("AI로 온톨로지 생성");
     await p.waitForSelector(".proof");
     await click("전체 보기");
     assert.equal(await p.locator(".mapNode").count(), 9);
@@ -84,6 +85,7 @@ console.log(JSON.stringify(${JSON.stringify(sample)}));
     const ttl = fs.readFileSync(root + "/cafe/draft.ttl", "utf8");
     assert(ttl.includes("Codex AI") && !ttl.includes("삭제"));
     await click("다른 산출물로 시작");
+    await p.locator(".practiceExample summary").click();
     await click("파일 먼저 보기");
     await click("미리 만든 예시 답안 보기");
     await p.waitForSelector(".proof");
@@ -116,7 +118,7 @@ console.log(JSON.stringify(${JSON.stringify(sample)}));
     });
     await p.locator(".docItem").nth(1).waitFor();
     assert.equal(await p.locator(".sources input:checked").count(), 2);
-    await click("Codex로 온톨로지 생성");
+    await click("AI로 온톨로지 생성");
     await p.waitForSelector("[role=alert]");
     assert(
       !fs.readFileSync(root + "/request", "utf8").includes("보내지마세요"),
@@ -125,7 +127,7 @@ console.log(JSON.stringify(${JSON.stringify(sample)}));
     const handoffResponse = p.waitForResponse((r) =>
       r.url().endsWith("api/assistant"),
     );
-    await click("현재 Codex 대화에서 이어가기");
+    await click("현재 대화에서 이어가기");
     const { input, review } = await (await handoffResponse).json();
     assert(
       !fs
