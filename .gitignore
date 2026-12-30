@@ -14,3 +14,4 @@ java/**/target/
 .agents/skills/ontology-studio/runtime/
 
 __pycache__/
+.ontology-studio/

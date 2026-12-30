@@ -14,9 +14,10 @@ import studio.onto.OntologyEngine;
 @Command(
     name = "ontology",
     mixinStandardHelpOptions = true,
-    version = "1.6.1",
+    version = Main.VERSION,
     description = "Ontology Studio · OWL 문서 분석, 검토, 검증, 편집")
 public final class Main implements Runnable {
+  static final String VERSION = "1.6.2";
   static final ObjectMapper JSON =
       new ObjectMapper(
               com.fasterxml.jackson.core.JsonFactory.builder()
@@ -169,8 +170,19 @@ public final class Main implements Runnable {
       @Option(names = "--facts", required = true) Path suggestions,
       @Option(names = "--base") String namespace)
       throws Exception {
-    var rows = List.of(JSON.readValue(input.toFile(), Row[].class));
-    json(prepareReview(dir, rows, readSuggestions(suggestions), namespace, "conversation"));
+    var run =
+        input.getFileName().toString().equals("rows.json")
+            ? StudioRun.load(input.toAbsolutePath().getParent())
+            : null;
+    if (run != null && "done".equals(run.snapshot().path("stage").asText())) run = null;
+    try {
+      if (run != null) run.startValidation();
+      var rows = List.of(JSON.readValue(input.toFile(), Row[].class));
+      json(prepareReview(dir, rows, readSuggestions(suggestions), namespace, "conversation", run));
+    } catch (Exception ex) {
+      if (run != null) run.step("failed");
+      throw ex;
+    }
   }
 
   static String origin(String source) {
@@ -184,6 +196,18 @@ public final class Main implements Runnable {
   static Map<String, Object> prepareReview(
       Path dir, List<Row> rows, Proposals proposals, String namespace, String provider)
       throws Exception {
+    return prepareReview(dir, rows, proposals, namespace, provider, null);
+  }
+
+  static Map<String, Object> prepareReview(
+      Path dir,
+      List<Row> rows,
+      Proposals proposals,
+      String namespace,
+      String provider,
+      StudioRun run)
+      throws Exception {
+    if (run != null) run.step("validation");
     var ai = proposals == null ? null : proposals.facts();
     boolean practice = proposals != null && Intake.isPractice(rows);
     String source = practice && !provider.equals("reference") ? "practice" : provider;
@@ -245,6 +269,7 @@ public final class Main implements Runnable {
           || !((List<?>) check.get("unsatisfiable")).isEmpty())
         throw new IllegalArgumentException("논리적으로 모순되는 개념이 있습니다. 원문을 검토하고 다시 생성하세요.");
     }
+    if (run != null) run.step("graph");
     Files.createDirectory(dir);
     if (proposals != null && proposals.indexed() != null) {
       var evidence = new HashMap<Integer, JsonNode>();
@@ -306,8 +331,9 @@ public final class Main implements Runnable {
       write(dir.resolve("kg.json"), JSON.writerWithDefaultPrettyPrinter().writeValueAsString(kg));
     write(dir.resolve("draft.ttl"), draft.ttl());
     write(dir.resolve("review.md"), md.toString());
+    Path marker = dir.resolve(".model.tmp");
     write(
-        dir.resolve("model.json"),
+        marker,
         JSON.writeValueAsString(
             Map.of(
                 "base",
@@ -316,6 +342,9 @@ public final class Main implements Runnable {
                 source,
                 "conversation",
                 provider.equals("conversation"))));
+    // The UI opens only a fully written model. Failed writes must not seed the cache.
+    Files.move(marker, dir.resolve("model.json"));
+    if (run != null) run.finish(dir, rows, namespace, proposals, provider);
     return Map.of(
         "candidates",
         i,
@@ -402,10 +431,13 @@ public final class Main implements Runnable {
       @Option(names = "--conversation", description = "현재 Codex 대화로 생성 요청 전달") boolean conversation,
       @Option(names = "--claude", description = "Claude Desktop Code의 현재 대화에서 생성하고 CLI 자동 전환 차단")
           boolean claude,
+      @Option(names = "--self-test", description = "AI 연결 없이 카페 예시 답안으로 기능 테스트") boolean selfTest,
       @Option(names = "--preview-host", description = "Codex 비공개 HTTP 미리보기의 정확한 호스트")
           String previewHost,
       @Option(names = "--base") String namespace)
       throws Exception {
-    new Editor(conversation, claude, previewHost).start(port, review, model, namespace);
+    if (selfTest && (model != null || review != null && Files.exists(review)))
+      throw new IllegalArgumentException("기능 테스트에는 새 검토 폴더를 사용하세요.");
+    new Editor(conversation, claude, previewHost).start(port, review, model, namespace, selfTest);
   }
 }

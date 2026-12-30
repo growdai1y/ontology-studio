@@ -40,6 +40,12 @@ final class Editor {
   private final String previewHost;
   private Map<String, String> pending;
 
+  private volatile StudioRun run;
+
+  private void begin(boolean reference, boolean assistant) {
+    run = new StudioRun(claude ? "claude" : assistant ? "conversation" : "codex", reference);
+  }
+
   private Thread practiceWorker;
   private String phase;
   private List<Integer> selection;
@@ -53,6 +59,8 @@ final class Editor {
   // The foreground skill consumes a request once. Browser polls never count as acceptance.
   private synchronized Object listen() {
     if (pending != null && (phase == null || "connecting".equals(phase))) {
+      if (!run.snapshot().path("stage").asText().equals("waiting")) return Map.of("waiting", false);
+      run.step("analysis");
       if (phase != null) phase("conversation");
       return Map.of("ontology_request", pending);
     }
@@ -64,6 +72,8 @@ final class Editor {
       throw new IllegalArgumentException("이미 진행 중인 연습입니다.");
     // Only the bundled example may switch providers automatically. Rebuild the
     // input on the server so uploaded text can never enter this request.
+    boolean reference = data.path("reference").asBoolean(false);
+    begin(reference, conversation);
     var records = new ArrayList<Row>();
     for (var file : List.of("요구사항정의서.txt", "용어사전.csv", "속성정의서.csv"))
       records.addAll(ENGINE.read(file, Codex.resource("practice/" + file)));
@@ -82,16 +92,19 @@ final class Editor {
     input.set("selected", JSON.valueToTree(selection));
     var intake = Intake.select(input);
     session.put("practiceSession", true);
-    if (data.path("reference").asBoolean(false)) {
-      prepareReview(folder, intake.rows(), intake.proposals(true), namespace, "reference");
+    if (reference) {
+      prepareReview(folder, intake.rows(), intake.proposals(true), namespace, "reference", run);
       return currentSession();
     }
+    if (run.reuse(folder, intake, namespace, data.path("fresh").asBoolean(false)))
+      return currentSession();
     started = System.currentTimeMillis();
     if (conversation) {
       var dir =
           folder.resolveSibling(
               folder.getFileName() + "-input-" + UUID.randomUUID().toString().substring(0, 8));
       intake.handoff(dir);
+      run.waiting(dir);
       pending = Map.of("input", dir.toString(), "review", folder.toString());
     }
     phase(conversation ? "connecting" : "cli");
@@ -107,17 +120,19 @@ final class Editor {
         if (practiceWorker != Thread.currentThread() || "conversation".equals(phase)) return;
         pending = null;
         session.remove("pending");
+        run.step("analysis");
         phase("cli");
       }
       var proposals = intake.proposals(false);
       synchronized (this) {
         if (practiceWorker != Thread.currentThread()) return;
-        prepareReview(folder, intake.rows(), proposals, namespace, "codex");
+        prepareReview(folder, intake.rows(), proposals, namespace, "codex", run);
         currentSession();
       }
     } catch (Exception ex) {
       synchronized (this) {
         if (practiceWorker != Thread.currentThread()) return;
+        run.step("failed");
         phase("failed");
         session.put(
             "practiceError",
@@ -138,7 +153,7 @@ final class Editor {
     this.conversation = claude || conversation || previewHost != null;
   }
 
-  void start(int port, Path review, Path model, String base) throws Exception {
+  void start(int port, Path review, Path model, String base, boolean selfTest) throws Exception {
     try (var stream =
         new GZIPInputStream(
             Objects.requireNonNull(
@@ -150,7 +165,11 @@ final class Editor {
     folder = review;
     namespace = base;
     if (model == null && Files.notExists(folder)) session.put("waiting", true);
-    else open(model);
+    else {
+      open(model);
+      run = StudioRun.load(folder);
+    }
+    if (selfTest) startPractice(JSON.createObjectNode().put("reference", true));
     var server =
         HttpServer.create(
             new InetSocketAddress(previewHost == null ? "127.0.0.1" : "0.0.0.0", port), 16);
@@ -227,6 +246,7 @@ final class Editor {
         return Map.of("waiting", true, "error", Objects.toString(e.getMessage(), "AI 초안 확인 실패"));
       }
     }
+    if (run != null) session.put("timing", run.snapshot());
     session.put("indexed", draft != null && ProjectStore.exists(folder));
     session.put("conversation", conversation);
     session.put("hosted", previewHost != null);
@@ -277,7 +297,10 @@ final class Editor {
       }
       if (x.getRequestMethod().equals("GET")) {
         if (route.equals("/")) send(x, 200, html);
-        else if (route.equals("/api/session")) send(x, 200, currentSession());
+        else if (route.equals("/api/timing")) {
+          var active = run;
+          send(x, 200, active == null ? Map.of() : active.snapshot());
+        } else if (route.equals("/api/session")) send(x, 200, currentSession());
         else send(x, 404, Map.of());
         return;
       }
@@ -300,6 +323,7 @@ final class Editor {
         send(x, 409, Map.of("error", "이전 요청이 처리 중입니다."));
         return;
       }
+      var previousRun = run;
       try {
         if (route.equals("/api/index/import")) {
           if (draft == null) throw new IllegalArgumentException("먼저 AI 모델을 여세요.");
@@ -357,6 +381,7 @@ final class Editor {
         }
         send(x, 200, value);
       } catch (Exception ex) {
+        if (run != null && previousRun != run) run.step("failed");
         String message = Objects.toString(ex.getMessage(), ex.getClass().getSimpleName());
         send(x, 422, Map.of("error", message.substring(0, Math.min(1500, message.length()))));
       } finally {
@@ -439,7 +464,8 @@ final class Editor {
             index = null;
             upload = null;
           }
-          folder = freshFolder();
+          folder = folder.resolveSibling(freshFolder());
+          run = null;
           draft = null;
           pending = null;
           session.clear();
@@ -452,13 +478,21 @@ final class Editor {
           throw new IllegalArgumentException("이미 생성된 초안입니다. 패널을 다시 열어 주세요.");
         if (pending != null)
           throw new IllegalArgumentException("이 패널에서 이미 대화에 요청했습니다. 새로고침하여 확인하세요.");
+        boolean assistant = route.equals("/api/assistant");
+        boolean reference = !assistant && data.path("reference").asBoolean(false);
+        if (!assistant && conversation && !reference)
+          throw new IllegalArgumentException("현재 대화에서 생성해 주세요.");
+        begin(reference, assistant);
         var intake = Intake.select(data);
         session.put("practiceSession", data.path("practice").asBoolean(false));
-        if (route.equals("/api/assistant")) {
+        if (run.reuse(folder, intake, namespace, data.path("fresh").asBoolean(false)))
+          yield currentSession();
+        if (assistant) {
           var requestDir =
               folder.resolveSibling(
                   folder.getFileName() + "-input-" + UUID.randomUUID().toString().substring(0, 8));
           intake.handoff(requestDir);
+          run.waiting(requestDir);
           synchronized (this) {
             pending = Map.of("input", requestDir.toString(), "review", folder.toString());
             // The skill reads this line from its own server process. No document text in stdout.
@@ -466,12 +500,11 @@ final class Editor {
             yield pending;
           }
         }
-        boolean reference = data.path("reference").asBoolean(false);
-        if (conversation && !reference) throw new IllegalArgumentException("현재 대화에서 생성해 주세요.");
+        if (!reference) run.step("analysis");
         var suggestions = intake.proposals(reference);
         String source = reference ? "reference" : "codex";
         synchronized (this) {
-          prepareReview(folder, intake.rows(), suggestions, namespace, source);
+          prepareReview(folder, intake.rows(), suggestions, namespace, source, run);
           yield currentSession();
         }
       }

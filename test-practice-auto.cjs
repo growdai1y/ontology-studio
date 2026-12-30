@@ -43,7 +43,7 @@ console.log(JSON.stringify(${JSON.stringify(sample)}));
       executablePath: "/usr/bin/chromium",
       args: ["--no-sandbox"],
     });
-    p = await b.newPage({ viewport: { width: 760, height: 850 } });
+    p = await b.newPage({ viewport: { width: 1440, height: 1000 } });
     const errors = [];
     p.on("pageerror", (e) => errors.push(e.message));
     p.on("dialog", (d) => d.accept());
@@ -77,7 +77,7 @@ console.log(JSON.stringify(${JSON.stringify(sample)}));
     fs.writeFileSync(root + "/fail", "1");
     await p.locator(".practiceExample summary").click();
     await click("파일 먼저 보기");
-    await p.locator("summary").first().click();
+    await p.locator(".docItem summary").first().click();
     await p.locator(".sources input").first().uncheck();
     await click("AI로 온톨로지 생성");
     await p.getByText("생성 중단").waitFor();

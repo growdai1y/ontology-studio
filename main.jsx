@@ -1,3 +1,4 @@
+import { TimingReport } from "./timing.jsx";
 import { syncProject } from "./ProjectPanel.jsx";
 import { api as projectApi } from "./ProjectKG.jsx";
 import Intake from "./intake.jsx";
@@ -339,7 +340,7 @@ function App() {
   const brand = (
     <strong className="studioBrand">
       <Boxes />
-      Ontology Studio <small>1.6.1</small>
+      Ontology Studio <small>1.6.2</small>
     </strong>
   );
   if (!draft.facts.length)
@@ -375,6 +376,10 @@ function App() {
                 ? "Practice · AI 생성"
                 : title}
           </span>
+          {session.timing?.mode === "reuse" && (
+            <span className="draftLabel">이전 AI 초안 재사용</span>
+          )}
+          <TimingReport timing={session.timing} />
           {!model && (
             <>
               <div className="grow" />

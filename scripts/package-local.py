@@ -19,13 +19,13 @@ with ZipFile(jar) as app:
     if app.read("BOOT-INF/classes/editor.html.gz") != (repo/"java/launcher/src/main/resources/editor.html.gz").read_bytes():
         raise ValueError("Rebuild the launcher with the current UI")
 version = subprocess.check_output(["java","-jar",str(jar),"--version"],text=True).strip()
-if version != "1.6.1":
+if version != "1.6.2":
     raise ValueError(f"Unexpected Studio version {version}")
 shutil.copyfile(jar, repo/skill/"ontology.jar")
 (repo/"scripts/ontology.sha256").write_bytes(
     f"{hashlib.sha256(jar.read_bytes()).hexdigest()}  {skill.as_posix()}/ontology.jar\n".encode()
 )
-folder = "Ontology-Studio-1.6.1-local/"
+folder = "Ontology-Studio-1.6.2-local/"
 with ZipFile(release/(folder[:-1]+".zip"),"w",ZIP_DEFLATED) as out:
     for name in ("Install-Windows.cmd","START-HERE.md","scripts/install.sh","scripts/install.ps1",
                  "scripts/ontology.sha256","scripts/runtimes.txt","local-validation/GUIDE.md",

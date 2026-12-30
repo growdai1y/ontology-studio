@@ -24,6 +24,7 @@ foreach ($dir in @((Split-Path $parent -Parent), $parent, $dest, "$dest/SKILL.md
 if (Test-Path -LiteralPath "$dest/fuseki.jar") { Assert-Hash "$dest/fuseki.jar" $fuseki }
 $wrapperHash = (Get-FileHash -LiteralPath $wrapper).Hash
 $previousWrappers = @(
+    "4ea35bd61d6c1ebb4213e3522286098a445e08e481ace21dd0581a67311bfa6b",
     "b4939979cf60f5e804842b2d33fda12e8260c978dbacff2c13f74b1ab2d4668b",
     "79540356fe65ab1ec82bfa9d68ad388228c6bb31a059819a53649b8f05394564",
     "fdbc72354a979981ca1ec45133d01f14d741b3e9c5e85b4aa8fa5bbb6403b48c"
@@ -50,7 +51,9 @@ try {
     if (Test-Path -LiteralPath $dest) {
         if (((Get-FileHash -LiteralPath "$dest/ontology.jar").Hash -ne $expected) -or
             ((Get-FileHash -LiteralPath "$dest/SKILL.md").Hash -ne (Get-FileHash -LiteralPath "$stage/SKILL.md").Hash)) {
-            if ((Get-FileHash -LiteralPath "$dest/ontology.jar").Hash -eq "f5a664ce84267070ed35828ce94b2bb897dc8a4f8b06614c46cfc445d58d82c6") {
+            if ((Get-FileHash -LiteralPath "$dest/ontology.jar").Hash -eq "e4745e4cd53b9c3da7ba09f07d66d7462ca3d1295106e39aef1f39fa5d77b563") {
+                Assert-Hash "$dest/SKILL.md" "34ef28049dc0aaf211401349e868b8065f96192480b9778c24e97b5462ab685a"
+            } elseif ((Get-FileHash -LiteralPath "$dest/ontology.jar").Hash -eq "f5a664ce84267070ed35828ce94b2bb897dc8a4f8b06614c46cfc445d58d82c6") {
                 Assert-Hash "$dest/SKILL.md" "d2278a15b038f215d8a06c292ca0512bd07d894ca8ae78db3b3387c1fd2c9bcc"
             } elseif ((Get-FileHash -LiteralPath "$dest/ontology.jar").Hash -eq "17dfcb96d9572a80ab57cd5c871c16bac1b943d6012d2c4738997c4e9eab55b2") {
                 Assert-Hash "$dest/SKILL.md" "0a774bf5f3b6079effe6a2b38abcce8e4ebc9b097c9d9ddce799e0153a18f403"
@@ -136,7 +139,7 @@ try {
     Assert-Hash "$claude/SKILL.md" (Get-FileHash -LiteralPath $wrapper).Hash
     if (Test-Path -LiteralPath "$dest/runtime/bin/java.exe") { $java = "$dest/runtime/bin/java.exe" }
     $installed = & $java -jar "$dest/ontology.jar" --version
-    if ($LASTEXITCODE -ne 0 -or $installed -ne "1.6.1") { throw "Unexpected installed version: $installed" }
+    if ($LASTEXITCODE -ne 0 -or $installed -ne "1.6.2") { throw "Unexpected installed version: $installed" }
     Write-Output "Ontology Studio $installed installed and verified: $dest and $claude"
 } finally {
     Remove-Item -LiteralPath $tmp -Recurse -Force

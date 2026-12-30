@@ -1,3 +1,4 @@
+import { useTiming, RunProgress } from "./timing.jsx";
 import React, { useRef, useState } from "react";
 import {
   FolderOpen,
@@ -142,7 +143,17 @@ export function Steps({ stage }) {
   );
 }
 
-function Start({ load, drop, pick, pickFolder, busy, hosted, start }) {
+function Start({
+  load,
+  drop,
+  pick,
+  pickFolder,
+  busy,
+  hosted,
+  start,
+  test,
+  reuseOption,
+}) {
   return (
     <>
       <h1>어떤 산출물로 시작할까요?</h1>
@@ -191,6 +202,7 @@ function Start({ load, drop, pick, pickFolder, busy, hosted, start }) {
               카페 문서로 온톨로지를 만들고, 월 10만 원 기준으로 VIP를
               찾아보세요.
             </p>
+            {reuseOption}
             <div className="practiceActions">
               <button className="primary" disabled={busy} onClick={start}>
                 <Sparkles /> AI로 연습 시작
@@ -215,11 +227,20 @@ function Start({ load, drop, pick, pickFolder, busy, hosted, start }) {
           <Cafe />
         </div>
       </details>
+      {java && (
+        <div className="offlineTest">
+          <button disabled={busy} onClick={test}>
+            <BookOpen />
+            AI 없이 기능 테스트
+          </button>
+          카페 예시 답안으로 그래프와 검증 기능을 바로 확인합니다.
+        </div>
+      )}
     </>
   );
 }
 
-function PracticeJob({ job, error, onAction, busy }) {
+function PracticeJob({ timing, job, error, onAction, busy }) {
   const [seconds, tick] = useState(0);
   React.useEffect(() => {
     const update = () =>
@@ -228,13 +249,16 @@ function PracticeJob({ job, error, onAction, busy }) {
     const timer = setInterval(update, 1000);
     return () => clearInterval(timer);
   }, [job.started]);
-  const failed = job.phase === "failed";
+  const failed = job.phase === "failed" || timing?.stage === "failed";
+  const local = ["validation", "graph", "done"].includes(timing?.stage);
   const slow = seconds >= 90;
   const title = failed
     ? "카페 주문 분석을 마치지 못했습니다"
-    : job.phase === "connecting"
-      ? "현재 대화에 연결하고 있습니다"
-      : "카페 주문의 개념과 관계를 찾고 있습니다";
+    : local
+      ? "카페 주문 그래프를 준비하고 있습니다"
+      : job.phase === "connecting"
+        ? "현재 대화에 연결하고 있습니다"
+        : "카페 주문의 개념과 관계를 찾고 있습니다";
   return (
     <div className="intake">
       <div className="intakeBody">
@@ -254,29 +278,23 @@ function PracticeJob({ job, error, onAction, busy }) {
             <b>
               {failed
                 ? "생성 중단"
-                : job.phase === "conversation"
-                  ? "현재 대화에서 분석 중"
-                  : job.phase === "cli"
-                    ? "로컬 Codex에서 분석 중"
-                    : "현재 대화 연결 확인 중"}
+                : local
+                  ? "Java에서 처리 중"
+                  : job.phase === "conversation"
+                    ? "현재 대화에서 분석 중"
+                    : job.phase === "cli"
+                      ? "로컬 Codex에서 분석 중"
+                      : "현재 대화 연결 확인 중"}
             </b>
             <span>{job.selected.length}행 선택</span>
             {!failed && <span aria-live="off">{seconds}초 경과</span>}
           </div>
-          {failed && (
+          <RunProgress timing={timing} />
+          {failed && error && (
             <details>
               <summary>오류 내용 보기</summary>
               <p>{error}</p>
             </details>
-          )}
-          {!failed && (
-            <p className="tip">
-              {job.phase === "connecting" && seconds >= 10
-                ? "패널을 연 대화에 ‘진행 중인 연습 요청을 받아 줘’라고 입력하면 이어서 진행할 수 있습니다."
-                : slow
-                  ? "예상보다 오래 걸리고 있습니다. 다시 시도하면 이전 요청의 결과는 이 패널에 반영되지 않습니다."
-                  : "그래프에서 회원과 VIP고객을 확인하고 ‘검증·추론’에서 월별 구매액을 살펴보세요."}
-            </p>
           )}
           <div className="practiceActions">
             {(failed || slow) && (
@@ -356,12 +374,29 @@ export default function Intake({ setDraft, base, session }) {
   const [expanded, expand] = useState(new Set());
   const pick = () => input.current.click();
 
+  const [fresh, setFresh] = useState(false);
+  const reuseOption = java && (
+    <label className="freshOption">
+      <input
+        type="checkbox"
+        checked={fresh}
+        disabled={!!busy}
+        onChange={(e) => setFresh(e.target.checked)}
+      />
+      새로 분석 <small>같은 입력은 저장된 AI 초안을 다시 사용합니다.</small>
+    </label>
+  );
+  const [running, setRunning] = useState(false);
   const [starting, setStarting] = useState(null);
   const job =
     starting &&
     (!session.practiceJob || starting.started > session.practiceJob.started)
       ? starting
       : session.practiceJob;
+  const timing = useTiming(
+    java && !!(running || job || handoff),
+    session.timing,
+  );
   async function startPractice(selection, action = "start") {
     if (busy) return;
     if (!java) {
@@ -374,24 +409,29 @@ export default function Intake({ setDraft, base, session }) {
     }
     if (
       action === "example" &&
-      job.phase !== "failed" &&
+      job?.phase !== "failed" &&
+      timing?.stage !== "failed" &&
       !confirm("진행 중인 분석을 닫고 미리 만든 예시 답안을 열까요?")
     )
       return;
     setError("");
+    setRunning(true);
     setBusy("연습을 준비하고 있습니다");
     try {
-      if (action !== "start") await request("new", {});
+      if (action !== "start" && action !== "test") await request("new", {});
       if (action === "cancel") return location.reload();
       const result = await request(
         "practice",
-        action === "example" ? { reference: true } : { selected: selection },
+        action === "example" || action === "test"
+          ? { reference: true }
+          : { selected: selection, fresh: fresh || action === "retry" },
       );
       if (result.facts) return location.reload();
       setStarting(result);
     } catch (e) {
       setError(e.message);
     } finally {
+      setRunning(false);
       setBusy("");
     }
   }
@@ -485,6 +525,7 @@ export default function Intake({ setDraft, base, session }) {
     setError("");
     setFailed(false);
     setHandoff("");
+    setRunning(true);
     const example = mode === "reference";
     setBusy(
       mode === "assistant"
@@ -502,16 +543,14 @@ export default function Intake({ setDraft, base, session }) {
         }
         const data = await request(
           mode === "assistant" ? "assistant" : "generate",
-          { records, selected, practice, reference: example },
+          { records, selected, practice, fresh, reference: example },
         );
+        if (data.facts) return location.reload();
         if (mode === "assistant") {
           setHandoff(data);
           return;
         }
-        if (!data.facts)
-          throw Error(data.error || "검토 폴더를 열지 못했습니다.");
-        location.reload();
-        return;
+        throw Error(data.error || "검토 폴더를 열지 못했습니다.");
       }
       const output = example
         ? reference
@@ -560,6 +599,7 @@ export default function Intake({ setDraft, base, session }) {
       setError(e.message);
       setFailed(true);
     } finally {
+      setRunning(false);
       setBusy("");
     }
   }
@@ -567,6 +607,7 @@ export default function Intake({ setDraft, base, session }) {
     return (
       <>
         <PracticeJob
+          timing={timing}
           job={job}
           error={session.practiceError}
           onAction={(action) => startPractice(job.selected, action)}
@@ -588,7 +629,7 @@ export default function Intake({ setDraft, base, session }) {
           <Steps stage={1} />
           <h1>AI에 보낼 산출물을 준비했습니다</h1>
           <section className="handoff">
-            <b>선택한 본문으로 초안을 기다리고 있습니다.</b>
+            <RunProgress timing={timing} />
             <p>
               현재 대화에서 작업 중이면 이 패널을 그대로 두세요. 초안 검증이
               끝나면 온톨로지 그래프가 자동으로 열립니다.
@@ -689,6 +730,8 @@ export default function Intake({ setDraft, base, session }) {
         {!docs.length ? (
           <Start
             start={() => startPractice()}
+            test={() => startPractice(undefined, "test")}
+            reuseOption={reuseOption}
             hosted={session.hosted}
             load={load}
             drop={drop}
@@ -881,8 +924,7 @@ export default function Intake({ setDraft, base, session }) {
                 온톨로지 생성
               </h2>
               <p>
-                AI가 선택한 본문을 분석하면 원문과 대조하고 순환 상속과 속성
-                충돌을 검사합니다.
+                AI 초안을 원문과 대조하고 순환 상속과 속성 충돌을 검사합니다.
               </p>
               <p className="notice">
                 {practice ? (
@@ -894,7 +936,7 @@ export default function Intake({ setDraft, base, session }) {
                   </>
                 ) : (
                   <>
-                    생성 버튼을 누르면 선택한 {selected.length}행의 본문이 Codex
+                    새 분석이 필요하면 선택한 {selected.length}행의 본문이 Codex
                     CLI로 전송되며 사용량이 차감될 수 있습니다.
                   </>
                 )}{" "}
@@ -903,6 +945,7 @@ export default function Intake({ setDraft, base, session }) {
                   "선택한 내용을 여러 번에 나눠 분석합니다. 처리 시간과 사용량이 늘어날 수 있습니다. "}
                 {!practice && "민감한 내용은 선택을 해제하세요."}
               </p>
+              {reuseOption}
               <div className="bar">
                 <button
                   className="primary"
@@ -942,6 +985,7 @@ export default function Intake({ setDraft, base, session }) {
             </div>
           </>
         )}
+        {running && <RunProgress timing={timing} />}
         {busy && (
           <p role="status" className="generating">
             <LoaderCircle />
