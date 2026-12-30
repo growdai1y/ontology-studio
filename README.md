@@ -16,7 +16,7 @@
 현재 로컬 프로젝트에 Ontology Studio 1.5.2를 설치하거나 업데이트하고 카페 예제 화면까지 열어 줘. 아래 절차를 직접 실행해.
 
 1. 프로젝트 절대 경로를 기록해. 새 임시 폴더에 아래 GitHub ZIP을 내려받고 압축을 풀기 전에 SHA-256을 확인해.
-https://raw.githubusercontent.com/growdai1y/ontology-sw-bm/0afb69fc35286715d244567d0ba8da13c17b81f0/distributions/Ontology-Studio-1.5.2-local.zip
+https://raw.githubusercontent.com/growdai1y/ontology-studio/0afb69fc35286715d244567d0ba8da13c17b81f0/distributions/Ontology-Studio-1.5.2-local.zip
 
 SHA-256
 f0c1e9210d0853edd2bdde10e34010894493d0851092855a1461df2ce5727043
@@ -39,7 +39,7 @@ java -jar "<설치된 ontology.jar 경로>" ui --review "<복사한 cafe-review 
 5. 출력된 127.0.0.1 URL을 Codex Desktop 오른쪽 패널에 열고 상단에 1.5.2가 표시되면 ‘로컬 Fuseki → 저장 구조’를 열어 줘. 패널을 열 수 없으면 URL을 알려 줘. 서버는 실행 상태로 두고 검증과 저장은 내가 직접 할게. AI 분석, 운영 서버 접속, 배포 스킬 설치는 하지 마. 이번에 만든 임시 폴더만 정리하고 설치 경로와 예제 폴더, URL, 실제 확인 결과를 한국어로 알려 줘.
 ```
 
-[1.5.2 ZIP 직접 다운로드](https://raw.githubusercontent.com/growdai1y/ontology-sw-bm/0afb69fc35286715d244567d0ba8da13c17b81f0/distributions/Ontology-Studio-1.5.2-local.zip) · [PC 설치 안내](local-validation/README.md) · [트리플 저장 방식](local-validation/GUIDE.md)
+[1.5.2 ZIP 직접 다운로드](https://raw.githubusercontent.com/growdai1y/ontology-studio/0afb69fc35286715d244567d0ba8da13c17b81f0/distributions/Ontology-Studio-1.5.2-local.zip) · [PC 설치 안내](local-validation/README.md) · [트리플 저장 방식](local-validation/GUIDE.md)
 
 **직접 확인하기** — 카페 예제의 **로컬 Fuseki → 저장 구조**에서 온톨로지와 KG의 차이를 살펴보세요. **가상 주문 KG 포함**을 켜고 **트리플 보기**를 누르면 실제 주문을 조회합니다. 별도 DB 설치는 필요 없습니다. **검증본 생성**은 검사를 통과한 파일을 검토 폴더에 저장합니다. 검색창에 `결제`를 입력하고 주어를 누르면 같은 대상의 사실을 모아 볼 수 있습니다.
 
@@ -52,7 +52,7 @@ Codex Desktop에서 **설치할 프로젝트의 로컬 대화**를 열고 아래
 지금 열려 있는 로컬 프로젝트에 월별 VIP 판정과 대용량 프로젝트 KG를 지원하는 Ontology Studio 1.4.0을 설치하거나 업데이트하고, 새 패널이 열리는 것까지 확인해 줘. 아래 단계를 직접 실행해 줘.
 
 1. 현재 프로젝트 루트의 절대 경로를 기록하고 별도 임시 폴더에 아래 ZIP을 다운로드해. 해시를 검증한 ZIP 안의 설치 스크립트를 사용해.
-https://raw.githubusercontent.com/growdai1y/ontology-sw-bm/4d6c0bc7ed036cb9d278904329bad0ded40b0ca6/distributions/Ontology-Studio-1.4.0.zip
+https://raw.githubusercontent.com/growdai1y/ontology-studio/4d6c0bc7ed036cb9d278904329bad0ded40b0ca6/distributions/Ontology-Studio-1.4.0.zip
 
 2. 압축을 풀기 전에 ZIP의 SHA-256이 아래 값과 일치하는지 확인해. 다르면 실행을 중단하고 알려 줘.
 b94f5f31fa45855363e481f759f3a2ebc13c1c4e1c9ece06dde0f5a613abbdb5
@@ -71,7 +71,7 @@ Java 21이 없으면 설치 스크립트가 프로젝트 전용 런타임을 설
 이번에 만든 임시 설치 폴더만 정리하고 설치 경로, 버전, 패널 확인 결과를 한국어로 알려 줘. 실패한 단계가 있으면 원인과 함께 구분해 줘.
 ```
 
-[1.4.0 설치 ZIP 직접 다운로드](https://raw.githubusercontent.com/growdai1y/ontology-sw-bm/4d6c0bc7ed036cb9d278904329bad0ded40b0ca6/distributions/Ontology-Studio-1.4.0.zip) · [시작 안내](START-HERE.md)
+[1.4.0 설치 ZIP 직접 다운로드](https://raw.githubusercontent.com/growdai1y/ontology-studio/4d6c0bc7ed036cb9d278904329bad0ded40b0ca6/distributions/Ontology-Studio-1.4.0.zip) · [시작 안내](START-HERE.md)
 
 </details>
 
