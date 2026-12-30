@@ -1,10 +1,10 @@
-# Ontology Studio 1.6.0 · 로컬 검증판
+# Ontology Studio 1.6.1 · 로컬 검증판
 
 Java 21용 데스크톱 버전입니다. Studio와 함께 Apache Jena Fuseki 5.4.0을 설치합니다. 별도 서버 설정이나 운영 인증정보가 필요 없습니다.
 
 ## PC에서 확인하기
 
-1. 기존 작업을 저장하고 이전 Studio를 종료합니다. ZIP을 풀고 그 폴더에서 기존 프로젝트 또는 빈 테스트 프로젝트에 설치합니다. 프로젝트 폴더는 미리 만들어 두세요. 기존 공식 1.4.0, 1.5.0, 1.5.1, 1.5.2, 1.5.3, 1.5.4, 1.5.5, 1.5.6과 지원하는 compact 및 1.4.0-local 빌드는 원본 해시를 검사합니다. 설치본이 수정된 경우 빈 프로젝트를 사용하세요.
+1. 기존 작업을 저장하고 이전 Studio를 종료합니다. ZIP을 풀고 그 폴더에서 기존 프로젝트 또는 빈 테스트 프로젝트에 설치합니다. 프로젝트 폴더는 미리 만들어 두세요. 기존 공식 1.4.0, 1.5.0, 1.5.1, 1.5.2, 1.5.3, 1.5.4, 1.5.5, 1.5.6, 1.6.0과 지원하는 compact 및 1.4.0-local 빌드는 원본 해시를 검사합니다. 설치본이 수정된 경우 빈 프로젝트를 사용하세요.
 
    Windows PowerShell
 
@@ -18,7 +18,7 @@ Java 21용 데스크톱 버전입니다. Studio와 함께 Apache Jena Fuseki 5.4
    bash ./scripts/install.sh "$HOME/studio-test"
    ```
 
-2. 설치한 프로젝트의 Codex Desktop 로컬 대화에서 `$ontology-studio`를 실행합니다. 카페 예제를 펼쳐 연습을 진행하거나 문서를 엽니다. AI 분석은 선택한 내용을 Codex로 보냅니다. 운영 Fuseki 전송과는 별개입니다.
+2. 설치한 로컬 프로젝트에서 Codex Desktop은 `$ontology-studio`, Claude Desktop Code 모드는 `/ontology-studio`를 실행합니다. 카페 예제를 펼쳐 연습을 진행하거나 문서를 엽니다. AI 분석은 선택한 내용을 현재 대화로 보냅니다. 운영 Fuseki 전송과는 별개입니다.
 3. AI 호출 없이 확인하려면 압축을 푼 폴더에서 아래 명령으로 내장 예시 답안을 엽니다. Java가 PATH에 없으면 java 대신 프로젝트의 .agents/skills/ontology-studio/runtime/bin/java 또는 java.exe 경로를 사용합니다. 출력된 127.0.0.1 URL을 데스크톱 브라우저에서 엽니다.
 
    ```sh
@@ -67,4 +67,4 @@ Java 21용 데스크톱 버전입니다. Studio와 함께 Apache Jena Fuseki 5.4
 
 ## 구성
 
-화면 상단과 CLI의 `--version` 출력에서 **1.6.0**을 확인하세요. Apache Jena Fuseki Server 5.4.0은 Apache License 2.0으로 배포됩니다. 원본 JAR과 NOTICE를 포함합니다. 배포 도구는 이 ZIP에 포함하지 않습니다.
+화면 상단과 CLI의 `--version` 출력에서 **1.6.1**을 확인하세요. Apache Jena Fuseki Server 5.4.0은 Apache License 2.0으로 배포됩니다. 원본 JAR과 NOTICE를 포함합니다. 배포 도구는 이 ZIP에 포함하지 않습니다.

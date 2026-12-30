@@ -1,29 +1,61 @@
-# Ontology Studio 1.6.0
+# Ontology Studio 1.6.1
 
-산출물을 업로드하면 현재 Codex 대화에서 온톨로지를 생성합니다. **온톨로지**에서는 개념과 규칙을, **지식 그래프 (KG)**에서는 개별 기록과 값을 한눈에 볼 수 있습니다. 상자나 화살표를 눌러 근거를 확인하고 AI 초안을 수정하세요.
+Codex Desktop과 Claude Desktop의 Code 모드에서 같은 Studio 화면을 사용합니다. 산출물을 업로드하면 패널을 연 대화에서 온톨로지를 생성합니다. **온톨로지**에서는 개념과 규칙을, **지식 그래프 (KG)**에서는 개별 기록과 값을 한눈에 볼 수 있습니다. 상자나 화살표를 눌러 근거를 확인하고 AI 초안을 수정하세요.
 
-**카페 주문으로 배우기**를 펼치고 **Codex로 연습 시작**을 누르면 내장 카페 문서 3개를 분석한 뒤 그래프가 열립니다. 프롬프트를 복사할 필요가 없습니다.
+**카페 주문으로 배우기**를 펼치고 **AI로 연습 시작**을 누르면 내장 카페 문서 3개를 분석한 뒤 그래프가 열립니다. 프롬프트를 복사할 필요가 없습니다.
 
 내 문서로 만든 온톨로지에 **데이터 가져오기**로 실제 기록을 연결하세요. [프로젝트 데이터](#프로젝트-데이터)에서 개별 기록을 수정하고 **로컬 Fuseki**로 저장된 트리플을 조회할 수 있습니다.
 
 **카페 예제**에서 [카페 VIP 판정](#카페-vip-판정)을 실행해 월별 결제 내역과 판정 근거를 확인하세요.
 
-## 1.6.0 설치 프롬프트
+## 1.6.1 설치 프롬프트
+
+설치할 프로젝트를 로컬에서 열고 사용하는 앱에 맞는 프롬프트를 선택하세요. 두 앱 모두 같은 ZIP을 사용합니다. 이미 1.6.1을 설치했다면 같은 프로젝트에서 [패널 열기](#패널-열기)로 이동하세요.
+
+### Claude Desktop Code 모드
+
+Claude Desktop에서 **Code → 로컬 프로젝트**를 선택하고 아래 내용을 붙여 넣으세요. 설치 후 같은 프로젝트에서 `/ontology-studio`를 입력하면 다시 열 수 있습니다.
+
+```text
+현재 Claude Desktop Code 모드의 로컬 프로젝트에 Ontology Studio 1.6.1을 설치하거나 업데이트하고 내장 Preview에서 열어 줘.
+
+1. 프로젝트 절대 경로를 확인하고 새 임시 폴더에 다음 GitHub ZIP을 내려받아. 압축을 풀기 전에 SHA-256을 확인해. 해시가 다르거나 다운로드에 실패하면 다른 버전으로 대체하지 말고 중단해.
+https://raw.githubusercontent.com/growdai1y/ontology-studio/a0583fd1886c13c49c51a126b126d6562f581a5f/distributions/Ontology-Studio-1.6.1-local.zip
+
+SHA-256
+ef5c294238d6b87df6a197c468dac36a90de47228f6b72309c59c2a6fb7236f0
+
+2. 압축을 풀고 Ontology-Studio-1.6.1-local 폴더의 설치 스크립트를 검토해. 그 폴더에서 아래 명령 중 운영체제에 맞는 하나를 실행해. <프로젝트 절대경로>는 실제 경로로 바꿔.
+Windows PowerShell
+& ".\scripts\install.ps1" -Project "<프로젝트 절대경로>"
+macOS 또는 Linux
+bash "./scripts/install.sh" "<프로젝트 절대경로>"
+
+기존 모델과 검토 결과를 보존하고 사용자 파일과 충돌하면 강제로 덮어쓰지 마. 기존 서버는 강제 종료하지 마. Java 21이 없으면 스크립트로 프로젝트 전용 런타임을 설치해.
+
+3. 설치한 프로젝트 루트로 돌아와 .claude/skills/ontology-studio/SKILL.md와 .agents/skills/ontology-studio/SKILL.md를 읽어. 스킬의 Java 21로 설치된 ontology.jar의 --version이 1.6.1인지 확인하고 다르면 중단해. 같은 폴더의 fuseki.jar도 확인해.
+
+4. Claude용 스킬의 Preview 설정에 따라 기존 .claude/launch.json의 다른 항목을 보존하면서 실제 Java로 ontology.jar ui --claude를 한 번만 실행해. 내장 Preview에 루트 화면을 열고 1.6.1, ‘AI · 현재 대화’, ‘내 산출물 업로드’, ‘파일 선택’, ‘폴더 선택’을 확인해. Preview가 불가능하면 같은 서버의 로컬 URL을 알려 줘.
+
+5. 설치 경로와 URL, 확인 결과를 알려 줘. 서버는 유지하고 문서 선택과 생성 버튼은 내가 직접 누를게. 이후 요청은 현재 Claude 대화에서 listen과 complete로 처리해. Codex CLI 설치·로그인·실행이나 운영 서버 접속은 하지 마.
+```
+
+### Codex Desktop
 
 **Codex Desktop에서 설치할 프로젝트의 로컬 대화**를 열고 아래 블록을 그대로 붙여 넣으세요. Codex가 GitHub에서 설치본을 내려받습니다. 기존 Studio를 업데이트할 때는 먼저 작업을 저장하고 서버를 종료하세요.
 
 ```text
-현재 로컬 프로젝트에 Ontology Studio 1.6.0을 설치하거나 업데이트하고 내 산출물 업로드 화면까지 열어 줘. 아래 절차를 직접 실행해.
+현재 로컬 프로젝트에 Ontology Studio 1.6.1을 설치하거나 업데이트하고 내 산출물 업로드 화면까지 열어 줘. 아래 절차를 직접 실행해.
 
 1. 프로젝트 절대 경로를 기록해. 새 임시 폴더에 아래 GitHub ZIP을 내려받고 압축을 풀기 전에 SHA-256을 확인해.
-https://raw.githubusercontent.com/growdai1y/ontology-studio/c071f895a44f0f7d79c5d36b45d30e168dc50734/distributions/Ontology-Studio-1.6.0-local.zip
+https://raw.githubusercontent.com/growdai1y/ontology-studio/a0583fd1886c13c49c51a126b126d6562f581a5f/distributions/Ontology-Studio-1.6.1-local.zip
 
 SHA-256
-acd616c27cea3a5611e8eec2e37751be3bc40f7109a11408e7aa0444ccf1caa2
+ef5c294238d6b87df6a197c468dac36a90de47228f6b72309c59c2a6fb7236f0
 
 다운로드에 실패하거나 해시가 다르면 중단하고 알려 줘. 다른 버전으로 대체하지 마.
 
-2. 압축을 풀고 Ontology-Studio-1.6.0-local 폴더에서 설치 스크립트를 검토한 뒤 운영체제에 맞는 명령 하나를 실행해. <프로젝트 절대경로>는 실제 경로로 바꿔.
+2. 압축을 풀고 Ontology-Studio-1.6.1-local 폴더에서 설치 스크립트를 검토한 뒤 운영체제에 맞는 명령 하나를 실행해. <프로젝트 절대경로>는 실제 경로로 바꿔.
 Windows PowerShell
 & ".\scripts\install.ps1" -Project "<프로젝트 절대경로>"
 macOS 또는 Linux
@@ -31,15 +63,15 @@ bash "./scripts/install.sh" "<프로젝트 절대경로>"
 
 기존 Studio가 실행 중이거나 사용자 파일과 충돌하면 강제 종료하거나 덮어쓰지 말고 알려 줘. 기존 모델과 검토 결과는 보존해. Java 21이 없으면 설치 스크립트가 프로젝트 전용 런타임을 설치하게 해.
 
-3. 프로젝트의 .agents/skills/ontology-studio/에서 SKILL.md, ontology.jar, fuseki.jar를 확인해. 설치된 runtime/bin/java(Windows는 java.exe)가 있으면 그 경로를, 없으면 시스템 Java 21을 사용해. 설치된 JAR의 --version 출력이 1.6.0인지 확인하고 다르면 중단해.
+3. 프로젝트의 .agents/skills/ontology-studio/에서 SKILL.md, ontology.jar, fuseki.jar를 확인해. 설치된 runtime/bin/java(Windows는 java.exe)가 있으면 그 경로를, 없으면 시스템 Java 21을 사용해. 설치된 JAR의 --version 출력이 1.6.1인지 확인하고 다르면 중단해.
 
 4. 프로젝트에서 아래 명령을 실행해. 이번에는 새 검토 세션으로 시작해.
 java -jar "<설치된 ontology.jar 경로>" ui --conversation --port 0
 
-5. 출력된 127.0.0.1 URL을 Codex Desktop 오른쪽 패널에 열고 상단 버전 1.6.0과 ‘내 산출물 업로드’의 ‘파일 선택’, ‘폴더 선택’ 버튼을 확인해. 패널을 열 수 없으면 URL을 알려 줘. 서버는 실행 상태로 두고 폴더 지정과 분석은 내가 직접 할게. AI 분석, 운영 서버 접속, 배포 스킬 설치는 하지 마. 이번에 만든 임시 폴더만 정리하고 설치 경로와 URL, 실제 확인 결과를 한국어로 알려 줘.
+5. 출력된 127.0.0.1 URL을 Codex Desktop 오른쪽 패널에 열고 상단 버전 1.6.1과 ‘내 산출물 업로드’의 ‘파일 선택’, ‘폴더 선택’ 버튼을 확인해. 패널을 열 수 없으면 URL을 알려 줘. 서버는 실행 상태로 두고 폴더 지정과 분석은 내가 직접 할게. AI 분석, 운영 서버 접속, 배포 스킬 설치는 하지 마. 이번에 만든 임시 폴더만 정리하고 설치 경로와 URL, 실제 확인 결과를 한국어로 알려 줘.
 ```
 
-[1.6.0 ZIP 직접 다운로드](https://raw.githubusercontent.com/growdai1y/ontology-studio/c071f895a44f0f7d79c5d36b45d30e168dc50734/distributions/Ontology-Studio-1.6.0-local.zip) · [PC 설치 안내](local-validation/README.md) · [트리플 저장 방식](local-validation/GUIDE.md)
+[1.6.1 ZIP 직접 다운로드](https://raw.githubusercontent.com/growdai1y/ontology-studio/a0583fd1886c13c49c51a126b126d6562f581a5f/distributions/Ontology-Studio-1.6.1-local.zip) · [PC 설치 안내](local-validation/README.md) · [트리플 저장 방식](local-validation/GUIDE.md)
 
 ### 내 문서와 폴더 업로드
 
@@ -61,7 +93,7 @@ java -jar "<설치된 ontology.jar 경로>" ui --conversation --port 0
 
 카페 연습에서는 조회와 검증이 끝나면 임시 서버와 임시 데이터셋을 정리합니다. 프로젝트 데이터는 검토 폴더에 유지됩니다.
 
-## 1.6.0 설치와 업데이트
+## 1.6.1 설치와 업데이트
 
 Windows에서 `C:\dev\ontology-studio` 프로젝트를 사용하면 기존 패널 작업을 저장하고 서버를 종료한 뒤 ZIP을 풀고 **Install-Windows.cmd**를 실행하세요. 다른 위치에서는 프로젝트 폴더를 이 파일 위로 끌어 놓으세요. 설치가 끝나면 Codex Desktop에서 해당 프로젝트의 새 로컬 대화를 열고 `$ontology-studio`를 입력하세요.
 
@@ -75,7 +107,7 @@ bash scripts/install.sh "/path/to/project"
 & .\scripts\install.ps1 -Project "C:\work\project"
 ```
 
-설치 프로그램은 JAR의 SHA-256과 예제 분석을 검증합니다. Java 21이 없으면 프로젝트 전용 Temurin 런타임을 내려받습니다. 수정되지 않은 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.2.1, 1.3.0, 1.4.0, 1.5.0, 1.5.1, 1.5.2, 1.5.3, 1.5.4, 1.5.5, 1.5.6 및 이전에 안내한 1.4.0-local(18e7fea9… ZIP) 배포본은 업데이트할 수 있습니다. 해시가 다른 사용자 파일이 있으면 설치를 중단합니다. 이전 이름의 스킬 폴더는 삭제하지 않습니다.
+설치 프로그램은 JAR의 SHA-256과 예제 분석을 검증합니다. Java 21이 없으면 프로젝트 전용 Temurin 런타임을 내려받습니다. 수정되지 않은 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.2.1, 1.3.0, 1.4.0, 1.5.0, 1.5.1, 1.5.2, 1.5.3, 1.5.4, 1.5.5, 1.5.6, 1.6.0 및 이전에 안내한 1.4.0-local(18e7fea9… ZIP) 배포본은 업데이트할 수 있습니다. 해시가 다른 사용자 파일이 있으면 설치를 중단합니다. 이전 이름의 스킬 폴더는 삭제하지 않습니다.
 
 ## 그래프로 검토하기
 
@@ -136,15 +168,19 @@ bash scripts/install.sh "/path/to/project"
 
 Codex에서는 오른쪽 브라우저 패널, Claude Desktop Code 모드에서는 Preview를 사용합니다. 내장 미리보기 도구가 없는 환경에서는 로컬 링크를 제공합니다. 스킬은 프로젝트의 `.agents/skills/ontology-studio/`와 `.claude/skills/ontology-studio/`에 설치됩니다. 호출이 인식되지 않으면 프로젝트를 다시 여세요.
 
-Codex Desktop에서 스킬로 열면 **Codex · 현재 대화**가 표시됩니다. 별도 CLI 인증 없이 지금 대화의 Codex가 직접 생성합니다. 연습에서는 대화가 수신하지 않으면 내장 자료만 로컬 Codex CLI로 분석합니다. 내 산출물 업로드에서 패널을 연 Codex 작업이 끝났다면 **요청 복사**를 눌러 같은 대화에 보내세요. 이때도 선택한 본문을 다시 업로드할 필요가 없습니다.
+두 데스크톱 앱의 로컬 대화에서는 **AI · 현재 대화**가 표시됩니다. Codex는 `ui --conversation`, Claude는 `ui --claude`로 같은 JAR과 UI를 엽니다. 메뉴, 그래프, 편집, 데이터 가져오기, 검증과 로컬 Fuseki가 동일합니다. 창 바깥의 도구 모음과 패널 크기는 각 앱에서 결정합니다. 같은 검토 폴더를 다른 앱에서 열 때는 먼저 기존 Studio 서버를 종료하세요.
 
-Claude Desktop과 독립 실행 모드의 기본 생성 버튼은 로그인된 Codex CLI를 사용합니다. 실행 파일을 찾을 수 없으면 서버 실행 전에 `ONTO_CODEX_BIN`에 실행 파일의 절대 경로를 설정하세요. Windows에서는 codex.exe를 지정하세요. Practice에는 로그인 없이 원문 검토를 연습할 수 있는 **미리 만든 예시 답안 보기**가 있습니다.
+- **Claude Desktop Code 모드**에서는 현재 Claude 대화가 분석합니다. Codex CLI와 별도 API 키는 필요 없습니다. Claude의 [Preview 실행 설정](https://code.claude.com/docs/en/desktop)과 프로젝트 스킬을 사용합니다. 대기 시간이 끝나면 같은 대화에 ‘진행 중인 요청을 받아 줘’라고 입력하세요.
+- **Codex Desktop**에서는 현재 Codex 대화가 분석합니다. 연습 요청에 응답이 없을 때만 내장 연습 자료를 로컬 Codex CLI로 분석합니다.
+- **단독 실행**에서 대화 옵션을 생략하면 로그인된 Codex CLI를 사용합니다. CLI 실행 파일을 찾지 못하면 `ONTO_CODEX_BIN`을 설정하세요.
+
+내 문서의 대화 대기가 끝나면 **요청 복사**를 눌러 같은 대화에서 이어가세요. 원문을 다시 업로드할 필요가 없습니다. 카페 연습의 **미리 만든 예시 답안 보기**도 사용할 수 있습니다.
 
 [사용법](START-HERE.md) · [UX 및 온톨로지 검토](REVIEW.md) · [Java SDK](java/README.md) · [런타임 목록](scripts/runtimes.txt)
 
 ## 설치본 확인
 
-설치에는 위 프롬프트의 1.6.0 ZIP에 들어 있는 스크립트를 사용하세요. 설치한 프로젝트에서 Java 21로 아래 명령을 실행하면 `1.6.0`이 표시됩니다. 전용 런타임이 설치됐다면 `java` 대신 스킬 폴더의 `runtime/bin/java` 또는 `runtime/bin/java.exe`를 사용하세요.
+설치에는 위 프롬프트의 1.6.1 ZIP에 들어 있는 스크립트를 사용하세요. 설치한 프로젝트에서 Java 21로 아래 명령을 실행하면 `1.6.1`이 표시됩니다. 전용 런타임이 설치됐다면 `java` 대신 스킬 폴더의 `runtime/bin/java` 또는 `runtime/bin/java.exe`를 사용하세요.
 
 ```sh
 java -jar .agents/skills/ontology-studio/ontology.jar --version
