@@ -1,10 +1,10 @@
-# Ontology Studio 1.5.4 · 로컬 검증판
+# Ontology Studio 1.5.5 · 로컬 검증판
 
 Java 21용 데스크톱 테스트 빌드입니다. Studio와 함께 Apache Jena Fuseki 5.4.0을 설치합니다. 별도 서버 설정이나 운영 인증정보가 필요 없습니다. 이 ZIP만 사용하세요. 기존 1.4.0 설치 링크는 원래 버전입니다.
 
 ## PC에서 확인하기
 
-1. 기존 작업을 저장하고 이전 Studio를 종료합니다. ZIP을 풀고 그 폴더에서 기존 프로젝트 또는 빈 테스트 프로젝트에 설치합니다. 프로젝트 폴더는 미리 만들어 두세요. 기존 공식 1.4.0, 1.5.0, 1.5.1, 1.5.2, 1.5.3과 지원하는 compact 및 1.4.0-local 빌드는 원본 해시를 검사합니다. 설치본이 수정된 경우 빈 프로젝트를 사용하세요.
+1. 기존 작업을 저장하고 이전 Studio를 종료합니다. ZIP을 풀고 그 폴더에서 기존 프로젝트 또는 빈 테스트 프로젝트에 설치합니다. 프로젝트 폴더는 미리 만들어 두세요. 기존 공식 1.4.0, 1.5.0, 1.5.1, 1.5.2, 1.5.3, 1.5.4와 지원하는 compact 및 1.4.0-local 빌드는 원본 해시를 검사합니다. 설치본이 수정된 경우 빈 프로젝트를 사용하세요.
 
    Windows PowerShell
 
@@ -24,6 +24,10 @@ Java 21용 데스크톱 테스트 빌드입니다. Studio와 함께 Apache Jena 
    ```sh
    java -jar .agents/skills/ontology-studio/ontology.jar ui --review examples/cafe-review --port 0
    ```
+
+## 내 문서 업로드
+
+파일과 폴더 모두 한 번에 10개가 넘는 문서를 불러올 수 있습니다. **폴더 선택**을 누르면 하위 폴더까지 문서별로 읽습니다. 텍스트 PDF, DOCX, XLSX, CSV, TSV, TXT, MD를 읽고 지원하지 않는 형식은 건너뜁니다. 이름이 같은 문서는 상대 경로로 구분하세요. 파일당 최대 10 MiB입니다. 분석에 사용할 원문 합계가 5,000행 또는 50만 자를 넘으면 필요한 파일만 선택하세요. Codex CLI에 한 번에 보내는 본문은 최대 300행·5만 자입니다. 건너뛴 항목과 전송할 행을 확인한 뒤 분석을 시작하세요.
 
 ## 로컬 Fuseki로 카페 주문 살펴보기
 
@@ -47,4 +51,4 @@ Java 21용 데스크톱 테스트 빌드입니다. Studio와 함께 Apache Jena 
 
 ## 구성
 
-화면 상단과 CLI의 `--version` 출력에서 **1.5.4**를 확인하세요. Apache Jena Fuseki Server 5.4.0은 Apache License 2.0으로 배포됩니다. 원본 JAR과 NOTICE를 포함합니다. 배포 도구는 이 ZIP에 포함하지 않습니다.
+화면 상단과 CLI의 `--version` 출력에서 **1.5.5**를 확인하세요. Apache Jena Fuseki Server 5.4.0은 Apache License 2.0으로 배포됩니다. 원본 JAR과 NOTICE를 포함합니다. 배포 도구는 이 ZIP에 포함하지 않습니다.
